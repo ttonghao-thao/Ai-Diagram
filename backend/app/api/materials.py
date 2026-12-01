@@ -4,7 +4,9 @@ from __future__ import annotations
 import base64
 import json
 import xml.etree.ElementTree as ET
+from functools import lru_cache
 from typing import Dict, List, Literal, Optional
+from zipfile import ZipFile
 
 from fastapi import APIRouter, File, Form, Query, Request, Response, UploadFile
 from fastapi.responses import FileResponse
@@ -13,10 +15,13 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from app.api.envelope import ok
 from app.api.imports import _read_upload_limited
+from app.importer.pages import diagram_page_xml
 from app.schemas.api import ApiException, ErrorCode
 from app.services.materials import ASSETS, LIBRARY_MAX_BYTES, SVG_MAX_BYTES, device_aliases, theme_catalog
 
 router = APIRouter(prefix="/api/v1")
+PREVIEWS = ASSETS / "previews"
+CATALOG_PREVIEWS = PREVIEWS / "catalog.zip"
 
 
 class Preferences(BaseModel):
@@ -59,6 +64,8 @@ async def import_material(
 def extract(request: Request, body: ExtractRequest):
     state = request.app.state
     xml, _ = state.version_store.read_drawio(body.diagramId, body.version)
+    manifest = state.version_store.read_manifest(body.diagramId, body.version)
+    xml = diagram_page_xml(xml, manifest.get("pageId"))
     items = state.materials.import_file(xml, body.name, "drawio", body.cellId)
     return ok(request, {"items": items})
 
@@ -115,19 +122,33 @@ def preview_material(request: Request, shape_id: str):
     })
 
 
+@lru_cache(maxsize=1)
+def catalog_preview_names() -> frozenset[str]:
+    if not CATALOG_PREVIEWS.is_file():
+        return frozenset()
+    with ZipFile(CATALOG_PREVIEWS) as archive:
+        return frozenset(archive.namelist())
+
+
 @router.get("/shapes/{shape_id}/thumbnail")
 def thumbnail(request: Request, shape_id: str):
     item = request.app.state.materials.get(shape_id)
-    file = ASSETS / "previews" / f"{item['id']}.png"
-    if not file.is_file():
-        raise ApiException(ErrorCode.MATERIAL_NOT_FOUND, "此素材提供原生图纸预览")
-    return FileResponse(file, media_type="image/png", headers={"X-Content-Type-Options": "nosniff"})
+    name = f"{item['id']}.png"
+    file = PREVIEWS / name
+    headers = {"X-Content-Type-Options": "nosniff"}
+    if file.is_file():
+        return FileResponse(file, media_type="image/png", headers=headers)
+    if name not in catalog_preview_names():
+        raise ApiException(ErrorCode.MATERIAL_NOT_FOUND, "此素材暂无可用预览")
+    with ZipFile(CATALOG_PREVIEWS) as archive:
+        return Response(archive.read(name), media_type="image/png", headers=headers)
 
 
 @router.get("/shapes/{shape_id}")
 def get_shape(request: Request, shape_id: str):
     item = request.app.state.materials.get(shape_id)
-    return ok(request, item | {"thumbnail": (ASSETS / "previews" / f"{item['id']}.png").is_file()})
+    name = f"{item['id']}.png"
+    return ok(request, item | {"thumbnail": (PREVIEWS / name).is_file() or name in catalog_preview_names()})
 
 
 @router.get("/themes")

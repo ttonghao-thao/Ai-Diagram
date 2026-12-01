@@ -1,6 +1,7 @@
 import { absoluteGeometry, type ParsedDrawio } from '../drawio/xmlReader.js';
 import { rankAxis } from '../layout/constraints.js';
-import { center, labelBox, overlaps, pathCrosses, pathForEdge } from '../routing/edgeRouter.js';
+import { center, labelBox, orientation, overlaps, pathCrosses, pathForEdge, segmentsCross } from '../routing/edgeRouter.js';
+import type { RoutingDiagnostics } from '../routing/libavoidRouter.js';
 import type { ResolvedDrawing } from '../shapes/resolve.js';
 import { edgeCellId, groupCellId, nodeCellId, type Geometry, type GraphDocument, type Point } from '../types.js';
 
@@ -10,12 +11,22 @@ export interface QualityReport {
   counts: { nodes: number; edges: number; matchedShapes: number; warnings: number; errors: number };
   issues: QualityIssue[];
   truncated: boolean;
+  routing?: RoutingDiagnostics;
+  routingQuality: {
+    deviceOrLabelCollisions: number;
+    edgeLabelCollisions: number;
+    crossings: number | null;
+    bends: number;
+    length: number;
+  };
 }
 export interface QualityContext {
   cellMapping?: Record<string, string>;
   unknownIds?: string[];
   protectedGeometry?: Record<string, Geometry>;
   manualStyleIds?: string[];
+  protectedWaypoints?: Record<string, Point[]>;
+  routingDiagnostics?: RoutingDiagnostics;
 }
 const TOLERANCE = 0.06;
 
@@ -110,6 +121,9 @@ export function checkQuality(doc: GraphDocument, drawing: ResolvedDrawing, parse
     }
   }
   const edgeLabels: Array<{ id: string; box: Geometry }> = [];
+  const edgePaths: Point[][] = [];
+  let deviceOrLabelCollisions = 0;
+  let edgeLabelCollisions = 0;
   for (const edge of doc.edges) {
     const cell = parsed.cellById.get(mapped(edge.id, edgeCellId(edge.id)));
     if (!cell?.edge || cell.source !== mapped(edge.source, nodeCellId(edge.source)) ||
@@ -119,13 +133,21 @@ export function checkQuality(doc: GraphDocument, drawing: ResolvedDrawing, parse
     }
     const p = cell.parent ? parsed.cellById.get(cell.parent) : undefined;
     const offset = p?.geometry ? absoluteGeometry(p, parsed.cellById) : { x: 0, y: 0 };
-    const points = pathForEdge(edge, (cell.geometry?.points ?? []).map(({ x, y }) => ({ x: x + offset.x, y: y + offset.y })), geometries);
+    const waypoints = (cell.geometry?.points ?? []).map(({ x, y }) => ({ x: x + offset.x, y: y + offset.y }));
+    const protectedPoints = context.protectedWaypoints?.[edge.id];
+    if (protectedPoints && (protectedPoints.length !== waypoints.length ||
+        protectedPoints.some((p, i) => Math.hypot(p.x - waypoints[i].x, p.y - waypoints[i].y) > TOLERANCE))) {
+      add('LOCKED_WAYPOINT_CHANGED', '受保护的手工折点已改变', [edge.id], 'error');
+    }
+    const points = pathForEdge(edge, waypoints, geometries, cell.style);
+    edgePaths.push(points);
     for (const { id } of doc.nodes) {
       if (edge.source === id || edge.target === id) continue;
       const box = geometries.get(nodeCellId(id));
       const label = visual.get(id);
       if (box && pathCrosses(points, box) || label && pathCrosses(points, label)) {
         add('EDGE_NODE_COLLISION', '连线经过无关设备或文字', [edge.id, id]);
+        deviceOrLabelCollisions++;
       }
     }
     if (cell.value && points.length >= 2) {
@@ -133,7 +155,10 @@ export function checkQuality(doc: GraphDocument, drawing: ResolvedDrawing, parse
       const width = Math.min(240, 12 * cell.value.length + 8);
       const box = { x: midpoint.x - width / 2, y: midpoint.y - 9, width, height: 18 };
       for (const other of edgeLabels) {
-        if (overlaps(box, other.box)) add('EDGE_LABEL_COLLISION', '连线标签重叠', [edge.id, other.id]);
+        if (overlaps(box, other.box)) {
+          add('EDGE_LABEL_COLLISION', '连线标签重叠', [edge.id, other.id]);
+          edgeLabelCollisions++;
+        }
       }
       edgeLabels.push({ id: edge.id, box });
     }
@@ -150,7 +175,37 @@ export function checkQuality(doc: GraphDocument, drawing: ResolvedDrawing, parse
       add('RANK_VIOLATION', '同层约束未满足', rule.nodes);
     }
   }
-  return { ok: count.errors === 0, counts: count, issues, truncated: issues.length < count.errors + count.warnings };
+  const routing = drawing.routing ?? context.routingDiagnostics;
+  const routingQuality = { deviceOrLabelCollisions, edgeLabelCollisions, ...measurePaths(edgePaths) };
+  return { ok: count.errors === 0, counts: count, issues, truncated: issues.length < count.errors + count.warnings,
+    routingQuality, ...(routing ? { routing } : {}) };
+}
+
+function measurePaths(paths: Point[][]) {
+  let bends = 0;
+  let length = 0;
+  const segments: Array<{ edge: number; a: Point; b: Point }> = [];
+  paths.forEach((path, edge) => {
+    const points = path.filter((point, i) => i === 0 || point.x !== path[i - 1].x || point.y !== path[i - 1].y);
+    for (let i = 1; i < points.length; i++) {
+      const a = points[i - 1], b = points[i];
+      length += Math.hypot(b.x - a.x, b.y - a.y);
+      if (i + 1 < points.length && Math.abs(orientation(a, b, points[i + 1])) > TOLERANCE) bends++;
+      segments.push({ edge, a, b });
+    }
+  });
+  // Strict interior intersections. Shared anchors, touches and overlaps aren't counted.
+  let crossings: number | null = segments.length > 2000 ? null : 0;
+  if (crossings !== null) {
+    for (const [i, left] of segments.entries()) {
+      for (let j = i + 1; j < segments.length; j++) {
+        const right = segments[j];
+        if (left.edge === right.edge) continue;
+        if (segmentsCross(left.a, left.b, right.a, right.b)) crossings++;
+      }
+    }
+  }
+  return { crossings, bends, length: Math.round(length * 10) / 10 };
 }
 
 function pathMidpoint(points: Point[]): Point {

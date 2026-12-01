@@ -42,11 +42,13 @@ class RendererService:
         icons_dir: Optional[Path] = None,
         timeout_seconds: int = 60,
         output_limit_bytes: int = 8 * 1024 * 1024,
+        routing_engine: str = "legacy",
     ) -> None:
         self.cli_path = cli_path
         self.icons_dir = icons_dir
         self.timeout_seconds = timeout_seconds
         self.output_limit_bytes = output_limit_bytes
+        self.routing_engine = routing_engine
 
     def available(self) -> bool:
         return self.cli_path.is_file()
@@ -76,6 +78,8 @@ class RendererService:
         return path.read_bytes()
 
     def _invoke(self, command: str, graph: Dict[str, Any], context=None, drawio=None) -> tuple[bytes, Any]:
+        if command in {"generate", "resolve"} and self.routing_engine != "legacy":
+            context = {"routingEngine": self.routing_engine, **(context or {})}
         with tempfile.TemporaryDirectory(prefix="ai-render-") as folder:
             root = Path(folder)
             graph_path = root / "graph.json"
@@ -110,6 +114,10 @@ class RendererService:
 
     def resolve(self, graph: Dict[str, Any], context=None) -> dict:
         data, _ = self._invoke("resolve", graph, context)
+        return json.loads(data)
+
+    def search_shapes(self, query: str, ids=None) -> list[str]:
+        data, _ = self._invoke("shape-search", {"query": query, **({"ids": ids} if ids is not None else {})})
         return json.loads(data)
 
     def quality(self, graph: Dict[str, Any], drawio: bytes, context=None) -> dict:

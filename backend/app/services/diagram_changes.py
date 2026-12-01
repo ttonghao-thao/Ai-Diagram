@@ -4,6 +4,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 from app.importer.model_map import diff_graphs
+from app.importer.pages import select_page
 from app.importer.visual import cell_mapping, visual_state
 from app.importer.xml_edit import CellMapper, apply_resolved_xml, load_xml_context
 from app.importer.xml_parser import parse_drawio_bytes
@@ -21,6 +22,7 @@ class PreparedChange:
     quality: dict
     diff: dict
     renderer_warnings: list[dict]
+    page_id: str | None = None
 
 
 def require_quality(report: dict) -> None:
@@ -42,9 +44,13 @@ def prepare_change(
 ) -> PreparedChange:
     store = state.version_store
     original, _ = store.read_drawio(diagram_id, version)
-    parsed = parse_drawio_bytes(original, max_cells=state.settings.max_xml_cells)
-    ctx = load_xml_context(original, max_cells=state.settings.max_xml_cells)
-    mapping = cell_mapping(old, store.read_manifest(diagram_id, version).get("cellMapping"))
+    manifest = store.read_manifest(diagram_id, version)
+    page_id = manifest.get("pageId")
+    selected = select_page(original, page_id) if page_id else None
+    baseline = selected.xml if selected else original
+    parsed = parse_drawio_bytes(baseline, max_cells=state.settings.max_xml_cells)
+    ctx = load_xml_context(baseline, max_cells=state.settings.max_xml_cells)
+    mapping = cell_mapping(old, manifest.get("cellMapping"))
     mapper = CellMapper(mapping, old)
     previous = store.read_artifact(diagram_id, version, "visual-state") or visual_state(
         old, parsed, mapping, prior_xml=parsed, prior_mapping=mapping,
@@ -135,6 +141,18 @@ def prepare_change(
         "affectedGroups": sorted(affected_groups), "resize": resize,
         "reposition": sorted(set(movable) - set(protected)) if explicit_layout and scope == "local" else [],
     }
+    if state.settings.routing_engine != "legacy":
+        context["routableEdges"] = [edge.id for edge in rendering.edges] if edited_theme else [
+            op["id"] for op in operations if op["op"] == "add_edge" or
+            op["op"] == "update_edge" and {"source", "target", "waypoints"} & set(op.get("changes") or {})
+        ]
+        context["protectedRoutingEdges"] = [
+            id_ for id_, mark in previous["edges"].items() if mark.get("pathSource") == "manual" or
+            preserve_styles and mark.get("manualStyleLocked")
+        ]
+        context["routingChangedNodes"] = [
+            id_ for id_, fields in changed.items() if {"geometry", "groupId"} & fields.keys()
+        ]
     resolved = state.renderer.resolve(rendering.model_dump(exclude_none=True), context)
     for section in ("nodes", "groups"):
         for obj in getattr(new, section):
@@ -160,10 +178,25 @@ def prepare_change(
                           operations=operations, diff=diff)
     visual["themeId"] = resolved["theme"]["id"]
     visual["catalogVersion"] = catalog_version()
+    protected_waypoints = {}
+    for edge in new.edges:
+        if previous["edges"].get(edge.id, {}).get("pathSource") != "manual" or "waypoints" in changed.get(edge.id, {}):
+            continue
+        cell = parsed.cell_by_id.get(mapping.get(edge.id))
+        if cell and cell.geometry:
+            parent = parsed.cell_by_id.get(cell.parent)
+            offset = parsed.absolute_geometry(parent) if parent else {}
+            protected_waypoints[edge.id] = [
+                {"x": point["x"] + (offset.get("x") or 0), "y": point["y"] + (offset.get("y") or 0)}
+                for point in cell.geometry.points
+            ]
     report = state.renderer.quality(new.model_dump(exclude_none=True), xml, context | {
         "cellMapping": new_mapping, "unknownIds": sorted(unknown), "protectedGeometry": protected,
+        "routingDiagnostics": resolved.get("routing"),
+        "protectedWaypoints": protected_waypoints,
         "manualStyleIds": [ident for category in ("nodes", "groups", "edges")
                            for ident, value in visual[category].items() if value.get("manualStyleLocked")],
     })
     require_quality(report)
-    return PreparedChange(new, xml, new_mapping, visual, report, diff.to_payload(), resolved["warnings"])
+    return PreparedChange(new, selected.replace(xml) if selected else xml, new_mapping, visual, report,
+                          diff.to_payload(), resolved["warnings"], page_id)

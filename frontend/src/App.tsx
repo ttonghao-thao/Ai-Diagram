@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { api, ApiError, type Quality, type Theme } from './api';
+import { api, ApiError, type PatchIntent, type Quality, type Theme } from './api';
 import { DraftIcons, editableIconGraph } from './components/DraftIcons';
 import { Materials, Themes } from './components/Materials';
 import { QualityPanel } from './components/QualityPanel';
@@ -394,11 +394,28 @@ function ImportTab() {
   const { diagrams, refresh } = useDiagrams(setErrSafe);
   const [selected, setSelected] = useState<string | null>(null);
   const [file, setFile] = useState<File | null>(null);
+  const [pages, setPages] = useState<Array<{ id: string; name: string }>>([]);
+  const [pageId, setPageId] = useState('');
   const [preview, setPreview] = useState<Record<string, any> | null>(null);
   const [err, setErr] = useState<ApiError | null>(null);
   const [msg, setMsg] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const current = diagrams.find((d) => d.id === selected);
+
+  useEffect(() => {
+    if (!file || file.size > 10 * 1024 * 1024) return;
+    let active = true;
+    void file.text().then(text => {
+      if (!active) return;
+      const root = new DOMParser().parseFromString(text, 'application/xml').documentElement;
+      if (root.tagName !== 'mxfile') return;
+      const choices = [...root.children].filter(page => page.tagName === 'diagram');
+      if (choices.length > 1 && choices.length <= 32) {
+        setPages(choices.flatMap(page => page.id ? [{ id: page.id, name: page.getAttribute('name') || page.id }] : []));
+      }
+    }).catch(() => { /* The upload endpoint handles unreadable files. */ });
+    return () => { active = false; };
+  }, [file]);
 
   const upload = async () => {
     setErr(null); setMsg(null); setPreview(null);
@@ -408,7 +425,7 @@ function ImportTab() {
     }
     setBusy(true);
     try {
-      const { data } = await api.importPreview(selected, file, current.currentVersion);
+      const { data } = await api.importPreview(selected, file, current.currentVersion, pageId || undefined);
       setPreview(data);
     } catch (e) {
       setErr(e as ApiError);
@@ -436,12 +453,20 @@ function ImportTab() {
     <section>
       <h2>导入 Desktop 修改后的 .drawio（先预览差异，再确认提交）</h2>
       <p className="hint">
-        在 Windows draw.io Desktop 中编辑保存后，把文件上传到这里。多页文件会被拒绝且不改动现有版本。
+        上传 Windows draw.io Desktop 保存的文件。多页文件需选择本次导入和续编的页面。
       </p>
       <p>
         <DiagramPicker diagrams={diagrams} value={selected} onChange={(id) => { setSelected(id); setPreview(null); setMsg(null); }} />
-        <input type="file" accept=".drawio,application/xml,text/xml" onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
-        <button className="primary" disabled={busy || !selected || !file} onClick={upload}>
+        <input type="file" accept=".drawio,application/xml,text/xml" onChange={(e) => {
+          setFile(e.target.files?.[0] ?? null); setPages([]); setPageId(''); setPreview(null);
+        }} />
+        {pages.length > 0 && <label>编辑页面 <select value={pageId} onChange={e => {
+          setPageId(e.target.value); setPreview(null);
+        }}>
+          <option value="">选择页面</option>
+          {pages.map(page => <option key={page.id} value={page.id}>{page.name}</option>)}
+        </select></label>}
+        <button className="primary" disabled={busy || !selected || !file || (pages.length > 0 && !pageId)} onClick={upload}>
           {busy ? '解析中…' : '上传并预览差异'}
         </button>
       </p>
@@ -471,6 +496,7 @@ function PatchTab({ themes }: { themes: Theme[] }) {
   const [instruction, setInstruction] = useState('新增两台服务器并连接核心交换机');
   const [themeId, setThemeId] = useState('');
   const [patchMode, setPatchMode] = useState<'instruction' | 'theme'>('instruction');
+  const [intent, setIntent] = useState<PatchIntent>('patch');
   const [preview, setPreview] = useState<Record<string, any> | null>(null);
   const [err, setErr] = useState<ApiError | null>(null);
   const [msg, setMsg] = useState<string | null>(null);
@@ -483,10 +509,11 @@ function PatchTab({ themes }: { themes: Theme[] }) {
     setBusy(true);
     try {
       const body = patchMode === 'theme' ? {
+        intent: 'restyle' as const,
         patch: { baseVersion: current.currentVersion, operations: [
           { op: 'update_theme', id: selected, changes: { themeId } },
         ] },
-      } : { instruction };
+      } : { instruction, intent };
       const { data } = await api.patchPreview(selected, body);
       setPreview(data);
     } catch (e) {
@@ -529,8 +556,15 @@ function PatchTab({ themes }: { themes: Theme[] }) {
           <option value="">选择主题</option>{themes.map(({ id, name }) => <option key={id} value={id}>{name}</option>)}
         </select></label>
       ) : (
-        <textarea aria-label="图纸修改指令" rows={2} value={instruction}
-          onChange={(e) => { setInstruction(e.target.value); setPreview(null); }} />
+        <>
+          <label>修改范围 <select value={intent} onChange={e => { setIntent(e.target.value as PatchIntent); setPreview(null); }}>
+            <option value="patch">内容修改</option>
+            <option value="restyle">仅修改样式</option>
+            <option value="relayout">仅调整布局</option>
+          </select></label>
+          <textarea aria-label="图纸修改指令" rows={2} value={instruction}
+            onChange={(e) => { setInstruction(e.target.value); setPreview(null); }} />
+        </>
       )}
       <button className="primary" disabled={busy || !selected || (patchMode === 'theme' ? !themeId : !instruction.trim())} onClick={runPreview}>
         {busy ? '分析中…' : '预览 Patch'}

@@ -3,6 +3,7 @@ import { dataUriToSvg, measureLabelWidth, resolveNodeIcon, sanitizeStyleToken, s
 import { inspectSvg } from './svg.js';
 import { composeEdgeStyle, composeStyle, GROUP_STYLE } from './styles.js';
 import type { Geometry, GraphDocument, GraphEdge, GraphNode, GraphWarning, Point, StyleMap } from '../types.js';
+import type { RoutingDiagnostics } from '../routing/libavoidRouter.js';
 
 export interface Size { width: number; height: number }
 export type Routing = 'auto' | 'straight' | 'orthogonal';
@@ -36,6 +37,7 @@ export interface ResolvedDrawing {
   groups: Record<string, { style: string; geometry?: Geometry }>;
   edges: Record<string, ResolvedEdge>;
   warnings: GraphWarning[];
+  routing?: RoutingDiagnostics;
 }
 
 const styleKeys = new Set([

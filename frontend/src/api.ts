@@ -42,7 +42,12 @@ export interface Quality {
   counts: { nodes: number; edges: number; matchedShapes: number; warnings: number; errors: number };
   issues: { code: string; message: string; relatedIds: string[]; severity: string }[];
   truncated: boolean;
+  routingQuality?: { deviceOrLabelCollisions: number; edgeLabelCollisions: number; crossings: number | null;
+    bends: number; length: number };
+  routing?: { requested: string; engine: string; attempted: number; accepted: number; fallback: number; ms: number;
+    repairAttempts?: number; collisionsBefore?: number; collisionsAfter?: number };
 }
+export type PatchIntent = 'patch' | 'restyle' | 'relayout';
 export interface Theme {
   id: string;
   name: string;
@@ -95,10 +100,11 @@ export const api = {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ baseVersion, ...options }),
     }),
-  importPreview: (id: string, file: File, baseVersion: number) => {
+  importPreview: (id: string, file: File, baseVersion: number, pageId?: string) => {
     const form = new FormData();
     form.append('file', file);
     form.append('baseVersion', String(baseVersion));
+    if (pageId) form.append('pageId', pageId);
     return request(`/api/v1/diagrams/${encodeURIComponent(id)}/import/drawio`, { method: 'POST', body: form });
   },
   importCommit: (id: string, token: string, baseVersion: number) =>
@@ -107,7 +113,7 @@ export const api = {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ confirmationToken: token, baseVersion }),
     }),
-  patchPreview: (id: string, body: { instruction?: string; patch?: unknown }) =>
+  patchPreview: (id: string, body: { instruction?: string; patch?: unknown; intent?: PatchIntent }) =>
     request(`/api/v1/diagrams/${encodeURIComponent(id)}/patch/preview`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },

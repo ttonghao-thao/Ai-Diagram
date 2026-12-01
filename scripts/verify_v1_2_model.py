@@ -11,12 +11,14 @@ import unicodedata
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+BASE_CASES = ROOT / "fixtures/acceptance/v1_2_natural_language.json"
 sys.path.insert(0, str(ROOT / "backend"))
 
 from app.config import Settings
 from app.graph.patch import preview_patch
 from app.graph.validate import collect_graph_issues
 from app.llm.adapter import build_adapter
+from app.llm.draft_review import review_draft
 from app.schemas.api import ApiException
 from app.schemas.graph import GraphDocument
 from app.services.materials import normalize_devices
@@ -46,15 +48,16 @@ def score(members):
             "correct": correct, "extra": extra, "missing": missing}
 
 
-async def run(settings, output: Path) -> None:
+async def run(settings, output: Path, *, review: bool = False, cases_path: Path = BASE_CASES) -> None:
     if not settings.llm_enabled or settings.llm_provider == "mock" or not settings.llm_model:
         raise SystemExit("启用并配置真实 OpenAI-compatible 模型后再执行。")
     adapter = build_adapter(settings)
     renderer = RendererService(settings.renderer_cli)
-    cases = json.loads((ROOT / "fixtures/acceptance/v1_2_natural_language.json").read_text(encoding="utf-8"))
+    cases = json.loads(cases_path.read_text(encoding="utf-8"))
     rows = []
     for case in cases:
         started = time.perf_counter()
+        before_tokens = dict(adapter.tokens)
         row = {"id": case["id"], "schemaValid": False, "semanticValid": False, "rendered": False}
         expected_nodes = {(label(name), kind) for name, kind in case["nodes"]}
         expected_edges = {relation(*edge) for edge in case["edges"]}
@@ -63,6 +66,9 @@ async def run(settings, output: Path) -> None:
             graph = await adapter.parse_graph(case["text"], case["diagramType"])
             row["schemaValid"] = True
             graph.schemaVersion = "1.1"
+            if review:
+                review_draft(case["text"], graph)
+                row["requiresConfirmation"] = any(warning.requiresConfirmation for warning in graph.warnings)
             normalize_devices(graph)
             errors, _ = collect_graph_issues(graph)
             row["semanticValid"] = not errors
@@ -83,6 +89,8 @@ async def run(settings, output: Path) -> None:
         row["nodes"], row["edges"] = counts(nodes, expected_nodes), counts(edges, expected_edges)
         row["unrequestedPhysicalEdges"] = sum(1 for item in edges - expected_edges if item[2] == "physical")
         row["durationMs"] = round((time.perf_counter() - started) * 1000)
+        if adapter.tokens:
+            row["tokens"] = {key: value - before_tokens.get(key, 0) for key, value in adapter.tokens.items()}
         rows.append(row)
         print(json.dumps(row, ensure_ascii=False), flush=True)
 
@@ -94,9 +102,10 @@ async def run(settings, output: Path) -> None:
          {"themeId": "networks", "edgeLabelPolicy": "hidden"}),
     )
     patch_results = []
-    for id_, instruction, operation, target, changes in patch_cases:
+    for id_, instruction, operation, target, changes in patch_cases if cases_path.resolve() == BASE_CASES else ():
         row = {"id": id_, "pass": False}
         started = time.perf_counter()
+        before_tokens = dict(adapter.tokens)
         try:
             patch = await adapter.propose_patch(instruction, reference, 1)
             preview_patch(reference, patch)
@@ -113,10 +122,14 @@ async def run(settings, output: Path) -> None:
         except ApiException as exc:
             row["error"] = exc.code
         row["durationMs"] = round((time.perf_counter() - started) * 1000)
+        if adapter.tokens:
+            row["tokens"] = {key: value - before_tokens.get(key, 0) for key, value in adapter.tokens.items()}
         patch_results.append(row)
         print(json.dumps(row, ensure_ascii=False), flush=True)
 
     report = {"model": settings.llm_model, "reasoningEffort": settings.llm_reasoning_effort,
+              "responseFormat": settings.llm_response_format, "draftReview": review,
+              "caseFile": cases_path.name,
               "cases": rows, "total": len(rows), "schemaValid": sum(row["schemaValid"] for row in rows),
               "semanticValid": sum(row["semanticValid"] for row in rows),
               "rendered": sum(row["rendered"] for row in rows),
@@ -125,7 +138,7 @@ async def run(settings, output: Path) -> None:
               "unrequestedPhysicalEdges": sum(row["unrequestedPhysicalEdges"] for row in rows),
               "matchedShapes": sum(row.get("matchedShapes", 0) for row in rows),
               "renderedNodes": sum(row.get("renderedNodes", 0) for row in rows),
-              "patches": patch_results}
+              "patches": patch_results, "tokens": adapter.tokens}
     output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({key: value for key, value in report.items() if key != "cases"}, ensure_ascii=False))
 
@@ -133,4 +146,7 @@ async def run(settings, output: Path) -> None:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
-    asyncio.run(run(Settings(), parser.parse_args().output))
+    parser.add_argument("--review-draft", action="store_true", help="Measure the draft review used by the parse API.")
+    parser.add_argument("--cases", type=Path, default=BASE_CASES, help="Score a separate generation corpus.")
+    args = parser.parse_args()
+    asyncio.run(run(Settings(), args.output, review=args.review_draft, cases_path=args.cases))

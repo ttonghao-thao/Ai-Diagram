@@ -14,10 +14,15 @@
 | GET | `/diagrams/{id}/export/drawio?version=N` | 下载对应原始 `.drawio` | 1 |
 | GET | `/diagrams/{id}/versions` | 图纸版本列表 | 1 |
 | POST | `/diagrams/{id}/import/drawio` | 上传 Desktop 文件，返回差异预览，不提交 | 2 |
+| POST | `/diagrams/{id}/import/preview` | 和 `/import/drawio` 相同，支持可选表单字段 `pageId` | V1.3 |
 | POST | `/diagrams/{id}/import/commit` | 确认保存回导，创建新版本 | 2 |
 | POST | `/diagrams/{id}/patch/preview` | 指令 → Patch + 影响分析，不提交 | 2 |
 | POST | `/diagrams/{id}/patch/apply` | 确认应用 Patch，创建新版本 | 2 |
 | GET | `/health` | 服务存活/依赖检查 | 1 |
+
+**V1.3 兼容字段。** 单页上传继续使用 `file` 和 `baseVersion`。多页首次回导使用明确选定的 `pageId`，同一图纸续编继续使用该页；快照和下载保留完整原生文件。版本清单记录 `pageId`，其余页面在续编中保留源字节。多页上限 32 页，首次回导同时检查各页 cell 数与合计解压大小。
+
+`/patch/preview` 可附带 `intent`，默认为 `patch`，`restyle` 仅允许主题和样式操作，`relayout` 仅允许布局操作并保护已锁定的位置。质量响应可包含 `routingQuality` 和 `routing`，历史版本仍按之前的快照读取。
 
 ## 2. 关键请求示例
 
@@ -34,7 +39,7 @@ Patch 预览：
 
 ```json
 {
-  "baseVersion": 2,
+  "intent": "patch",
   "instruction": "给核心交换机再连接两台服务器，原有设备位置不变"
 }
 ```

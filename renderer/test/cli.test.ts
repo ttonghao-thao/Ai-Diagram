@@ -5,7 +5,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { readFileSync, existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { readFileSync, existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import path from 'node:path';
 
 const REPO_ROOT = path.resolve(__dirname, '..', '..', '..');
@@ -20,6 +21,27 @@ function runCli(args: string[]): { status: number; stdout: string; stderr: strin
     return { status: e.status ?? 1, stdout: e.stdout ?? '', stderr: e.stderr ?? '' };
   }
 }
+
+test('CLI repairs a copy, reports repairs and validates the candidate', () => {
+  const directory = mkdtempSync(path.join(tmpdir(), 'diagram-repair-'));
+  try {
+    const input = path.join(directory, 'input.drawio');
+    const output = path.join(directory, 'candidate.drawio');
+    const report = path.join(directory, 'report.json');
+    const source = readFileSync(path.join(REPO_ROOT, 'fixtures/network.drawio'), 'utf8')
+      .replace('外部网络', 'R&D') + 'trailing text';
+    writeFileSync(input, source);
+    const result = runCli(['repair', '--input', input, '--output', output, '--normalize', '--report', report]);
+    assert.equal(result.status, 0, result.stderr);
+    assert.equal(readFileSync(input, 'utf8'), source);
+    assert.match(readFileSync(output, 'utf8'), /R&amp;D/);
+    assert.ok(JSON.parse(readFileSync(report, 'utf8')).repairs.length > 0);
+    assert.equal(runCli(['validate', '--input', output]).status, 0);
+    assert.equal(runCli(['repair', '--input', input, '--output', input]).status, 2);
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
+  }
+});
 
 test('CLI generate renders the network fixture and validate accepts it', () => {
   const out = path.join(REPO_ROOT, 'out', 'cli-network.drawio');

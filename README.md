@@ -4,7 +4,9 @@
 
 FastAPI 编排 GraphDocument、GraphPatch 和版本持久化。TypeScript Renderer 使用官方素材索引和主题配置决定图标、布局与线路，输出 draw.io 原生 XML。React 工作台提供图纸生成、主题、个人素材、回导、质量报告与版本下载。
 
-最新实施与边界见 [V1.2 实施计划与决策](docs/12_V1_2_IMPLEMENTATION.md)，逐项验收见 [验证手册](docs/10_VERIFICATION_MANUAL.md)。Windows Desktop 和服务器部署的实机验收状态见 [遗留问题](docs/11_OPEN_ISSUES.md)。
+最新优化方案为 [V1.3 系统架构优化与工程实施方案](docs/13_V1_3_OPTIMIZATION_PLAN.md)。官方素材搜索、离线路由、选页回导和任务范围控制已接入，默认引擎配置沿用 V1.2。阶段实测见 [实施报告](IMPLEMENTATION_REPORT.md#23-v13-分阶段实现与验证2026-12-01)。
+
+当前功能与边界见 [V1.2 实施计划与决策](docs/12_V1_2_IMPLEMENTATION.md)，逐项验收见 [验证手册](docs/10_VERIFICATION_MANUAL.md)。Windows Desktop 和服务器部署的实机验收状态见 [遗留问题](docs/11_OPEN_ISSUES.md)。
 
 ## 阅读顺序（只有这一套）
 

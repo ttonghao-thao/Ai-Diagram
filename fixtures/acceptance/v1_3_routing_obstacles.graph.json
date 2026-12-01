@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "1.1",
+  "diagramId": "v1_3_routing_obstacles",
+  "name": "固定设备位置与密集避障",
+  "diagramType": "business_architecture",
+  "appearance": {"themeId": "business", "edgeRouting": "orthogonal"},
+  "layout": {"algorithm": "manual", "direction": "RIGHT", "preserveManualPositions": true},
+  "groups": [],
+  "nodes": [
+    {"id": "start", "kind": "service", "label": "入口", "manualLocked": true,
+      "geometry": {"x": 160, "y": 160, "width": 40, "height": 40}},
+    {"id": "end", "kind": "service", "label": "出口", "manualLocked": true,
+      "geometry": {"x": 660, "y": 510, "width": 40, "height": 40}},
+    {"id": "left", "kind": "service", "label": "左", "manualLocked": true,
+      "geometry": {"x": 50, "y": 145, "width": 65, "height": 70}},
+    {"id": "right", "kind": "service", "label": "右", "manualLocked": true,
+      "geometry": {"x": 250, "y": 145, "width": 65, "height": 70}},
+    {"id": "top", "kind": "service", "label": "上", "manualLocked": true,
+      "geometry": {"x": 145, "y": 50, "width": 70, "height": 65}},
+    {"id": "bottom", "kind": "service", "label": "下", "manualLocked": true,
+      "geometry": {"x": 145, "y": 250, "width": 70, "height": 65}},
+    {"id": "diagonal", "kind": "service", "label": "障碍", "manualLocked": true,
+      "geometry": {"x": 345, "y": 280, "width": 110, "height": 100}},
+    {"id": "extra0", "kind": "service", "label": "附加障碍", "manualLocked": true,
+      "geometry": {"x": 404, "y": 173, "width": 45, "height": 102}},
+    {"id": "extra1", "kind": "service", "label": "附加障碍", "manualLocked": true,
+      "geometry": {"x": 20, "y": 401, "width": 141, "height": 78}},
+    {"id": "extra2", "kind": "service", "label": "附加障碍", "manualLocked": true,
+      "geometry": {"x": 212, "y": 485, "width": 141, "height": 30}},
+    {"id": "extra3", "kind": "service", "label": "附加障碍", "manualLocked": true,
+      "geometry": {"x": 20, "y": 221, "width": 117, "height": 102}}
+  ],
+  "edges": [
+    {"id": "route", "source": "start", "target": "end", "kind": "logical", "direction": "forward",
+      "style": {"exitX": 1, "exitY": 0.5, "entryX": 0, "entryY": 0.5}},
+    {"id": "protected", "source": "left", "target": "top", "kind": "logical", "direction": "forward",
+      "waypoints": [{"x": 80, "y": 80}]}
+  ]
+}

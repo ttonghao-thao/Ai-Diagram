@@ -1,0 +1,86 @@
+{
+  "model": "qwen3.5:2b",
+  "reasoningEffort": "none",
+  "responseFormat": "json_schema",
+  "draftReview": true,
+  "caseFile": "v1_3_natural_language_complex.json",
+  "cases": [
+    {
+      "id": "V13-L01",
+      "schemaValid": false,
+      "semanticValid": false,
+      "rendered": false,
+      "error": "LLM_INVALID_OUTPUT",
+      "nodes": [
+        0,
+        0,
+        8
+      ],
+      "edges": [
+        0,
+        0,
+        8
+      ],
+      "unrequestedPhysicalEdges": 0,
+      "durationMs": 41711,
+      "tokens": {
+        "prompt_tokens": 6656,
+        "completion_tokens": 1536,
+        "total_tokens": 8192
+      }
+    },
+    {
+      "id": "V13-L02",
+      "schemaValid": false,
+      "semanticValid": false,
+      "rendered": false,
+      "error": "LLM_INVALID_OUTPUT",
+      "nodes": [
+        0,
+        0,
+        5
+      ],
+      "edges": [
+        0,
+        0,
+        2
+      ],
+      "unrequestedPhysicalEdges": 0,
+      "durationMs": 41457,
+      "tokens": {
+        "prompt_tokens": 6600,
+        "completion_tokens": 1592,
+        "total_tokens": 8192
+      }
+    }
+  ],
+  "total": 2,
+  "schemaValid": 0,
+  "semanticValid": 0,
+  "rendered": 0,
+  "nodes": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "correct": 0,
+    "extra": 0,
+    "missing": 13
+  },
+  "edges": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "correct": 0,
+    "extra": 0,
+    "missing": 10
+  },
+  "unrequestedPhysicalEdges": 0,
+  "matchedShapes": 0,
+  "renderedNodes": 0,
+  "patches": [],
+  "tokens": {
+    "prompt_tokens": 13256,
+    "completion_tokens": 3128,
+    "total_tokens": 16384
+  }
+}

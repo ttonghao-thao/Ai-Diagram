@@ -2,6 +2,7 @@ import { applyConstraints, fixedCells, layoutConflict } from './constraints.js';
 import { finishLayout, fitGroups, type LayoutOutput } from './elkLayout.js';
 import { deviceTypeOf } from '../shapes/catalog.js';
 import { overlaps, labelBox } from '../routing/edgeRouter.js';
+import type { RoutingOptions } from '../routing/libavoidRouter.js';
 import type { ResolvedDrawing } from '../shapes/resolve.js';
 import { groupCellId, nodeCellId, type Geometry, type GraphDocument } from '../types.js';
 
@@ -12,7 +13,9 @@ export interface LocalLayoutOptions {
   reposition?: string[];
 }
 
-export function layoutLocal(doc: GraphDocument, drawing: ResolvedDrawing, options: LocalLayoutOptions): LayoutOutput {
+export function layoutLocal(
+  doc: GraphDocument, drawing: ResolvedDrawing, options: LocalLayoutOptions, routing?: RoutingOptions,
+): LayoutOutput {
   const movable = new Set(options.movable ?? []);
   const reposition = new Set(options.reposition ?? []);
   const fixed = fixedCells(doc);
@@ -132,5 +135,5 @@ export function layoutLocal(doc: GraphDocument, drawing: ResolvedDrawing, option
   const fixedGroups = new Set([...fixed, ...doc.groups.filter((group) => group.geometry && !affectedGroups.has(group.id))
     .map((group) => groupCellId(group.id))]);
   fitGroups(doc, drawing, boxes, fixedGroups, true);
-  return finishLayout(doc, drawing, boxes, new Map(), unknown);
+  return finishLayout(doc, drawing, boxes, new Map(), unknown, routing);
 }

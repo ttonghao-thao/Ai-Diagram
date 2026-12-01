@@ -23,7 +23,7 @@
 - 典型角色包括 `internet`、`perimeter_security`、`core`、`aggregation`、`access`、`internal_security` 和 `endpoint`。显式 `rank` 或 `tier` 优先。外层连线保留原始源、目标和逻辑方向。
 - `sameRank` 以当前布局方向的层级轴对齐。和绝对轴排序冲突时返回 `LAYOUT_CONFLICT`，避免隐式搬动锁定对象。局部布局使用 `nodeIds` 或受影响的布局约束。
 - 图标、标签和外接框单独测量，样式快照记录来源。用户已通过 XML 调整的图标和宽高优先从版本保留。
-- Cisco Classic 的 13 项本地缩略图由固定官方 Viewer 及原生 stencil 渲染。目录其余原生项提供下载式预览。SVG 输入走本地校验，组合模板支持可保真的库导入和导出。
+- 内置目录的 2,289 项原生素材均由固定版本的官方 Viewer 和 stencil 预渲染，选中后在页面显示本地 PNG。SVG 输入走本地校验，组合模板支持可保真的库导入和导出。
 - 新建版本的快照文件包含 `visual-state.json` 和 `quality.json`。未知 XML 保留在原始文件中。涉及已删对象仍被未知 cell 引用时阻止提交。
 - 物理链接核对以识别到的原文端点为依据，不能确认时需要人工检查 Graph 草稿。该检查采用保守规则，代词、省略和数量表达可能进入复核。Graph JSON 保留人工确认后直接生成的入口。
 
@@ -63,3 +63,9 @@
 设备类别及子类型用 `kind` 和 `properties.deviceType` 表达。型号由用户依据设备资料填写。Cisco 主题的普通服务器默认使用单机箱 `cisco.servers.fileserver`。
 
 在「生成图纸」解析草稿或加载 Graph JSON 后，展开「选择设备图标」，选节点并搜索素材。选中素材只修改该节点的显示样式。勾选「同类型设备」可一次应用到同类别、同子类型的节点。节点 ID、类别、分组和边端点沿用原图。明确选择通过 `style.shapeId` 保存。全局偏好在素材库维护，已保存图纸通过 `GraphPatch` 预览并保存新版本。
+
+### 原生素材内联预览
+
+1. 使用固定版本的 Viewer 离线渲染目录里的原生素材，核对截图中的 `aws4.change_set` 及其他形状库的预览。
+2. 通过现有 `/shapes/{id}/thumbnail` 提供 PNG，工作台选中素材后直接显示。本地 SVG 沿用现有预览接口。
+3. 用浏览器复测原生素材、SVG 和缺少预览时的提示，并确认选图标与生成图纸流程。

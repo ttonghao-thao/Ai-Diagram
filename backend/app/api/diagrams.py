@@ -18,6 +18,7 @@ from app.schemas.graph import Appearance, GraphDocument, GraphId, LayoutAlgorith
 from app.storage.versions import utc_now
 from app.importer.xml_parser import parse_drawio_bytes
 from app.importer.model_map import graph_from_cells
+from app.importer.pages import diagram_page_xml
 from app.importer.visual import cell_mapping, visual_state
 from app.llm.draft_review import review_draft
 from app.services.diagram_changes import prepare_change
@@ -270,7 +271,9 @@ def layout_diagram(request: Request, diagram_id: str, body: LayoutRequest) -> Di
     row = state.version_store.commit_new_version(
         diagram_id=diagram_id, diagram_name=diagram.name, diagram_type=diagram.diagram_type,
         graph=prepared.graph.model_dump(exclude_none=True), drawio_bytes=prepared.xml, origin="layout",
-        expected_base_version=body.baseVersion, manifest_extra={"cellMapping": prepared.mapping},
+        expected_base_version=body.baseVersion, manifest_extra={
+            "cellMapping": prepared.mapping, **({"pageId": prepared.page_id} if prepared.page_id else {}),
+        },
         visual_state=prepared.visual, quality=prepared.quality,
     )
     return ok(request, {
@@ -304,8 +307,10 @@ def diagram_quality(request: Request, diagram_id: str, body: Optional[QualityReq
         graph = store.read_graph(diagram_id, version)
         doc, _ = parse_and_validate(graph)
         xml, _ = store.read_drawio(diagram_id, version)
-        mapping = cell_mapping(doc, store.read_manifest(diagram_id, version).get("cellMapping"))
-        report = state.renderer.quality(graph, xml, state.materials.renderer_context(doc) | {"cellMapping": mapping})
+        manifest = store.read_manifest(diagram_id, version)
+        mapping = cell_mapping(doc, manifest.get("cellMapping"))
+        report = state.renderer.quality(graph, diagram_page_xml(xml, manifest.get("pageId")),
+                                        state.materials.renderer_context(doc) | {"cellMapping": mapping})
     return ok(request, {"version": version, "quality": report})
 
 
@@ -399,7 +404,7 @@ async def rollback_diagram(request: Request, diagram_id: str, body: RollbackRequ
         expected_base_version=body.baseVersion,
         manifest_extra={"rolledBackTo": body.targetVersion, **{
             key: value for key, value in state.version_store.read_manifest(diagram_id, body.targetVersion).items()
-            if key in {"cellMapping", "unknownCellCount", "normalizedFromCompressed"}
+            if key in {"cellMapping", "unknownCellCount", "normalizedFromCompressed", "pageId"}
         }},
         visual_state=state.version_store.read_artifact(diagram_id, body.targetVersion, "visual-state"),
         quality=state.version_store.read_artifact(diagram_id, body.targetVersion, "quality"),

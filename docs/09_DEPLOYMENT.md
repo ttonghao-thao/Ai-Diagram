@@ -63,6 +63,9 @@ LLM_ENABLED=false python3 -m uvicorn app.main:app --host 0.0.0.0 --port 8000 --a
 | `LLM_ENABLED` / `LLM_PROVIDER` | false / mock | provider = mock 或 openai；关闭时 JSON 生成完整可用 |
 | `LLM_BASE_URL` / `LLM_API_KEY` / `LLM_MODEL` | 空 | OpenAI-compatible；key 只走环境变量 |
 | `LLM_TIMEOUT_SECONDS` / `LLM_MAX_RETRIES` | 60 / 2 | 模型调用超时与修复轮数 |
+| `LLM_RESPONSE_FORMAT` | `json_object` | 设为 `json_schema` 启用供应商原生 JSON Schema，拒绝时回退到兼容响应 |
+| `SHAPE_SEARCH_ENGINE` | `legacy` | 设为 `official` 启用固定版本的离线素材排序 |
+| `ROUTING_ENGINE` | `legacy` | `libavoid` 对可重算的正交路径评估候选，`auto` 只评估现有路径碰撞的边 |
 | `RENDERER_CLI` | `renderer/dist/src/cli.js` | 渲染器 CLI 位置 |
 | `RENDERER_TIMEOUT_SECONDS` / `RENDERER_OUTPUT_LIMIT_BYTES` | 60 / 8MB | 子进程超时与输出上限 |
 | `ICONS_DIR` | `renderer/assets/icons` | 自定义 SVG 图标目录 |

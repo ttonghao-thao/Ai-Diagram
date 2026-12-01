@@ -33,6 +33,13 @@ def _env_str(name: str, default: str) -> str:
     return raw if raw else default
 
 
+def _env_choice(name: str, default: str, *allowed: str) -> str:
+    value = _env_str(name, default).strip().lower()
+    if value not in (default, *allowed):
+        raise ValueError(f"{name} must be one of {', '.join((default, *allowed))}")
+    return value
+
+
 @dataclass
 class Settings:
     llm_enabled: bool = field(default_factory=lambda: _env_bool("LLM_ENABLED", False))
@@ -44,12 +51,15 @@ class Settings:
     llm_reasoning_effort: str = field(default_factory=lambda: _env_str("LLM_REASONING_EFFORT", ""))
     llm_private_endpoint: bool = field(default_factory=lambda: _env_bool("LLM_PRIVATE_ENDPOINT", False))
     llm_max_retries: int = field(default_factory=lambda: _env_int("LLM_MAX_RETRIES", 2))
+    llm_response_format: str = field(default_factory=lambda: _env_choice("LLM_RESPONSE_FORMAT", "json_object", "json_schema"))
 
     renderer_cli: Path = field(
         default_factory=lambda: Path(_env_str("RENDERER_CLI", str(REPO_ROOT / "renderer/dist/src/cli.js")))
     )
     renderer_timeout_seconds: int = field(default_factory=lambda: _env_int("RENDERER_TIMEOUT_SECONDS", 60))
     renderer_output_limit_bytes: int = field(default_factory=lambda: _env_int("RENDERER_OUTPUT_LIMIT_BYTES", 8 * 1024 * 1024))
+    shape_search_engine: str = field(default_factory=lambda: _env_choice("SHAPE_SEARCH_ENGINE", "legacy", "official"))
+    routing_engine: str = field(default_factory=lambda: _env_choice("ROUTING_ENGINE", "legacy", "libavoid", "auto"))
 
     storage_root: Path = field(
         default_factory=lambda: Path(_env_str("STORAGE_ROOT", str(REPO_ROOT / "storage")))

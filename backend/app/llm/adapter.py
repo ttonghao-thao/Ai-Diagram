@@ -24,8 +24,11 @@ from pydantic import ValidationError
 from app.schemas.api import ApiException, ErrorCode
 from app.schemas.graph import GraphDocument, GraphWarning
 from app.llm.prompts import (
+    graph_schema_text,
+    include_json_schema,
     parse_graph_system_prompt,
     parse_graph_user_prompt,
+    patch_schema_text,
     propose_patch_system_prompt,
     propose_patch_user_prompt,
     repair_feedback_prompt,
@@ -553,6 +556,7 @@ class OpenAICompatibleAdapter:
         provider_label: str = "openai",
         reasoning_effort: str = "",
         private_endpoint: bool = False,
+        response_format: str = "json_object",
     ) -> None:
         if not base_url:
             raise ApiException(ErrorCode.LLM_UNAVAILABLE, "LLM_BASE_URL is not configured")
@@ -563,11 +567,13 @@ class OpenAICompatibleAdapter:
         self.max_retries = max(0, max_retries)
         self.provider_label = provider_label
         self.reasoning_effort = reasoning_effort
+        self.response_format = response_format
+        self.tokens: dict[str, int] = {}
         from urllib.parse import urlparse
 
         self.private_endpoint = private_endpoint or urlparse(self.base_url).hostname in {"localhost", "127.0.0.1", "::1"}
 
-    async def _chat(self, system_prompt: str, user_prompt: str) -> str:
+    async def _chat(self, system_prompt: str, user_prompt: str, *, schema_name: str | None = None) -> str:
         headers = {"Authorization": f"Bearer {self.api_key}"} if self.api_key else {}
         payload = {
             "model": self.model,
@@ -580,10 +586,23 @@ class OpenAICompatibleAdapter:
         }
         if self.reasoning_effort:
             payload["reasoning_effort"] = self.reasoning_effort
+        if schema_name:
+            schema = graph_schema_text() if schema_name == "graph_document" else patch_schema_text()
+            payload["response_format"] = {
+                "type": "json_schema",
+                "json_schema": {"name": schema_name, "schema": json.loads(schema), "strict": False},
+            }
         url = f"{self.base_url}/chat/completions"
         try:
             async with httpx.AsyncClient(timeout=self.timeout_seconds) as client:
                 resp = await client.post(url, json=payload, headers=headers)
+                if resp.status_code in (400, 422) and schema_name:
+                    payload["response_format"] = {"type": "json_object"}
+                    payload["messages"] = [
+                        {"role": "system", "content": include_json_schema(system_prompt, schema)},
+                        {"role": "user", "content": user_prompt},
+                    ]
+                    resp = await client.post(url, json=payload, headers=headers)
                 if resp.status_code == 400 and "response_format" in payload:
                     # Some OpenAI-compatible endpoints (seen on qwen/MaaS
                     # channels) reject the response_format parameter; retry
@@ -601,9 +620,18 @@ class OpenAICompatibleAdapter:
             raise ApiException(ErrorCode.LLM_UNAVAILABLE, f"LLM endpoint returned HTTP {resp.status_code}")
         try:
             data = resp.json()
-            content = data["choices"][0]["message"]["content"]
-        except (ValueError, KeyError, IndexError) as exc:
+            choice = data["choices"][0]
+            content = choice["message"]["content"]
+        except (ValueError, KeyError, IndexError, TypeError) as exc:
             raise ApiException(ErrorCode.LLM_INVALID_OUTPUT, "LLM response has no choices[0].message.content") from exc
+        usage = data.get("usage")
+        if isinstance(usage, dict):
+            for key in ("prompt_tokens", "completion_tokens", "total_tokens"):
+                value = usage.get(key)
+                if isinstance(value, int) and value >= 0:
+                    self.tokens[key] = self.tokens.get(key, 0) + value
+        if choice.get("finish_reason") == "length":
+            raise ApiException(ErrorCode.LLM_INVALID_OUTPUT, "LLM output exceeded the generation or context limit")
         if not isinstance(content, str) or not content.strip():
             raise ApiException(ErrorCode.LLM_INVALID_OUTPUT, "LLM returned empty content")
         return content
@@ -623,6 +651,9 @@ class OpenAICompatibleAdapter:
 
     async def parse_graph(self, text: str, diagram_type: str) -> GraphDocument:
         system_prompt = parse_graph_system_prompt()
+        use_native_schema = self.response_format == "json_schema"
+        if not use_native_schema:
+            system_prompt = include_json_schema(system_prompt, graph_schema_text())
         addresses: dict = {}
         sanitized = text if self.private_endpoint else _mask_addresses(text, addresses)
         user_prompt = parse_graph_user_prompt(sanitized, diagram_type)
@@ -630,19 +661,27 @@ class OpenAICompatibleAdapter:
         last_errors: List[str] = []
         for attempt in range(self.max_retries + 1):
             prompt = user_prompt + ("\n\n" + feedback if feedback else "")
-            content = await self._chat(system_prompt, prompt)
+            kwargs = {"schema_name": "graph_document"} if use_native_schema else {}
             try:
+                content = await self._chat(system_prompt, prompt, **kwargs)
                 raw = self._extract_json(content)
                 if not isinstance(raw, dict):
                     raise ValueError("output is not a JSON object")
                 raw = normalize_llm_graph_draft(raw)
                 _restore_addresses(raw, addresses)
                 doc = GraphDocument.model_validate(raw)
+                if use_native_schema:
+                    from app.graph.validate import collect_graph_issues
+                    errors, _ = collect_graph_issues(doc)
+                    if errors:
+                        raise ValueError("; ".join(issue.code for issue in errors))
                 logger.info("parse_graph ok: %d nodes, %d edges (attempt %d)",
                             len(doc.nodes), len(doc.edges), attempt + 1)
                 return doc
-            except (json.JSONDecodeError, ValueError, ValidationError) as exc:
-                last_errors = self._format_errors(exc)
+            except (ValueError, ValidationError, ApiException) as exc:
+                if isinstance(exc, ApiException) and exc.code != ErrorCode.LLM_INVALID_OUTPUT:
+                    raise
+                last_errors = [exc.message] if isinstance(exc, ApiException) else self._format_errors(exc)
                 # Metadata only in logs (no raw text/topology, docs/04 section 6).
                 logger.warning("parse_graph attempt %d/%d failed: %s",
                                attempt + 1, self.max_retries + 1,
@@ -670,6 +709,9 @@ class OpenAICompatibleAdapter:
 
     async def propose_patch(self, instruction: str, graph: GraphDocument, base_version: int) -> Dict[str, Any]:
         system_prompt = propose_patch_system_prompt()
+        use_native_schema = self.response_format == "json_schema"
+        if not use_native_schema:
+            system_prompt = include_json_schema(system_prompt, patch_schema_text())
         payload = graph.model_dump(exclude_none=True)
         for node in payload["nodes"]:
             node["properties"] = {k: v for k, v in node["properties"].items()
@@ -689,7 +731,15 @@ class OpenAICompatibleAdapter:
         last_errors: List[str] = []
         for attempt in range(self.max_retries + 1):
             prompt = user_prompt + ("\n\n" + feedback if feedback else "")
-            content = await self._chat(system_prompt, prompt)
+            kwargs = {"schema_name": "graph_patch"} if use_native_schema else {}
+            try:
+                content = await self._chat(system_prompt, prompt, **kwargs)
+            except ApiException as exc:
+                if exc.code != ErrorCode.LLM_INVALID_OUTPUT:
+                    raise
+                last_errors = [exc.message]
+                feedback = repair_feedback_prompt(last_errors)
+                continue
             try:
                 raw = self._extract_json(content)
                 if not isinstance(raw, dict):
@@ -744,5 +794,6 @@ def build_adapter(settings) -> LlmAdapter:
             provider_label=f"openai:{settings.llm_model or 'default'}",
             reasoning_effort=settings.llm_reasoning_effort,
             private_endpoint=settings.llm_private_endpoint,
+            response_format=settings.llm_response_format,
         )
     raise ApiException(ErrorCode.LLM_UNAVAILABLE, f"unknown LLM_PROVIDER '{settings.llm_provider}'")

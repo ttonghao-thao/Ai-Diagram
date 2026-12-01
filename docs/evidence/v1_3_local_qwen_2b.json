@@ -1,0 +1,876 @@
+{
+  "model": "qwen3.5:2b",
+  "reasoningEffort": "none",
+  "responseFormat": "json_schema",
+  "draftReview": true,
+  "cases": [
+    {
+      "id": "L01",
+      "schemaValid": true,
+      "semanticValid": true,
+      "rendered": true,
+      "requiresConfirmation": false,
+      "matchedShapes": 2,
+      "renderedNodes": 2,
+      "qualityWarnings": 0,
+      "nodes": [
+        2,
+        0,
+        1
+      ],
+      "edges": [
+        1,
+        0,
+        1
+      ],
+      "unrequestedPhysicalEdges": 0,
+      "durationMs": 12501,
+      "tokens": {
+        "prompt_tokens": 3223,
+        "completion_tokens": 268,
+        "total_tokens": 3491
+      }
+    },
+    {
+      "id": "L02",
+      "schemaValid": false,
+      "semanticValid": false,
+      "rendered": false,
+      "error": "LLM_INVALID_OUTPUT",
+      "nodes": [
+        0,
+        0,
+        4
+      ],
+      "edges": [
+        0,
+        0,
+        3
+      ],
+      "unrequestedPhysicalEdges": 0,
+      "durationMs": 41784,
+      "tokens": {
+        "prompt_tokens": 6526,
+        "completion_tokens": 1666,
+        "total_tokens": 8192
+      }
+    },
+    {
+      "id": "L03",
+      "schemaValid": true,
+      "semanticValid": true,
+      "rendered": true,
+      "requiresConfirmation": true,
+      "matchedShapes": 0,
+      "renderedNodes": 3,
+      "qualityWarnings": 3,
+      "nodes": [
+        0,
+        3,
+        4
+      ],
+      "edges": [
+        1,
+        1,
+        2
+      ],
+      "unrequestedPhysicalEdges": 1,
+      "durationMs": 14135,
+      "tokens": {
+        "prompt_tokens": 3231,
+        "completion_tokens": 553,
+        "total_tokens": 3784
+      }
+    },
+    {
+      "id": "L04",
+      "schemaValid": true,
+      "semanticValid": true,
+      "rendered": true,
+      "requiresConfirmation": false,
+      "matchedShapes": 3,
+      "renderedNodes": 3,
+      "qualityWarnings": 0,
+      "nodes": [
+        3,
+        0,
+        0
+      ],
+      "edges": [
+        2,
+        0,
+        0
+      ],
+      "unrequestedPhysicalEdges": 0,
+      "durationMs": 15779,
+      "tokens": {
+        "prompt_tokens": 3227,
+        "completion_tokens": 619,
+        "total_tokens": 3846
+      }
+    },
+    {
+      "id": "L05",
+      "schemaValid": true,
+      "semanticValid": true,
+      "rendered": true,
+      "requiresConfirmation": false,
+      "matchedShapes": 4,
+      "renderedNodes": 4,
+      "qualityWarnings": 0,
+      "nodes": [
+        4,
+        0,
+        0
+      ],
+      "edges": [
+        3,
+        0,
+        0
+      ],
+      "unrequestedPhysicalEdges": 0,
+      "durationMs": 11189,
+      "tokens": {
+        "prompt_tokens": 3234,
+        "completion_tokens": 431,
+        "total_tokens": 3665
+      }
+    },
+    {
+      "id": "L06",
+      "schemaValid": true,
+      "semanticValid": true,
+      "rendered": true,
+      "requiresConfirmation": false,
+      "matchedShapes": 0,
+      "renderedNodes": 3,
+      "qualityWarnings": 3,
+      "nodes": [
+        3,
+        0,
+        0
+      ],
+      "edges": [
+        2,
+        0,
+        0
+      ],
+      "unrequestedPhysicalEdges": 0,
+      "durationMs": 15002,
+      "tokens": {
+        "prompt_tokens": 3233,
+        "completion_tokens": 585,
+        "total_tokens": 3818
+      }
+    },
+    {
+      "id": "L07",
+      "schemaValid": true,
+      "semanticValid": true,
+      "rendered": true,
+      "requiresConfirmation": false,
+      "matchedShapes": 3,
+      "renderedNodes": 3,
+      "qualityWarnings": 1,
+      "nodes": [
+        0,
+        3,
+        3
+      ],
+      "edges": [
+        2,
+        0,
+        0
+      ],
+      "unrequestedPhysicalEdges": 0,
+      "durationMs": 18732,
+      "tokens": {
+        "prompt_tokens": 3236,
+        "completion_tokens": 735,
+        "total_tokens": 3971
+      }
+    },
+    {
+      "id": "L08",
+      "schemaValid": true,
+      "semanticValid": true,
+      "rendered": true,
+      "requiresConfirmation": false,
+      "matchedShapes": 2,
+      "renderedNodes": 3,
+      "qualityWarnings": 1,
+      "nodes": [
+        3,
+        0,
+        0
+      ],
+      "edges": [
+        2,
+        0,
+        0
+      ],
+      "unrequestedPhysicalEdges": 0,
+      "durationMs": 10112,
+      "tokens": {
+        "prompt_tokens": 3228,
+        "completion_tokens": 385,
+        "total_tokens": 3613
+      }
+    },
+    {
+      "id": "L09",
+      "schemaValid": true,
+      "semanticValid": true,
+      "rendered": true,
+      "requiresConfirmation": false,
+      "matchedShapes": 3,
+      "renderedNodes": 4,
+      "qualityWarnings": 1,
+      "nodes": [
+        2,
+        2,
+        2
+      ],
+      "edges": [
+        2,
+        0,
+        0
+      ],
+      "unrequestedPhysicalEdges": 0,
+      "durationMs": 18266,
+      "tokens": {
+        "prompt_tokens": 3229,
+        "completion_tokens": 716,
+        "total_tokens": 3945
+      }
+    },
+    {
+      "id": "L10",
+      "schemaValid": true,
+      "semanticValid": true,
+      "rendered": true,
+      "requiresConfirmation": true,
+      "matchedShapes": 2,
+      "renderedNodes": 2,
+      "qualityWarnings": 0,
+      "nodes": [
+        0,
+        2,
+        2
+      ],
+      "edges": [
+        0,
+        1,
+        1
+      ],
+      "unrequestedPhysicalEdges": 1,
+      "durationMs": 11537,
+      "tokens": {
+        "prompt_tokens": 3231,
+        "completion_tokens": 441,
+        "total_tokens": 3672
+      }
+    },
+    {
+      "id": "L11",
+      "schemaValid": true,
+      "semanticValid": true,
+      "rendered": true,
+      "requiresConfirmation": false,
+      "matchedShapes": 1,
+      "renderedNodes": 3,
+      "qualityWarnings": 2,
+      "nodes": [
+        3,
+        0,
+        0
+      ],
+      "edges": [
+        2,
+        0,
+        0
+      ],
+      "unrequestedPhysicalEdges": 0,
+      "durationMs": 39239,
+      "tokens": {
+        "prompt_tokens": 6516,
+        "completion_tokens": 1544,
+        "total_tokens": 8060
+      }
+    },
+    {
+      "id": "L12",
+      "schemaValid": true,
+      "semanticValid": true,
+      "rendered": true,
+      "requiresConfirmation": false,
+      "matchedShapes": 2,
+      "renderedNodes": 3,
+      "qualityWarnings": 1,
+      "nodes": [
+        1,
+        2,
+        2
+      ],
+      "edges": [
+        2,
+        0,
+        0
+      ],
+      "unrequestedPhysicalEdges": 0,
+      "durationMs": 14217,
+      "tokens": {
+        "prompt_tokens": 3232,
+        "completion_tokens": 554,
+        "total_tokens": 3786
+      }
+    },
+    {
+      "id": "L13",
+      "schemaValid": true,
+      "semanticValid": true,
+      "rendered": true,
+      "requiresConfirmation": false,
+      "matchedShapes": 3,
+      "renderedNodes": 3,
+      "qualityWarnings": 0,
+      "nodes": [
+        2,
+        1,
+        1
+      ],
+      "edges": [
+        2,
+        0,
+        0
+      ],
+      "unrequestedPhysicalEdges": 0,
+      "durationMs": 17465,
+      "tokens": {
+        "prompt_tokens": 3231,
+        "completion_tokens": 687,
+        "total_tokens": 3918
+      }
+    },
+    {
+      "id": "L14",
+      "schemaValid": true,
+      "semanticValid": true,
+      "rendered": true,
+      "requiresConfirmation": false,
+      "matchedShapes": 3,
+      "renderedNodes": 3,
+      "qualityWarnings": 0,
+      "nodes": [
+        3,
+        0,
+        0
+      ],
+      "edges": [
+        0,
+        0,
+        0
+      ],
+      "unrequestedPhysicalEdges": 0,
+      "durationMs": 6418,
+      "tokens": {
+        "prompt_tokens": 3228,
+        "completion_tokens": 236,
+        "total_tokens": 3464
+      }
+    },
+    {
+      "id": "L15",
+      "schemaValid": true,
+      "semanticValid": true,
+      "rendered": true,
+      "requiresConfirmation": true,
+      "matchedShapes": 4,
+      "renderedNodes": 4,
+      "qualityWarnings": 0,
+      "nodes": [
+        2,
+        0,
+        0
+      ],
+      "edges": [
+        1,
+        0,
+        0
+      ],
+      "unrequestedPhysicalEdges": 0,
+      "durationMs": 39595,
+      "tokens": {
+        "prompt_tokens": 6508,
+        "completion_tokens": 1576,
+        "total_tokens": 8084
+      }
+    },
+    {
+      "id": "L16",
+      "schemaValid": true,
+      "semanticValid": true,
+      "rendered": true,
+      "requiresConfirmation": true,
+      "matchedShapes": 3,
+      "renderedNodes": 3,
+      "qualityWarnings": 0,
+      "nodes": [
+        1,
+        2,
+        2
+      ],
+      "edges": [
+        0,
+        2,
+        2
+      ],
+      "unrequestedPhysicalEdges": 2,
+      "durationMs": 16583,
+      "tokens": {
+        "prompt_tokens": 3234,
+        "completion_tokens": 653,
+        "total_tokens": 3887
+      }
+    },
+    {
+      "id": "L17",
+      "schemaValid": true,
+      "semanticValid": true,
+      "rendered": true,
+      "requiresConfirmation": true,
+      "matchedShapes": 2,
+      "renderedNodes": 2,
+      "qualityWarnings": 0,
+      "nodes": [
+        2,
+        0,
+        1
+      ],
+      "edges": [
+        0,
+        1,
+        1
+      ],
+      "unrequestedPhysicalEdges": 1,
+      "durationMs": 12022,
+      "tokens": {
+        "prompt_tokens": 3231,
+        "completion_tokens": 467,
+        "total_tokens": 3698
+      }
+    },
+    {
+      "id": "L18",
+      "schemaValid": true,
+      "semanticValid": true,
+      "rendered": true,
+      "requiresConfirmation": false,
+      "matchedShapes": 2,
+      "renderedNodes": 2,
+      "qualityWarnings": 0,
+      "nodes": [
+        2,
+        0,
+        0
+      ],
+      "edges": [
+        1,
+        0,
+        0
+      ],
+      "unrequestedPhysicalEdges": 0,
+      "durationMs": 12340,
+      "tokens": {
+        "prompt_tokens": 3228,
+        "completion_tokens": 495,
+        "total_tokens": 3723
+      }
+    },
+    {
+      "id": "L19",
+      "schemaValid": true,
+      "semanticValid": true,
+      "rendered": true,
+      "requiresConfirmation": false,
+      "matchedShapes": 2,
+      "renderedNodes": 3,
+      "qualityWarnings": 1,
+      "nodes": [
+        2,
+        1,
+        1
+      ],
+      "edges": [
+        1,
+        1,
+        1
+      ],
+      "unrequestedPhysicalEdges": 0,
+      "durationMs": 37970,
+      "tokens": {
+        "prompt_tokens": 6508,
+        "completion_tokens": 1515,
+        "total_tokens": 8023
+      }
+    },
+    {
+      "id": "L20",
+      "schemaValid": true,
+      "semanticValid": true,
+      "rendered": true,
+      "requiresConfirmation": true,
+      "matchedShapes": 3,
+      "renderedNodes": 3,
+      "qualityWarnings": 0,
+      "nodes": [
+        3,
+        0,
+        0
+      ],
+      "edges": [
+        2,
+        0,
+        0
+      ],
+      "unrequestedPhysicalEdges": 0,
+      "durationMs": 15080,
+      "tokens": {
+        "prompt_tokens": 3231,
+        "completion_tokens": 591,
+        "total_tokens": 3822
+      }
+    },
+    {
+      "id": "L21",
+      "schemaValid": true,
+      "semanticValid": true,
+      "rendered": true,
+      "requiresConfirmation": true,
+      "matchedShapes": 2,
+      "renderedNodes": 2,
+      "qualityWarnings": 0,
+      "nodes": [
+        0,
+        2,
+        2
+      ],
+      "edges": [
+        0,
+        1,
+        1
+      ],
+      "unrequestedPhysicalEdges": 1,
+      "durationMs": 12684,
+      "tokens": {
+        "prompt_tokens": 3229,
+        "completion_tokens": 491,
+        "total_tokens": 3720
+      }
+    },
+    {
+      "id": "L22",
+      "schemaValid": true,
+      "semanticValid": true,
+      "rendered": true,
+      "requiresConfirmation": false,
+      "matchedShapes": 3,
+      "renderedNodes": 3,
+      "qualityWarnings": 0,
+      "nodes": [
+        3,
+        0,
+        0
+      ],
+      "edges": [
+        0,
+        2,
+        2
+      ],
+      "unrequestedPhysicalEdges": 0,
+      "durationMs": 8943,
+      "tokens": {
+        "prompt_tokens": 3227,
+        "completion_tokens": 340,
+        "total_tokens": 3567
+      }
+    },
+    {
+      "id": "L23",
+      "schemaValid": true,
+      "semanticValid": true,
+      "rendered": true,
+      "requiresConfirmation": false,
+      "matchedShapes": 3,
+      "renderedNodes": 3,
+      "qualityWarnings": 0,
+      "nodes": [
+        3,
+        0,
+        0
+      ],
+      "edges": [
+        1,
+        1,
+        1
+      ],
+      "unrequestedPhysicalEdges": 0,
+      "durationMs": 16545,
+      "tokens": {
+        "prompt_tokens": 3229,
+        "completion_tokens": 649,
+        "total_tokens": 3878
+      }
+    },
+    {
+      "id": "L24",
+      "schemaValid": true,
+      "semanticValid": true,
+      "rendered": true,
+      "requiresConfirmation": false,
+      "matchedShapes": 3,
+      "renderedNodes": 3,
+      "qualityWarnings": 2,
+      "nodes": [
+        3,
+        0,
+        0
+      ],
+      "edges": [
+        0,
+        2,
+        2
+      ],
+      "unrequestedPhysicalEdges": 0,
+      "durationMs": 16346,
+      "tokens": {
+        "prompt_tokens": 3233,
+        "completion_tokens": 642,
+        "total_tokens": 3875
+      }
+    },
+    {
+      "id": "L25",
+      "schemaValid": true,
+      "semanticValid": true,
+      "rendered": true,
+      "requiresConfirmation": false,
+      "matchedShapes": 3,
+      "renderedNodes": 3,
+      "qualityWarnings": 0,
+      "nodes": [
+        2,
+        1,
+        1
+      ],
+      "edges": [
+        1,
+        1,
+        1
+      ],
+      "unrequestedPhysicalEdges": 0,
+      "durationMs": 9524,
+      "tokens": {
+        "prompt_tokens": 3230,
+        "completion_tokens": 362,
+        "total_tokens": 3592
+      }
+    },
+    {
+      "id": "L26",
+      "schemaValid": true,
+      "semanticValid": true,
+      "rendered": true,
+      "requiresConfirmation": false,
+      "matchedShapes": 2,
+      "renderedNodes": 2,
+      "qualityWarnings": 0,
+      "nodes": [
+        2,
+        0,
+        0
+      ],
+      "edges": [
+        0,
+        1,
+        1
+      ],
+      "unrequestedPhysicalEdges": 0,
+      "durationMs": 12310,
+      "tokens": {
+        "prompt_tokens": 3229,
+        "completion_tokens": 476,
+        "total_tokens": 3705
+      }
+    },
+    {
+      "id": "L27",
+      "schemaValid": true,
+      "semanticValid": true,
+      "rendered": true,
+      "requiresConfirmation": false,
+      "matchedShapes": 2,
+      "renderedNodes": 2,
+      "qualityWarnings": 0,
+      "nodes": [
+        2,
+        0,
+        0
+      ],
+      "edges": [
+        1,
+        0,
+        0
+      ],
+      "unrequestedPhysicalEdges": 0,
+      "durationMs": 12601,
+      "tokens": {
+        "prompt_tokens": 3227,
+        "completion_tokens": 489,
+        "total_tokens": 3716
+      }
+    },
+    {
+      "id": "L28",
+      "schemaValid": true,
+      "semanticValid": true,
+      "rendered": true,
+      "requiresConfirmation": false,
+      "matchedShapes": 2,
+      "renderedNodes": 2,
+      "qualityWarnings": 0,
+      "nodes": [
+        2,
+        0,
+        0
+      ],
+      "edges": [
+        0,
+        1,
+        0
+      ],
+      "unrequestedPhysicalEdges": 0,
+      "durationMs": 12907,
+      "tokens": {
+        "prompt_tokens": 3231,
+        "completion_tokens": 492,
+        "total_tokens": 3723
+      }
+    },
+    {
+      "id": "L29",
+      "schemaValid": true,
+      "semanticValid": true,
+      "rendered": true,
+      "requiresConfirmation": false,
+      "matchedShapes": 3,
+      "renderedNodes": 3,
+      "qualityWarnings": 0,
+      "nodes": [
+        3,
+        0,
+        1
+      ],
+      "edges": [
+        0,
+        2,
+        3
+      ],
+      "unrequestedPhysicalEdges": 0,
+      "durationMs": 17688,
+      "tokens": {
+        "prompt_tokens": 3233,
+        "completion_tokens": 703,
+        "total_tokens": 3936
+      }
+    },
+    {
+      "id": "L30",
+      "schemaValid": true,
+      "semanticValid": true,
+      "rendered": true,
+      "requiresConfirmation": false,
+      "matchedShapes": 3,
+      "renderedNodes": 3,
+      "qualityWarnings": 0,
+      "nodes": [
+        2,
+        1,
+        1
+      ],
+      "edges": [
+        1,
+        1,
+        1
+      ],
+      "unrequestedPhysicalEdges": 0,
+      "durationMs": 9363,
+      "tokens": {
+        "prompt_tokens": 3237,
+        "completion_tokens": 356,
+        "total_tokens": 3593
+      }
+    }
+  ],
+  "total": 30,
+  "schemaValid": 29,
+  "semanticValid": 29,
+  "rendered": 29,
+  "nodes": {
+    "precision": 0.75,
+    "recall": 0.6818181818181818,
+    "f1": 0.7142857142857143,
+    "correct": 60,
+    "extra": 20,
+    "missing": 28
+  },
+  "edges": {
+    "precision": 0.625,
+    "recall": 0.5660377358490566,
+    "f1": 0.594059405940594,
+    "correct": 30,
+    "extra": 18,
+    "missing": 23
+  },
+  "unrequestedPhysicalEdges": 6,
+  "matchedShapes": 70,
+  "renderedNodes": 82,
+  "patches": [
+    {
+      "id": "M01",
+      "pass": false,
+      "durationMs": 3289,
+      "tokens": {
+        "prompt_tokens": 1230,
+        "completion_tokens": 86,
+        "total_tokens": 1316
+      }
+    },
+    {
+      "id": "M02",
+      "pass": true,
+      "durationMs": 5287,
+      "tokens": {
+        "prompt_tokens": 1239,
+        "completion_tokens": 199,
+        "total_tokens": 1438
+      }
+    },
+    {
+      "id": "M03",
+      "pass": false,
+      "error": "SCHEMA_INVALID",
+      "durationMs": 8833,
+      "tokens": {
+        "prompt_tokens": 1232,
+        "completion_tokens": 358,
+        "total_tokens": 1590
+      }
+    }
+  ],
+  "tokens": {
+    "prompt_tokens": 113751,
+    "completion_tokens": 20360,
+    "total_tokens": 134111
+  }
+}

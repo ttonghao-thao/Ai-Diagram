@@ -6,14 +6,11 @@ const EMPTY_PREFS: ShapePreferences = { mappings: {}, favorites: [], deviceTypes
 const TYPE_LABELS = { stencil: '原生图形', svg: 'SVG', cell_template: '组合模板' };
 
 export function MaterialPreview({ item }: { item: Material }) {
-  const label = item.nameZh ?? item.name;
-  if (item.assetType === 'svg') {
-    return <img src={api.shapePreview(item.id)} alt={label} width={140} height={100} />;
-  }
-  return <>
-    {item.thumbnail && <img src={api.shapeThumbnail(item.id)} alt={label} width={140} height={100} />}
-    <p><a href={api.shapePreview(item.id)} download>下载原生图形预览</a></p>
-  </>;
+  const [failed, setFailed] = useState<string>();
+  const source = item.assetType === 'svg' ? api.shapePreview(item.id) : item.thumbnail ? api.shapeThumbnail(item.id) : null;
+  if (!source || failed === source) return <p className="hint" role="status">此素材暂无可用预览。</p>;
+  return <img key={source} src={source} alt={item.nameZh ?? item.name} width={140} height={100}
+    onError={() => setFailed(source)} />;
 }
 
 export function Themes({ themes }: { themes: Theme[] }) {
@@ -146,6 +143,7 @@ export function Materials() {
             <h3>{selected.nameZh ?? selected.name}</h3>
             <code>{selected.id}</code>
             <MaterialPreview item={selected} />
+            {selected.assetType !== 'svg' && <p><a href={api.shapePreview(selected.id)} download>下载 .drawio</a></p>}
             {selected.assetType === 'cell_template' && <p>组合模板可导出到 draw.io 素材库。</p>}
             <div className="toolbar">
               <button disabled={busy} onClick={() => update({ favorites: prefs.favorites.includes(selected.id)

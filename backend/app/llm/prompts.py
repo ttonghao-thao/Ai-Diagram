@@ -21,7 +21,11 @@ def graph_schema_text() -> str:
     return (_CONTRACTS / "graph.schema.json").read_text(encoding="utf-8")
 
 
-PARSE_GRAPH_SYSTEM_PROMPT = """你是一个严格的网络/业务拓扑结构化助手。把用户的自然语言描述转换成一个符合下方 JSON Schema 的 GraphDocument。
+def patch_schema_text() -> str:
+    return (_CONTRACTS / "patch.schema.json").read_text(encoding="utf-8")
+
+
+PARSE_GRAPH_SYSTEM_PROMPT = """你是一个严格的网络/业务拓扑结构化助手。把用户的自然语言描述转换成一个符合数据契约的 GraphDocument。
 
 硬性规则：
 1. 只输出一个 JSON 对象（GraphDocument），不要输出任何解释、Markdown 或代码块。
@@ -41,8 +45,6 @@ PARSE_GRAPH_SYSTEM_PROMPT = """你是一个严格的网络/业务拓扑结构化
 14. 物理链路的隐藏箭头或标签是视觉配置，不改变已有实体、方向和连接事实。
 15. 明确的设备数量必须逐台输出。例如“三台服务器连交换机1”输出服务器 01、02、03 三个 kind="server" 节点，各有一条到交换机1的物理边。“两台设备”输出设备 01、02 两个 kind="generic" 节点，保留原始类型“设备”。“交换机1”中的数字是编号。连接两端都有多台且未说明配对时，使用 AMBIGUOUS_RELATION 警告。“通公网”表达可达性，使用 logical 边。
 
-JSON Schema（GraphDocument 1.1）：
-{schema}
 """
 
 PARSE_GRAPH_USER_TEMPLATE = """图类型：{diagram_type}
@@ -60,12 +62,11 @@ def parse_graph_system_prompt() -> str:
     # literal JSON examples ({code: "AMBIGUOUS_RELATION", ...}) which format()
     # treats as replacement fields (KeyError: 'code' in the first real LLM
     # call). A precise placeholder replace is brace-safe.
-    return (PARSE_GRAPH_SYSTEM_PROMPT.replace("{schema}", graph_schema_text())
-            .replace("{themes}", ", ".join(theme_catalog()))
+    return (PARSE_GRAPH_SYSTEM_PROMPT.replace("{themes}", ", ".join(theme_catalog()))
             .replace("{devices}", ", ".join(device_aliases())))
 
 
-PROPOSE_PATCH_SYSTEM_PROMPT = """你是一个拓扑增量修改助手。根据用户指令和当前 GraphDocument 输出一个符合下方 JSON Schema 的 GraphPatch。
+PROPOSE_PATCH_SYSTEM_PROMPT = """你是一个拓扑增量修改助手。根据用户指令和当前 GraphDocument 输出一个符合数据契约的 GraphPatch。
 
 硬性规则：
 1. 只输出一个 JSON 对象（GraphPatch），不得重新生成整张图。
@@ -77,16 +78,15 @@ PROPOSE_PATCH_SYSTEM_PROMPT = """你是一个拓扑增量修改助手。根据�
 7. 使用 update_layout 表达算法、方向和相对布局约束，使用 update_theme 表达主题、线路和标签偏好，id 是当前 diagramId。两者仅改用户明确指定的选项。
 8. 不生成坐标、XML、图像数据、底层样式或 Shape ID。只有用户给出确切素材 ID 时可以原样传递 style.shapeId，由本地素材目录校验。
 
-JSON Schema（GraphPatch v1）：
-{schema}
 """
 
 
 def propose_patch_system_prompt() -> str:
-    # See parse_graph_system_prompt: brace-safe placeholder substitution.
-    return PROPOSE_PATCH_SYSTEM_PROMPT.replace(
-        "{schema}", (_CONTRACTS / "patch.schema.json").read_text(encoding="utf-8")
-    )
+    return PROPOSE_PATCH_SYSTEM_PROMPT
+
+
+def include_json_schema(prompt: str, schema: str) -> str:
+    return f"{prompt.rstrip()}\n\nJSON Schema：\n{schema}"
 
 
 def propose_patch_user_prompt(instruction: str, graph_json: str, base_version: int) -> str:

@@ -15,7 +15,10 @@ import { checkQuality, type QualityContext } from './quality/check.js';
 import { resolveDrawing, type ResolveOptions } from './shapes/resolve.js';
 import { serializeDrawio } from './drawio/xmlWriter.js';
 import { parseDrawioXml, validateStructure } from './drawio/xmlReader.js';
+import { repairDrawioXml } from './drawio/xmlRepair.js';
 import { loadCustomIcons } from './shapes/iconRegistry.js';
+import { searchOfficialShapes } from './shapes/search.js';
+import { loadRouteSolver, type RoutingEngine, type RoutingOptions } from './routing/libavoidRouter.js';
 import { validateGraph } from './validate.js';
 
 function printIssues(issues: ValidationIssue[]): void {
@@ -53,11 +56,25 @@ function optionalArgValue(args: string[], flag: string): string | undefined {
 
 interface RendererContext extends ResolveOptions, LocalLayoutOptions, QualityContext {
   scope?: 'local' | 'global';
+  routingEngine?: RoutingEngine;
+  routableEdges?: string[];
+  protectedRoutingEdges?: string[];
+  routingChangedNodes?: string[];
 }
 
-function writeOutput(file: string, body: string): void {
+async function routingOptions(context: RendererContext): Promise<RoutingOptions | undefined> {
+  const engine = context.routingEngine ?? 'legacy';
+  if (engine === 'legacy') return undefined;
+  if (engine !== 'libavoid' && engine !== 'auto') throw new RenderError('SCHEMA_INVALID', 'invalid routing engine');
+  const solve = await loadRouteSolver().catch(() => undefined);
+  return { engine, solve, affectedEdges: new Set(context.routableEdges),
+    protectedEdges: new Set(context.protectedRoutingEdges), affectedNodes: new Set(context.routingChangedNodes),
+    local: context.scope === 'local' };
+}
+
+function writeOutput(file: string, body: string, exclusive = false): void {
   mkdirSync(path.dirname(path.resolve(file)), { recursive: true });
-  writeFileSync(file, body, 'utf8');
+  writeFileSync(file, body, { encoding: 'utf8', flag: exclusive ? 'wx' : 'w' });
 }
 
 function drawingInput(args: string[], command: string) {
@@ -75,7 +92,7 @@ async function cmdGenerate(args: string[]): Promise<number> {
   const started = performance.now();
   const { doc, warnings, drawing, output, context } = drawingInput(args, 'generate');
   const resolvedAt = performance.now();
-  const layout = await layoutGraph(doc, drawing);
+  const layout = await layoutGraph(doc, drawing, context.unknownBoxes, await routingOptions(context));
   const laidOutAt = performance.now();
   const xml = serializeDrawio(doc, layout);
   const serializedAt = performance.now();
@@ -94,7 +111,9 @@ async function cmdGenerate(args: string[]): Promise<number> {
 
 async function cmdResolve(args: string[]): Promise<number> {
   const { doc, drawing, output, context } = drawingInput(args, 'resolve');
-  const layout = context.scope === 'local' ? layoutLocal(doc, drawing, context) : await layoutGraph(doc, drawing, context.unknownBoxes);
+  const routing = await routingOptions(context);
+  const layout = context.scope === 'local' ? layoutLocal(doc, drawing, context, routing) :
+    await layoutGraph(doc, drawing, context.unknownBoxes, routing);
   writeOutput(output, JSON.stringify({ ...drawing, pageWidth: layout.pageWidth, pageHeight: layout.pageHeight }));
   return 0;
 }
@@ -128,9 +147,11 @@ function printUsage(): void {
   console.log(`Usage: node dist/src/cli.js <command> [options]
 
 Commands:
-  generate --input <graph.json> --output <file.drawio> [--icons-dir <dir>]   Validate graph, run ELK layout, write draw.io XML
+  generate --input <graph.json> --output <file.drawio> [--context <context.json>]   Run ELK layout and write draw.io XML
   resolve   --input <graph.json> --output <resolved.json> [--context <context.json>]
   quality   --input <graph.json> --drawio <file.drawio> --output <quality.json>
+  shape-search --input <query.json> --output <ids.json>  Rank local catalog IDs
+  repair --input <file.drawio> --output <candidate.drawio> [--normalize] [--report <diff.json>]
   validate  --input <file.drawio>                                            Structural validation of an uncompressed draw.io file
 
 Options:
@@ -147,6 +168,32 @@ async function main(argv: string[]): Promise<number> {
   }
   if (command === 'resolve') return await cmdResolve(rest);
   if (command === 'quality') return cmdQuality(rest);
+  if (command === 'repair') {
+    const input = argValue(rest, '--input', command);
+    const output = argValue(rest, '--output', command);
+    if (path.resolve(input) === path.resolve(output) || existsSync(output)) {
+      throw new RenderError('USAGE', 'repair requires a new output file');
+    }
+    const report = optionalArgValue(rest, '--report');
+    if (report && (existsSync(report) || path.resolve(report) === path.resolve(output))) {
+      throw new RenderError('USAGE', 'repair requires a new and separate report file');
+    }
+    const result = await repairDrawioXml(readFileSync(input, 'utf8'), rest.includes('--normalize'));
+    writeOutput(output, result.xml, true);
+    if (report) writeOutput(report, JSON.stringify(result.report), true);
+    return 0;
+  }
+  if (command === 'shape-search') {
+    const raw = readJsonFile(argValue(rest, '--input', command)) as { query?: unknown; ids?: unknown } | null;
+    if (typeof raw?.query !== 'string' || raw.query.length > 320 ||
+        (raw.ids !== undefined && (!Array.isArray(raw.ids) || raw.ids.length > 5000 ||
+          raw.ids.some(id => typeof id !== 'string')))) {
+      throw new RenderError('SCHEMA_INVALID', 'shape-search expects a query and optional catalog IDs');
+    }
+    const ids = await searchOfficialShapes(raw.query, raw.ids);
+    writeOutput(argValue(rest, '--output', command), JSON.stringify(ids));
+    return 0;
+  }
   if (command === 'validate') {
     return cmdValidate(rest);
   }

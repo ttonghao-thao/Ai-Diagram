@@ -694,3 +694,98 @@ Ollama 0.40.11，`qwen3.5:2b`，模型摘要前缀 `0689d44085e0`。经本地 Op
 | 回归 | `.venv/bin/python -m pytest backend/tests` 127 项通过，1 项 Starlette 依赖弃用提示。`npm --prefix renderer test` 71 项通过，`npm --prefix frontend run build` 通过。 |
 
 照片中重叠的上联端点、端口号和完整型号需对照原图或链路清单核对。实际 Windows draw.io Desktop 编辑和目标服务器页面未验证。
+
+## 21. 选图标时直接显示素材预览（2026-11-26）
+
+- 原有缩略图接口只命中 13 张 Cisco PNG，`aws4.change_set` 等无缩略图的素材在工作台只能下载预览。`scripts/render_catalog_previews.py` 使用清单固定的 draw.io v32.7.7 Viewer 离线生成 2,276 张 PNG。`renderer/assets/previews/catalog.zip` 与已有 PNG 共同覆盖 2,289 项内置素材。
+- `backend/app/api/materials.py` 用现有详情字段 `thumbnail` 和 `/shapes/{id}/thumbnail` 响应提供本地 PNG。`frontend/src/components/Materials.tsx` 共用 `MaterialPreview` 完成选图标和素材库内联显示。SVG 通过原文件显示，自定义原生素材缺少预览时显示状态提示。
+- 用 `python scripts/render_catalog_previews.py --drawio-webapp ... --chrome ...` 完成批量渲染。通过 ZIP 完整性检查，并逐张解码核对 2,276 张 PNG 均有画面。`catalog.zip` 的 SHA-256 为 `5f5ebff0f4e2ff58f43891c0a5f1d0ed1f7052fc5ca8bbf631a3aba986585a8e`。
+- Chrome 复测从 `cloud` 搜索选中 `aws4.change_set` 后直接显示图形，也验证了 Cisco、上传 SVG、加载失败提示和切换后的恢复。应用素材并导出 `.drawio` 后核对 `mxgraph.aws4.change_set` 与原图 48 条边。前端构建、后端 128 项（1 项 Starlette 弃用提示）和渲染器 71 项测试均通过。
+
+目标服务器页面未验证。从 `.drawio` 提取的自定义原生素材需要独立缩略图才能内联预览。
+
+## 22. V1.3 优化方案基线核验（2026-12-01）
+
+[V1.3 优化方案](docs/13_V1_3_OPTIMIZATION_PLAN.md)采用 2026-12-01 提供的评审稿，保留正文。当前产品基线为 V1.2 提交 `df9a3f89ed615dc48c27ec90c8d840abbbc362b8`。工作区还包含第 21 节的原生素材预览改动。本次对齐方案和基线，产品代码尚处于 V1.2。
+
+### 本机实测
+
+运行环境为 macOS arm64、Node.js v22.22.1、Python 3.12.13。使用现有依赖执行以下命令。记录按已提交基线和含预览改动的工作区列出。
+
+| 命令 | V1.2 隔离检出 | 当前工作区 |
+|---|---|---|
+| `npm --prefix renderer test` | 71 项通过 | 71 项通过 |
+| `.venv/bin/python -m pytest backend/tests` | 127 项通过，1 条 Starlette 弃用提示 | 128 项通过，1 条同样提示 |
+| `npm --prefix frontend run build` | 通过 | 通过 |
+| `.venv/bin/python scripts/validate_fixtures.py` | 5 份 Graph 和 1 份预制 XML 通过 | 同左 |
+
+以表中的 `fixtures/` 相对路径为输入，使用现有 Renderer 在临时目录生成原生图纸及报告，再执行结构校验。`$fixture`、`$drawio`、`$report` 分别为输入、输出图纸和质量报告路径。
+
+```bash
+node renderer/dist/src/cli.js generate --input "fixtures/$fixture" --output "$drawio" --report "$report"
+node renderer/dist/src/cli.js validate --input "$drawio"
+```
+
+| Graph | 节点 / 边 | 命中非兜底图形 | 质量错误 / 告警 |
+|---|---:|---:|---|
+| `network.graph.json` | 6 / 5 | 6 / 6 | 0 / 0 |
+| `templates/enterprise_network.graph.json` | 13 / 12 | 13 / 13 | 0 / 0 |
+| `v1_2_network.graph.json` | 9 / 8 | 9 / 9 | 0 / 0 |
+| `templates/multi_site_network.graph.json` | 28 / 48 | 27 / 28 | 0 / 1，直播矩阵触发 `UNKNOWN_DEVICE_TYPE` |
+| `business.graph.json` | 5 / 4 | 5 / 5 | 0 / 0 |
+
+五份图纸均通过 `validate`。上表的图形命中数来自 Renderer 的 `matchedShapes`，明确图标匹配率仍需单独标注真值。现有质量检查记录设备及标签碰撞，未统计连线交叉数、折点数或独立路由耗时。新旧引擎对照需固定节点位置，加入可复现的密集障碍及回导保真样例，并补齐这些指标。
+
+### 上游核对与待验收项
+
+- 素材清单已固定到方案引用的 `drawio-mcp` 提交。上游 Shape Search 返回 `style`、尺寸和标题，且会将部分图片相对路径改为在线地址。接入时应按本地素材 ID 返回已验证的资源，保留中文别名、收藏、个人素材和现有 API 分页。[固定版本 Shape Search](https://github.com/jgraph/drawio-mcp/blob/b7941af5541ba45edb72d6db164302294bf6cb40/shared/shape-search.js)
+- 上游路由封装优先从 CDN 缓存加载代码，固定快照同时提供本地 Node、WASM 和路由 core。离线路由验证应直接使用固定资产并保留现有手工折点、端点及局部编辑保护。[固定版本路由适配](https://github.com/jgraph/drawio-mcp/blob/b7941af5541ba45edb72d6db164302294bf6cb40/mcp-tool-server/src/libavoid-pass.js) · [本地资源说明](https://github.com/jgraph/drawio-mcp/blob/b7941af5541ba45edb72d6db164302294bf6cb40/mcp-tool-server/vendor/libavoid/README.md)
+- 当前导入支持受限解压的单页 XML，并安全拒绝多页文件。V1.3 的多页定向修改需要保真验证，原始快照、非目标页和未知 cell 继续受保护。
+- 真实模型复跑、libavoid 对照、Windows draw.io Desktop 和目标环境均待验收。旧 2B 模型与部署实测在[遗留问题](docs/11_OPEN_ISSUES.md)中持续跟踪。
+
+## 23. V1.3 分阶段实现与验证（2026-12-01）
+
+基线为 V1.2 提交 `df9a3f89ed615dc48c27ec90c8d840abbbc362b8`。开发按[优化方案第 9 节](docs/13_V1_3_OPTIMIZATION_PLAN.md#9-实施顺序与验收)推进。现有 GraphDocument 1.0/1.1、GraphPatch 和版本目录继续使用。新引擎为可选配置，默认值为 `SHAPE_SEARCH_ENGINE=legacy`、`ROUTING_ENGINE=legacy`、`LLM_RESPONSE_FORMAT=json_object`。
+
+| 阶段 | 实现与验证 |
+|---|---|
+| 基线与素材 | 固定 6 份 Graph 和现有自然语言真值。官方 Shape Search 经现有 Renderer CLI 返回本地素材 ID，保留中文别名、个人素材、收藏、过滤和分页。测试覆盖精确 ID、拼写误差和素材详情。 |
+| 线路由与质量 | 本地 libavoid 提供正交候选，保留端点、明确直线、手工折点和保护节点。按碰撞优先判断候选，兼顾交叉、折点和长度。增量仅计算受影响线路，求解不可用或超出批量范围时沿用现有路径。质量报告记录实际引擎、上游提交、一次有限避障尝试、前后碰撞、交叉、折点、长度与耗时。 |
+| XML 与版本 | 支持选定 `pageId` 的多页回导及续编，后端验证页数、各页 cell 和合计解压大小。压缩目标页续编后保持压缩，非目标页按原字节保留。CLI `repair` 写入独立候选文件并报告修复，现有版本预览和乐观锁继续保护原文件。 |
+| AI 语义 | 原生 JSON Schema 响应可选，供应商拒绝时回到兼容路径。快速路径的 Prompt 保留语义规则，Schema 从响应格式传递；回退时把完整契约放回 Prompt。Patch 预览支持内容、样式和布局范围，服务端拒绝超范围变更及布局请求解除锁定。 |
+| 扩展类型试验 | 固定上游的 Semantic 及 Convert 在断网环境通过流程图、泳道图、ER、Mermaid 时序图、PlantUML 时序图 5 个 XML 生产和回读试验。已有导入器无法映射大部分专属对象，GraphDocument 仍只支持两种正式图纸类型。[策略试验证据](docs/evidence/v1_3_strategy_trials.json) |
+
+### 验证
+
+| 命令或环境 | 实测结果 |
+|---|---|
+| `npm --prefix renderer test` | 72 项通过 |
+| `.venv/bin/python -m pytest backend/tests -o addopts='' -q` | 133 项通过，1 条 Starlette 弃用提示 |
+| `npm --prefix frontend run build` | 构建通过 |
+| `.venv/bin/python scripts/validate_fixtures.py` | 6 份 Graph 与 1 份预制 XML 通过 |
+| `sandbox-exec -p '(version 1) (allow default) (deny network*)' .venv/bin/python scripts/benchmark_v1_3_routing.py --xsd --output docs/evidence/v1_3_routing.json` | 18 次断网绘图均通过结构和本地 XSD 校验。每份样例三种引擎的节点几何、cell ID、分组和端点一致。[路由证据](docs/evidence/v1_3_routing.json) |
+| 临时 FastAPI 和本机 Chrome | 启动、避障图生成、浏览器多页选择、回导提交及主题修改通过。导出核对参考页原字节。模糊搜索 `aws change sets` 命中 `aws4.change_set`，内联 PNG 实际解码与收藏通过。 |
+| `docker build --progress plain --tag ai-diagram-studio:latest --file deploy/Dockerfile .` | 隔离 Linux arm64，Docker Engine 29.10.1、Compose v5.8.1，实际构建并启动通过。 |
+| `docker compose up -d --wait --no-build` 及 `--force-recreate` | 数据和日志写入测试宿主机目录。重建前后下载 SHA-256 均为 `b87c098dbd40fc1861dd7035f18dfedb64a1e28cc00dc774a8ea69a7d348e3d9`。 |
+| `docker run --network none` | 断网容器内健康检查、官方素材检索、PNG 预览、libavoid 避障和下载通过，导出哈希与 Compose 一致。 |
+| `shasum -a 256 -c SHA256SUMS` | 11 项固定的上游文件与许可证校验通过。[上游版本与许可](renderer/vendor/drawio-mcp/README.md) |
+
+密集障碍样例中，`auto` 的设备或文字碰撞从 2 降到 0，折点从 1 增至 5，路径总长从 778.1 增至 1010.1。三机房样例的 32 个严格内部交叉未改善，该样例的设备与文字碰撞原为 0。现阶段保留原路由作为默认值。
+
+### 真实模型结果
+
+本机 Ollama 0.40.11，`qwen3.5:2b` 模型摘要前缀 `0689d44085e0`，4K 上下文、`reasoning_effort=none`、原生 JSON Schema、补一次语义修复。固定基础集包含 30 条生成和 3 条 Patch，附加复杂集的分母为 2。
+
+| 口径 | 可渲染 | 节点 F1 | 连线 F1 | Patch | Token 总数 |
+|---|---:|---:|---:|---:|---:|
+| 完整 Schema 同时出现在 Prompt 和响应格式 | 29 / 30 | 71.4% | 59.4% | 1 / 3 | 134,111 |
+| 原生路径精简 Prompt | 30 / 30 | 66.7% | 56.6% | 2 / 3 | 49,282 |
+| 原生路径精简 Prompt，附加复杂集 | 1 / 2 | 11.1% | 26.7% | — | 2,173 |
+
+精简 Prompt 后，基础集仍存在 9 条真值之外的草稿物理连线。附加复杂集有 1 条请求达到 40 秒超时。2B 模型低于方案语义门槛，保留现有兼容响应默认值。[基础集原始记录](docs/evidence/v1_3_local_qwen_2b.json) · [基础集精简后](docs/evidence/v1_3_local_qwen_2b_compact.json) · [复杂集原始记录](docs/evidence/v1_3_local_qwen_2b_complex.json) · [复杂集精简后](docs/evidence/v1_3_local_qwen_2b_compact_complex.json)
+
+### 待验收
+
+- 9B 模型的官方 Ollama 下载重定向被网络检查拒绝。现有 2B 模型能用于本机回归，目标模型质量和部署延迟仍待核对。
+- Windows draw.io Desktop 实机验收为 BLOCKED。目标服务器尚未部署验证。
+- 扩展图纸类型等待稳定的业务契约与语义回读，试验工具可独立复现。

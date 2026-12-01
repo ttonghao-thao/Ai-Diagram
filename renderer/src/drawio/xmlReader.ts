@@ -76,11 +76,15 @@ function parseGeometry(raw: unknown): ParsedGeometry | undefined {
   };
 }
 
-/** Parse uncompressed single-page draw.io XML. Throws RenderError on unsupported content. */
-export function parseDrawioXml(xml: string): ParsedDrawio {
-  if (Buffer.byteLength(xml) > 10 * 1024 * 1024 || /<!DOCTYPE|<!ENTITY/i.test(xml)) {
+export function guardDrawioXml(xml: string): void {
+  if (Buffer.byteLength(xml) > 10 * 1024 * 1024 || /\0|<!\s*(?:DOCTYPE|ENTITY)/i.test(xml)) {
     throw new RenderError(ErrorCodes.DRAWIO_UNSUPPORTED_CONTENT, 'XML size or entity declaration is not supported');
   }
+}
+
+/** Parse uncompressed single-page draw.io XML. Throws RenderError on unsupported content. */
+export function parseDrawioXml(xml: string): ParsedDrawio {
+  guardDrawioXml(xml);
   if (XMLValidator.validate(xml) !== true) throw new RenderError(ErrorCodes.DRAWIO_PARSE_FAILED, 'XML is not well-formed');
   let parsed: Record<string, unknown>;
   try {

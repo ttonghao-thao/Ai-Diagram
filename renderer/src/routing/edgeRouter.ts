@@ -1,6 +1,7 @@
 import type { Geometry, GraphDocument, GraphEdge, Point } from '../types.js';
 import { edgeCellId, nodeCellId } from '../types.js';
 import type { ResolvedDrawing, ResolvedEdge } from '../shapes/resolve.js';
+import { ROUTING_UPSTREAM, type Pin, type RoutingOptions, type RoutingRequest } from './libavoidRouter.js';
 
 const EPSILON = 0.001;
 const CLEARANCE = 12;
@@ -37,6 +38,15 @@ export function crosses(a: Point, b: Point, box: Geometry): boolean {
 
 export function pathCrosses(points: Point[], box: Geometry): boolean {
   return points.some((point, index) => index > 0 && crosses(points[index - 1], point, box));
+}
+
+export function orientation(a: Point, b: Point, c: Point): number {
+  return (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);
+}
+
+export function segmentsCross(a: Point, b: Point, c: Point, d: Point): boolean {
+  return orientation(a, b, c) * orientation(a, b, d) < 0 &&
+    orientation(c, d, a) * orientation(c, d, b) < 0;
 }
 
 export function labelBox(box: Geometry, size?: { width: number; height: number }): Geometry | undefined {
@@ -94,14 +104,18 @@ function attachment(box: Geometry, next: Point): [number, number] {
   return Math.abs(dx) > Math.abs(dy) ? [dx < 0 ? 0 : 1, 0.5] : [0.5, dy < 0 ? 0 : 1];
 }
 
-function routeStyle(edge: ResolvedEdge, source: Geometry, target: Geometry, points: Point[], useBends: boolean, legacy: boolean): string {
+function routeStyle(
+  edge: ResolvedEdge, source: Geometry, target: Geometry, points: Point[],
+  useBends: boolean, legacy: boolean, pins?: [Pin, Pin],
+): string {
   const base = edge.style.endsWith(';') ? edge.style : edge.style + ';';
   if (!useBends) return base;
   const a = center(source);
   const b = center(target);
   if (!points.length && a.x === b.x && a.y === b.y) return 'edgeStyle=orthogonalEdgeStyle;' + base;
-  const [exitX, exitY] = attachment(source, points[0] ?? center(target));
-  const [entryX, entryY] = attachment(target, points.at(-1) ?? center(source));
+  const [[exitX, exitY], [entryX, entryY]] = pins ?? [
+    attachment(source, points[0] ?? center(target)), attachment(target, points.at(-1) ?? center(source)),
+  ];
   const routingStyle = points.length && !legacy ? 'edgeStyle=segmentEdgeStyle' : 'edgeStyle=orthogonalEdgeStyle';
   // Explicit endpoint anchors from the caller stay above automatic anchors.
   return `${routingStyle};exitX=${exitX};exitY=${exitY};entryX=${entryX};entryY=${entryY};${base}`;
@@ -110,12 +124,27 @@ function routeStyle(edge: ResolvedEdge, source: Geometry, target: Geometry, poin
 export function routeDrawing(
   doc: GraphDocument, drawing: ResolvedDrawing, geometries: Map<string, Geometry>,
   hints = new Map<string, Point[]>(), extraObstacles: Geometry[] = [],
+  options?: RoutingOptions,
 ): Map<string, Point[]> {
+  const started = performance.now();
+  const alternatives = options?.engine && options.engine !== 'legacy' ? options : undefined;
+  const candidates: Array<{ request: RoutingRequest; base: ResolvedEdge; source: Geometry; target: Geometry;
+    boxes: Geometry[]; path: Point[]; collisions: number }> = [];
+  const drawnPaths = new Map<string, Point[]>();
+  const affected = new Set(alternatives?.affectedNodes);
+  if (alternatives?.local) {
+    for (const node of doc.nodes) {
+      const before = node.geometry;
+      const after = geometries.get(nodeCellId(node.id));
+      if (after && (!before || before.x !== after.x || before.y !== after.y ||
+          before.width !== after.width || before.height !== after.height)) affected.add(node.id);
+    }
+  }
   const obstacles = doc.nodes.flatMap((node) => {
     const box = geometries.get(nodeCellId(node.id));
     if (!box) return [];
     const label = labelBox(box, drawing.nodes[node.id].labelSize);
-    return [{ id: node.id, box }, ...(label ? [{ id: node.id, box: label }] : [])];
+    return [{ id: node.id, box, terminal: true }, ...(label ? [{ id: node.id, box: label, terminal: false }] : [])];
   });
   const paths = new Map<string, Point[]>();
   for (const graphEdge of doc.edges) {
@@ -131,18 +160,114 @@ export function routeDrawing(
     const useBends = !manual && (edge.routing === 'orthogonal' ||
       (edge.routing === 'auto' && (!clearPath([a, b], boxes) || graphEdge.source === graphEdge.target)));
     const waypoints = manual ?? (useBends ? orthogonal(a, b, boxes, hints.get(edgeCellId(graphEdge.id)) ?? [])?.slice(1, -1) : undefined) ?? [];
+    const base = alternatives ? { ...edge } : undefined;
     edge.waypoints = waypoints;
     edge.style = routeStyle(edge, source, target, waypoints, useBends, doc.schemaVersion === '1.0');
     if (pathCrosses([a, ...waypoints, b], source) && graphEdge.source === graphEdge.target && !waypoints.length) {
       edge.style = 'orthogonalLoop=1;loopStyle=loopEdgeStyle;' + edge.style;
     }
     if (waypoints.length) paths.set(edgeCellId(graphEdge.id), waypoints);
+    if (alternatives) drawnPaths.set(graphEdge.id, pathForEdge(graphEdge, waypoints, geometries, edge.style));
+    if (!alternatives || !base || !useBends || graphEdge.source === graphEdge.target || alternatives.protectedEdges?.has(graphEdge.id) ||
+        (alternatives.local && !alternatives.affectedEdges?.has(graphEdge.id) &&
+          !affected.has(graphEdge.source) && !affected.has(graphEdge.target))) continue;
+    if ([graphEdge.source, graphEdge.target].some(id => /(?:^|;)rotation=(?!0(?:;|$))/.test(drawing.nodes[id].style))) continue;
+    const exit = connectionPin(edge.style, 'exit');
+    const entry = connectionPin(edge.style, 'entry');
+    if (!exit || !entry) continue;
+    const old = [pinPoint(source, exit), ...waypoints, pinPoint(target, entry)];
+    const collisions = boxes.filter(box => pathCrosses(old, box)).length;
+    if (alternatives.engine === 'auto' && !collisions) continue;
+    candidates.push({ request: { id: graphEdge.id, source: graphEdge.source, target: graphEdge.target, exit, entry },
+      base, source, target, boxes, path: old, collisions });
+  }
+  if (alternatives) {
+    let accepted = 0;
+    let cleared = 0;
+    let unavailable = false;
+    // Keep the synchronous WASM solve bounded within the CLI request.
+    const batch = obstacles.length + extraObstacles.length <= 500 ? candidates.slice(0, 128) : [];
+    let routes: Record<string, Point[]> = Object.create(null);
+    if (batch.length) {
+      const vertices = obstacles.map(({ id, box, terminal }, index) => ({ id: terminal ? id : `/label/${index}`, box }));
+      extraObstacles.forEach((box, index) => vertices.push({ id: `/obstacle/${index}`, box }));
+      try {
+        if (alternatives.solve) routes = alternatives.solve(vertices, batch.map(({ request }) => request));
+        else unavailable = true;
+      } catch {
+        unavailable = true;
+      }
+    }
+    for (const { request, base, source, target, boxes, path, collisions } of batch) {
+      const waypoints = routes[request.id];
+      if (!waypoints || waypoints.some(point => !Number.isFinite(point.x) || !Number.isFinite(point.y))) continue;
+      const points = [path[0], ...waypoints, path.at(-1)!];
+      if (points.some((point, i) => i > 0 && Math.abs(point.x - points[i - 1].x) > EPSILON &&
+          Math.abs(point.y - points[i - 1].y) > EPSILON) || !clearPath(points, boxes)) continue;
+      if (!collisions) {
+        const crossingDelta = pathCrossings(points, drawnPaths, request.id) - pathCrossings(path, drawnPaths, request.id);
+        if (crossingDelta > 0 || (crossingDelta === 0 &&
+            (waypoints.length > path.length - 2 || length(points) > length(path) + EPSILON))) continue;
+      }
+      const edge = drawing.edges[request.id];
+      edge.waypoints = waypoints;
+      edge.style = routeStyle(base, source, target, waypoints, true, false, [request.exit, request.entry]);
+      const key = edgeCellId(request.id);
+      if (waypoints.length) paths.set(key, waypoints);
+      else paths.delete(key);
+      drawnPaths.set(request.id, points);
+      accepted++;
+      cleared += collisions;
+    }
+    const fallback = candidates.length - accepted;
+    const collisionsBefore = candidates.reduce((sum, candidate) => sum + candidate.collisions, 0);
+    drawing.routing = { requested: alternatives.engine, engine: accepted ? (fallback ? 'mixed' : 'libavoid') : 'legacy',
+      attempted: batch.length, accepted, fallback, ms: performance.now() - started,
+      repairAttempts: batch.length && !unavailable ? 1 : 0, collisionsBefore, collisionsAfter: collisionsBefore - cleared,
+      ...(batch.length && !unavailable ? { upstreamCommit: ROUTING_UPSTREAM } : {}), ...(unavailable ? { unavailable } : {}) };
+    if (unavailable) drawing.warnings.push({ code: 'ROUTING_ENGINE_UNAVAILABLE',
+      message: 'libavoid 无法运行，已使用现有路由。', requiresConfirmation: false });
+  } else {
+    drawing.routing = { requested: 'legacy', engine: 'legacy', attempted: 0, accepted: 0, fallback: 0,
+      ms: performance.now() - started, repairAttempts: 0, collisionsBefore: 0, collisionsAfter: 0 };
   }
   return paths;
 }
 
-export function pathForEdge(edge: GraphEdge, points: Point[], geometries: Map<string, Geometry>): Point[] {
+function pathCrossings(points: Point[], drawnPaths: Map<string, Point[]>, edgeId: string): number {
+  let crossings = 0;
+  for (const [otherId, other] of drawnPaths) {
+    if (edgeId === otherId) continue;
+    for (let i = 1; i < points.length; i++) {
+      for (let j = 1; j < other.length; j++) {
+        if (segmentsCross(points[i - 1], points[i], other[j - 1], other[j])) crossings++;
+      }
+    }
+  }
+  return crossings;
+}
+
+function connectionPin(style: string, side: 'exit' | 'entry'): Pin | undefined {
+  const entries = new Map(style.split(';').map(part => {
+    const [key, value] = part.split('=', 2);
+    return [key, value] as const;
+  }));
+  const x = Number(entries.get(side + 'X'));
+  const y = Number(entries.get(side + 'Y'));
+  if (!Number.isFinite(x) || !Number.isFinite(y) || x < 0 || y < 0 || x > 1 || y > 1 ||
+      Number(entries.get(side + 'Dx') ?? 0) !== 0 || Number(entries.get(side + 'Dy') ?? 0) !== 0) return undefined;
+  return [x, y];
+}
+
+function pinPoint(box: Geometry, pin: Pin): Point {
+  return { x: box.x + box.width * pin[0], y: box.y + box.height * pin[1] };
+}
+
+export function pathForEdge(edge: GraphEdge, points: Point[], geometries: Map<string, Geometry>, style = ''): Point[] {
   const source = geometries.get(nodeCellId(edge.source));
   const target = geometries.get(nodeCellId(edge.target));
-  return source && target ? [center(source), ...points, center(target)] : [];
+  if (!source || !target) return [];
+  const exit = connectionPin(style, 'exit');
+  const entry = connectionPin(style, 'entry');
+  return [exit ? pinPoint(source, exit) : center(source), ...points, entry ? pinPoint(target, entry) : center(target)];
 }

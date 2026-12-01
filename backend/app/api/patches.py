@@ -7,7 +7,7 @@ apply    -> one-time confirmationToken + baseVersion re-check + directed XML
 from __future__ import annotations
 
 import time
-from typing import Any, Dict, Optional
+from typing import Any, Dict, Literal, Optional
 
 from fastapi import APIRouter, Request
 from starlette.concurrency import run_in_threadpool
@@ -26,6 +26,7 @@ router = APIRouter(prefix="/api/v1")
 class PatchPreviewRequest(BaseModel):
     instruction: Optional[str] = Field(default=None, max_length=2000)
     patch: Optional[Dict[str, Any]] = None
+    intent: Literal["patch", "restyle", "relayout"] = "patch"
 
 
 class PatchApplyRequest(BaseModel):
@@ -49,6 +50,26 @@ def _current_doc(request: Request, diagram_id: str):
     return diagram, GraphDocument.model_validate(graph)
 
 
+_INTENT_INSTRUCTIONS = {
+    "restyle": "本次只允许修改主题和样式，保留全部节点、分组、连线、端点和布局约束。",
+    "relayout": "本次只允许提交 update_layout，保留全部节点、分组、连线、样式和手工位置锁。",
+}
+
+
+def _validate_intent(patch, intent: str) -> None:
+    if intent == "patch":
+        return
+    for op in patch["operations"]:
+        name = op["op"]
+        changes = op.get("changes") or {}
+        if intent == "restyle" and (name == "update_theme" or
+            name in {"update_node", "update_group", "update_edge"} and set(changes) == {"style"}):
+            continue
+        if intent == "relayout" and name == "update_layout" and changes.get("preserveManualPositions") is not False:
+            continue
+        raise ApiException(ErrorCode.SCHEMA_INVALID, "Patch 操作超出所选任务范围", {"intent": intent, "operation": name})
+
+
 @router.post("/diagrams/{diagram_id}/patch/preview")
 async def patch_preview(request: Request, diagram_id: str, body: PatchPreviewRequest) -> Dict[str, Any]:
     state = request.app.state
@@ -63,7 +84,10 @@ async def patch_preview(request: Request, diagram_id: str, body: PatchPreviewReq
         adapter = state.llm_adapter_factory(state.settings)
         provider = adapter.name
         try:
-            patch = await adapter.propose_patch(body.instruction, doc, diagram.current_version)
+            prompt = body.instruction
+            if body.intent != "patch":
+                prompt += "\n" + _INTENT_INSTRUCTIONS[body.intent]
+            patch = await adapter.propose_patch(prompt, doc, diagram.current_version)
         except ApiException as exc:
             state.db.record_ai_job(
                 request_type="propose_patch", provider=provider, model=state.settings.llm_model or None,
@@ -74,6 +98,7 @@ async def patch_preview(request: Request, diagram_id: str, body: PatchPreviewReq
         patch = validate_patch_payload(patch)
     else:
         raise ApiException(ErrorCode.SCHEMA_INVALID, "provide either 'instruction' or 'patch'")
+    _validate_intent(patch, body.intent)
 
     if patch.get("baseVersion") != diagram.current_version:
         raise ApiException(
@@ -86,9 +111,10 @@ async def patch_preview(request: Request, diagram_id: str, body: PatchPreviewReq
     layout_changes = [op for op in patch["operations"] if op["op"] == "update_layout"]
     scope = "global" if any((op.get("changes") or {}).keys() & {"algorithm", "direction", "centerNodeId"}
                             for op in layout_changes) else "local"
+    preserve_positions = body.intent == "relayout" or not layout_changes or preview.graph.layout.preserveManualPositions
     prepared = await run_in_threadpool(
         prepare_change, state, diagram_id, diagram.current_version, doc, preview.graph,
-        patch["operations"], scope=scope, preserve_positions=preview.graph.layout.preserveManualPositions if layout_changes else True,
+        patch["operations"], scope=scope, preserve_positions=preserve_positions,
     )
     original = {item.id: item for item in [*doc.nodes, *doc.groups]}
     preview.layoutPlan.addedNodes = [{"id": node.id, "geometry": node.geometry.model_dump()}
@@ -170,7 +196,7 @@ async def patch_apply(request: Request, diagram_id: str, body: PatchApplyRequest
         origin="ai_patch",
         patch=patch,
         expected_base_version=body.baseVersion,
-        manifest_extra={"cellMapping": prepared.mapping},
+        manifest_extra={"cellMapping": prepared.mapping, **({"pageId": prepared.page_id} if prepared.page_id else {})},
         visual_state=prepared.visual,
         quality=prepared.quality,
     )

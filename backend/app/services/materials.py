@@ -4,11 +4,13 @@ from __future__ import annotations
 import base64
 import hashlib
 import json
+import logging
 import re
 import unicodedata
 import xml.etree.ElementTree as ET
 from functools import lru_cache
 from pathlib import Path
+from typing import Callable
 
 from app.config import REPO_ROOT
 from app.importer.model_map import parse_style
@@ -28,6 +30,7 @@ SVG_ELEMENTS = {
 BUILTIN_SHAPES = {"", "rectangle", "ellipse", "rhombus", "process", "cylinder3", "hexagon", "cloud", "swimlane", "image"}
 BAD_VALUE = re.compile(r"(?:https?:|data:|file:|javascript:|url\s*\((?!#[\w.-]+\s*\)))", re.I)
 NUMBER = re.compile(r"(?:\d+(?:\.\d+)?|\.\d+)(?:px)?\Z")
+logger = logging.getLogger(__name__)
 
 
 def _json(path: Path):
@@ -223,8 +226,9 @@ def _decode_svg_uri(uri: str) -> bytes:
 
 
 class MaterialService:
-    def __init__(self, db) -> None:
+    def __init__(self, db, official_search: Callable[[str, list[str] | None], list[str]] | None = None) -> None:
         self.db = db
+        self.official_search = official_search
         with db.transaction() as conn:
             conn.execute("CREATE TABLE IF NOT EXISTS personal_materials (id TEXT PRIMARY KEY, material TEXT NOT NULL)")
             conn.execute("CREATE TABLE IF NOT EXISTS material_preferences (key TEXT PRIMARY KEY, value TEXT NOT NULL)")
@@ -246,22 +250,42 @@ class MaterialService:
 
     def search(self, q: str, library: str, favorite: bool, offset: int, limit: int) -> dict:
         favorites = set(self.preferences().get("favorites", []))
-        terms = unicodedata.normalize("NFKC", q).lower().split()
+        query = unicodedata.normalize("NFKC", q).lower().strip()
+        terms = query.split()
+        catalog = bundled_shapes()
+        eligible = [
+            item for item in [*self._personal().values(), *catalog.values()]
+            if (not library or library in {item["library"], item["category"]})
+            and (not favorite or item["id"] in favorites)
+        ]
+        ranking = {}
+        if self.official_search and terms:
+            ids = [item["id"] for item in eligible if item["id"] in catalog]
+            if ids:
+                try:
+                    hits = self.official_search(q, None if len(ids) == len(catalog) else ids)
+                    ranking = {id_: index for index, id_ in enumerate(hits)}
+                except ApiException as exc:
+                    logger.warning("official shape search unavailable, serving local results (%s)", exc.code)
         rows = []
-        for item in [*self._personal().values(), *bundled_shapes().values()]:
-            if library and library not in {item["library"], item["category"]} or favorite and item["id"] not in favorites:
-                continue
+        relevance = {}
+        for item in eligible:
             tags = [item["id"], item["name"], item.get("nameZh", ""), item.get("searchTags", ""),
                     *item.get("aliases", []), *item.get("deviceTypes", [])]
             for device in item.get("deviceTypes", []):
                 tags.extend(device_aliases().get(device, {}).get("aliases", []))
             searchable = unicodedata.normalize("NFKC", " ".join(tags)).lower()
-            if all(term in searchable for term in terms):
+            exact_terms = all(term in searchable for term in terms)
+            if exact_terms or item["id"] in ranking:
                 rows.append({key: item[key] for key in ("id", "name", "category", "library", "assetType",
                             "defaultWidth", "defaultHeight", "verified", "nameZh") if key in item} | {
                     "favorite": item["id"] in favorites, "usable": item.get("usable", True),
                 })
-        rows.sort(key=lambda row: (not row["favorite"], row["library"] != "personal", row["verified"] is False, row["id"]))
+                if ranking:
+                    exact_name = any(unicodedata.normalize("NFKC", tag).lower() == query for tag in tags[:3])
+                    relevance[item["id"]] = (not exact_name, not exact_terms, ranking.get(item["id"], len(ranking)))
+        rows.sort(key=lambda row: (not row["favorite"], row["library"] != "personal", row["verified"] is False,
+                                   relevance.get(row["id"], ()), row["id"]))
         return {"items": rows[offset:offset + limit], "total": len(rows), "catalogVersion": catalog_version()}
 
     def set_preferences(self, changes: dict) -> dict:

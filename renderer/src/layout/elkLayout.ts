@@ -10,6 +10,7 @@ import { resolveDrawing, type ResolvedDrawing } from '../shapes/resolve.js';
 import { deviceTypeOf } from '../shapes/catalog.js';
 import { applyConstraints, fixedCells, rankAxis } from './constraints.js';
 import { labelBox, overlaps, routeDrawing } from '../routing/edgeRouter.js';
+import type { RoutingOptions } from '../routing/libavoidRouter.js';
 import { orientEdgesForLayout } from './networkTier.js';
 import { groupCellId, nodeCellId, edgeCellId } from '../types.js';
 import type { Geometry, GraphDocument, GraphGroup, GraphNode, Point } from '../types.js';
@@ -432,8 +433,9 @@ function repairOverlaps(
 export function finishLayout(
   doc: GraphDocument, drawing: ResolvedDrawing, geometries: Map<string, Geometry>,
   hints = new Map<string, Point[]>(), obstacles: Geometry[] = [],
+  routing?: RoutingOptions,
 ): LayoutOutput {
-  const edgeWaypoints = routeDrawing(doc, drawing, geometries, hints, obstacles);
+  const edgeWaypoints = routeDrawing(doc, drawing, geometries, hints, obstacles, routing);
   const extent = new Map(geometries);
   addLabelBoxes(doc, drawing, geometries, extent);
   const page = normalize(extent, edgeWaypoints, false);
@@ -444,6 +446,7 @@ export function finishLayout(
 
 export async function layoutGraph(
   doc: GraphDocument, drawing = resolveDrawing(doc), obstacles: Geometry[] = [],
+  routing?: RoutingOptions,
 ): Promise<LayoutOutput> {
   const index = indexGraph(doc);
   const fixed = fixedCells(doc);
@@ -485,5 +488,5 @@ export async function layoutGraph(
       normalize(footprints, hints, true);
     }
   }
-  return finishLayout(doc, drawing, geometries, hints, obstacles);
+  return finishLayout(doc, drawing, geometries, hints, obstacles, routing);
 }

@@ -1,5 +1,21 @@
 # 10｜验证手册
 
+## V1.3 验证命令
+
+在仓库根目录构建 Renderer 后执行。传入 `--xsd` 时使用本机 `xmllint`。
+
+```bash
+npm --prefix renderer test
+.venv/bin/python -m pytest backend/tests -o addopts='' -q
+npm --prefix frontend run build
+.venv/bin/python scripts/validate_fixtures.py
+.venv/bin/python scripts/benchmark_v1_3_routing.py --xsd --output /tmp/v1_3_routing.json
+.venv/bin/python scripts/verify_v1_2_model.py --review-draft --output /tmp/v1_3_model.json
+.venv/bin/python scripts/verify_v1_2_model.py --review-draft --cases fixtures/acceptance/v1_3_natural_language_complex.json --output /tmp/v1_3_model_complex.json
+```
+
+模型命令使用已配置的 OpenAI-compatible 服务。自然语言基本样例和复杂样例分别计数。Windows 增测多页打开、拖动、保存、同一 `pageId` 回导及续编，核对非目标页与回滚后的文件。当前结果见[实施报告](../IMPLEMENTATION_REPORT.md#23-v13-分阶段实现与验证2026-12-01)。
+
 ## V1.2 验证命令
 
 在仓库根目录运行。

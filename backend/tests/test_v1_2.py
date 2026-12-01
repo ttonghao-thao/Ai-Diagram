@@ -4,9 +4,11 @@ from __future__ import annotations
 import json
 import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
+from zipfile import ZipFile
 
+from app.api.materials import CATALOG_PREVIEWS, PREVIEWS
 from app.importer.model_map import parse_style
-from app.services.materials import MaterialService
+from app.services.materials import MaterialService, bundled_shapes
 from tests.conftest import load_fixture
 
 DIAGRAM = "/api/v1/diagrams/v12_network"
@@ -234,6 +236,28 @@ def test_personal_library_search_svg_import_and_combo_roundtrip(app_client):
                                 data={"kind": "library"}))
     assert [row["id"] for row in restored["items"]] == [aid, combo["id"]]
     assert ET.fromstring(restored["items"][1]["xml"]).find("root/mxCell[@id='4']").get("target") == "3"
+
+
+def test_native_catalog_previews_are_served_inline(app_client):
+    client, _ = app_client
+    with ZipFile(CATALOG_PREVIEWS) as archive:
+        packed = set(archive.namelist())
+    files = {path.name for path in PREVIEWS.glob("*.png")}
+    assert not packed & files
+    assert packed | files == {shape_id + ".png" for shape_id in bundled_shapes()}
+
+    for shape_id in ("aws4.change_set", "kubernetes.icon2--api", "rack.dell.dell_poweredge_1u",
+                     "cisco.servers.fileserver"):
+        path = "/api/v1/shapes/" + shape_id
+        assert data(client.get(path))["thumbnail"] is True
+        thumbnail = client.get(path + "/thumbnail")
+        assert thumbnail.status_code == 200
+        assert thumbnail.headers["content-type"] == "image/png"
+        assert thumbnail.content.startswith(b"\x89PNG\r\n\x1a\n")
+        assert "content-disposition" not in thumbnail.headers
+
+    native = client.get("/api/v1/shapes/aws4.change_set/preview")
+    assert native.status_code == 200 and native.headers["content-disposition"].startswith("attachment")
 
 
 def test_unverified_model_link_warns_before_generation(app_client, monkeypatch):

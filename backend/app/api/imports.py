@@ -16,6 +16,7 @@ from starlette.concurrency import run_in_threadpool
 from app.api.envelope import ok
 
 from app.importer.model_map import diff_graphs, graph_from_cells
+from app.importer.pages import select_page
 from app.importer.visual import cell_mapping, visual_state
 from app.importer.xml_parser import normalize_to_uncompressed, parse_drawio_bytes
 from app.schemas.api import ApiException, ErrorCode
@@ -101,6 +102,7 @@ async def import_preview(
     diagram_id: str,
     file: UploadFile = File(...),
     baseVersion: int = Form(...),
+    pageId: Optional[str] = Form(default=None, min_length=1, max_length=200),
 ) -> Dict[str, Any]:
     state = request.app.state
     _register_token_store(request.app)
@@ -114,18 +116,30 @@ async def import_preview(
             {"currentVersion": diagram.current_version, "baseVersion": baseVersion},
         )
     data = await _read_upload_limited(file, state.settings.max_drawio_upload_bytes)
+    store = state.version_store
+    manifest = store.read_manifest(diagram_id, diagram.current_version)
+    current_page = manifest.get("pageId")
+    if current_page is not None and pageId not in (None, current_page):
+        raise ApiException(ErrorCode.DRAWIO_UNSUPPORTED_CONTENT, "pageId must match the previously imported page")
+    page_id = pageId or current_page
+    selected = select_page(data, page_id, max_bytes=state.settings.max_drawio_upload_bytes,
+                           validate_siblings=current_page is None, max_cells=state.settings.max_xml_cells) if page_id else None
+    page_xml = selected.xml if selected else data
     parsed = parse_drawio_bytes(
-        data,
+        page_xml,
         max_cells=state.settings.max_xml_cells,
         max_bytes=state.settings.max_drawio_upload_bytes,
     )
-    store = state.version_store
     current_graph = store.read_graph(diagram_id, diagram.current_version)
     old_doc = GraphDocument.model_validate(current_graph)
-    old_mapping = cell_mapping(old_doc, store.read_manifest(diagram_id, diagram.current_version).get("cellMapping"))
+    old_mapping = cell_mapping(old_doc, manifest.get("cellMapping"))
     result = graph_from_cells(parsed, diagram_id, diagram.name, diagram.diagram_type, old_mapping)
     old_xml, _ = store.read_drawio(diagram_id, diagram.current_version)
-    old_parsed = parse_drawio_bytes(old_xml, max_cells=state.settings.max_xml_cells)
+    previous_page = select_page(old_xml, current_page) if current_page else None
+    if previous_page and selected and previous_page.other_pages != selected.other_pages:
+        raise ApiException(ErrorCode.DRAWIO_UNSUPPORTED_CONTENT, "pages outside the selected pageId were changed")
+    old_parsed = parse_drawio_bytes(previous_page.xml if previous_page else old_xml,
+                                   max_cells=state.settings.max_xml_cells)
     result.graph.schemaVersion = "1.1"
     result.graph.appearance = old_doc.appearance
     result.graph.metadata = dict(old_doc.metadata)
@@ -180,11 +194,13 @@ async def import_preview(
                           previous=store.read_artifact(diagram_id, diagram.current_version, "visual-state"),
                           prior_xml=old_parsed, prior_mapping=old_mapping, desktop=True, diff=diff)
     visual["catalogVersion"] = catalog_version()
-    stored_xml, was_compressed = normalize_to_uncompressed(
-        data, max_cells=state.settings.max_xml_cells, max_bytes=state.settings.max_drawio_upload_bytes,
+    normalized, was_compressed = (
+        (selected.xml, selected.compressed) if selected else normalize_to_uncompressed(
+            data, max_cells=state.settings.max_xml_cells, max_bytes=state.settings.max_drawio_upload_bytes,
+        )
     )
     report = await run_in_threadpool(
-        state.renderer.quality, result.graph.model_dump(exclude_none=True), stored_xml,
+        state.renderer.quality, result.graph.model_dump(exclude_none=True), normalized,
         state.materials.renderer_context(result.graph) | {
             "cellMapping": result.graph_id_to_cell,
             "manualStyleIds": [id_ for id_, mark in visual["nodes"].items() if mark["manualStyleLocked"]],
@@ -216,14 +232,16 @@ async def import_preview(
         })
     requires_confirmation = diff.summary()["nodeRemoved"] > 0 or diff.summary()["edgeRemoved"] > 0 or \
         bool(diff.summary()["edgeReconnected"])
+    stored_xml = previous_page.replace(normalized) if previous_page else (data if selected else normalized)
     token = state.import_tokens.put({
         "diagramId": diagram_id,
         "baseVersion": baseVersion,
         "graph": result.graph.model_dump(exclude_none=True),
         "cellMapping": result.graph_id_to_cell,
         "storedXml": stored_xml,
-        "sourceXml": data if was_compressed else None,
+        "sourceXml": data if stored_xml != data else None,
         "wasCompressed": was_compressed,
+        "pageId": page_id,
         "quality": report,
         "visual": visual,
         "unknownCellCount": len(result.unknown_cells),
@@ -238,6 +256,7 @@ async def import_preview(
         "confirmationToken": token,
         "candidateVersion": diagram.current_version + 1,
         "quality": report,
+        **({"pageId": page_id} if page_id else {}),
     })
 
 
@@ -276,6 +295,7 @@ async def import_commit(request: Request, diagram_id: str, body: Dict[str, Any])
             "cellMapping": entry["cellMapping"],
             "unknownCellCount": entry["unknownCellCount"],
             "normalizedFromCompressed": entry["wasCompressed"],
+            **({"pageId": entry["pageId"]} if entry["pageId"] else {}),
         },
     )
     return ok(request, {
@@ -286,4 +306,5 @@ async def import_commit(request: Request, diagram_id: str, body: Dict[str, Any])
         "preservedUnknownCells": entry["unknownCellCount"],
         "quality": entry["quality"],
         "normalizedFromCompressed": entry["wasCompressed"],
+        **({"pageId": entry["pageId"]} if entry["pageId"] else {}),
     })

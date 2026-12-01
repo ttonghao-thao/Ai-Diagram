@@ -1,0 +1,45 @@
+[
+  {
+    "id": "flowchart",
+    "format": "semantic",
+    "source": {"type": "flowchart", "nodes": [
+      {"id": "open", "label": "Start review", "kind": "start"},
+      {"id": "review", "label": "Approved?", "kind": "decision"},
+      {"id": "close", "label": "Finish review", "kind": "end"}
+    ], "edges": [{"from": "open", "to": "review"}, {"from": "review", "to": "close", "label": "Yes"}]},
+    "terms": ["Start review", "Approved?", "Finish review", "Yes"]
+  },
+  {
+    "id": "swimlane",
+    "format": "semantic",
+    "source": {"type": "swimlane", "groups": [
+      {"id": "support", "label": "Support", "kind": "lane"},
+      {"id": "engineering", "label": "Engineering", "kind": "lane"}
+    ], "nodes": [
+      {"id": "ticket", "label": "Read ticket", "group": "support"},
+      {"id": "fix", "label": "Apply fix", "group": "engineering"}
+    ], "edges": [{"from": "ticket", "to": "fix"}]},
+    "terms": ["Support", "Engineering", "Read ticket", "Apply fix"]
+  },
+  {
+    "id": "er",
+    "format": "semantic",
+    "source": {"type": "er", "nodes": [
+      {"id": "authors", "label": "Author", "fields": ["PK author_id", "author_name"]},
+      {"id": "books", "label": "Book", "fields": ["PK book_id", "FK author_id", "title"]}
+    ], "edges": [{"from": "authors", "to": "books", "kind": "one-to-many"}]},
+    "terms": ["Author", "Book", "author_id", "book_id", "title"]
+  },
+  {
+    "id": "mermaid_sequence",
+    "format": "mermaid",
+    "source": "sequenceDiagram\n  participant C as Client\n  participant S as Service\n  C->>S: Request\n  S-->>C: Result",
+    "terms": ["Client", "Service", "Request", "Result"]
+  },
+  {
+    "id": "plantuml_sequence",
+    "format": "plantuml",
+    "source": "@startuml\nparticipant Client\nparticipant Service\nClient -> Service: Request\nService --> Client: Result\n@enduml",
+    "terms": ["Client", "Service", "Request", "Result"]
+  }
+]

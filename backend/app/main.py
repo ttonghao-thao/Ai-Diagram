@@ -34,14 +34,16 @@ def create_app(settings=None) -> FastAPI:
     app = FastAPI(title="AI Diagram Studio", version="1.2.0", docs_url="/api/docs", openapi_url="/api/openapi.json")
     app.state.settings = settings
     app.state.db = Database(settings.database_path)
-    app.state.materials = MaterialService(app.state.db)
     app.state.version_store = VersionStore(settings.storage_root, app.state.db)
     app.state.renderer = RendererService(
         cli_path=settings.renderer_cli,
         icons_dir=settings.icons_dir if settings.icons_dir.is_dir() else None,
         timeout_seconds=settings.renderer_timeout_seconds,
         output_limit_bytes=settings.renderer_output_limit_bytes,
+        routing_engine=settings.routing_engine,
     )
+    official_search = app.state.renderer.search_shapes if settings.shape_search_engine == "official" else None
+    app.state.materials = MaterialService(app.state.db, official_search=official_search)
     app.state.llm_adapter_factory = build_adapter
 
     @app.middleware("http")
