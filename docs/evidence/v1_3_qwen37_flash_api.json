@@ -1,0 +1,48 @@
+{
+  "mode": "json_schema",
+  "storage": "temporary",
+  "parse": {
+    "http": 200,
+    "durationMs": 34058,
+    "transport": [
+      {
+        "format": "json_schema",
+        "http": 400,
+        "model": null,
+        "finishReason": null
+      },
+      {
+        "format": "json_object",
+        "http": 200,
+        "model": "qwen3.7-flash",
+        "finishReason": "stop"
+      }
+    ],
+    "schemaValid": true,
+    "nodes": 2,
+    "edges": 1,
+    "warningCodes": [],
+    "recovered": false,
+    "requiresConfirmation": false,
+    "createHttp": 200,
+    "exportHttp": 200,
+    "nativeCellCount": 2
+  },
+  "patch": {
+    "previewHttp": 200,
+    "durationMs": 4606,
+    "transport": [
+      {
+        "format": "json_schema",
+        "http": 200,
+        "model": "qwen3.7-flash",
+        "finishReason": "stop"
+      }
+    ],
+    "expectedOperation": true,
+    "applyHttp": 200,
+    "labelUpdated": true,
+    "edgesPreserved": true,
+    "historyPreserved": true
+  }
+}

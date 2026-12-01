@@ -20,7 +20,7 @@
 
 
 > 本文档描述**当前代码的实际架构**；需求与设计决策的权威来源仍是 `docs/00–07` 与 `contracts/*.json`。
-> 实现历史与验证记录见 [IMPLEMENTATION_REPORT.md](../IMPLEMENTATION_REPORT.md)。
+> 实现历史与验证记录见 [IMPLEMENTATION_REPORT.md](IMPLEMENTATION_REPORT_2026-12-01.md)。
 
 ## 1. 组件与运行形态
 

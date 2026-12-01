@@ -5,7 +5,7 @@
 | 项目 | 当前结论 |
 |---|---|
 | 路由默认配置 | 继续使用 `legacy`。6 份固定样例完成 3 种模式的同坐标对照，专门障碍样例的线与设备或文字碰撞从 2 降到 0。部署现场与 Windows 实际线路显示待验收。 |
-| 流程图、泳道图、ER 图与时序图 | 5 份试验均生成并通过 XML 解析。当前 GraphDocument 仍缺少这些图的业务类型和回读语义，试验结果暂未进入正式生成入口。见 [策略试验证据](evidence/v1_3_strategy_trials.json)。 |
+| 流程图、泳道图、ER 图与时序图 | 5 份试验均生成并通过 XML 解析。当前 GraphDocument 仍缺少这些图的业务类型和回读语义，试验结果暂未进入正式生成入口。见 [策略试验证据](../evidence/v1_3_strategy_trials.json)。 |
 | 模型质量 | 本机 2B 的基础集连线 F1 为 56.6%，Patch 2/3。Ollama 拉取 `qwen3.5:9b` 时拒绝了被解析到非公开地址的下载重定向。目标部署模型仍待验收。[实测](evidence/v1_3_local_qwen_2b_compact.json) |
 | 容器和 Windows Desktop | 隔离 Linux 已通过 Docker 构建、Compose 重建持久化和断网运行。目标服务器和 Windows Desktop 实机证据待补。 |
 
@@ -26,7 +26,7 @@
 下文保留 V1.1 历史台账。
 
 
-> 2026-11-22 全量评审后建立；已完成项移入 [IMPLEMENTATION_REPORT.md](../IMPLEMENTATION_REPORT.md) §11（P0 三项）。
+> 2026-11-22 全量评审后建立；已完成项移入 [IMPLEMENTATION_REPORT.md](IMPLEMENTATION_REPORT_2026-12-01.md) §11（P0 三项）。
 > 状态：OPEN / BLOCKED / WONTFIX（本轮）。
 
 ## 阻塞级

@@ -1,114 +1,42 @@
-# 10｜验证手册
+# 验证手册
 
-## V1.3 验证命令
+本文件维护执行方法。各次实际运行和当前未通过项见 [当前状态](../CURRENT_STATUS.md)。原始场景和编号在 [Phase 0–2 用例清单](archive/06_TEST_ACCEPTANCE.md)、[V1.2 用例](archive/12_V1_2_IMPLEMENTATION.md) 和 [V1.3 建议门槛](archive/13_V1_3_OPTIMIZATION_PLAN.md#91-建议质量门槛非实测)。
 
-在仓库根目录构建 Renderer 后执行。传入 `--xsd` 时使用本机 `xmllint`。
+## 自动化与路由
+
+先按 [本地启动](../README.md#本地启动) 安装依赖。从仓库根目录执行。
 
 ```bash
+.venv/bin/python scripts/validate_fixtures.py
 npm --prefix renderer test
 .venv/bin/python -m pytest backend/tests -o addopts='' -q
 npm --prefix frontend run build
-.venv/bin/python scripts/validate_fixtures.py
 .venv/bin/python scripts/benchmark_v1_3_routing.py --xsd --output /tmp/v1_3_routing.json
-.venv/bin/python scripts/verify_v1_2_model.py --review-draft --output /tmp/v1_3_model.json
-.venv/bin/python scripts/verify_v1_2_model.py --review-draft --cases fixtures/acceptance/v1_3_natural_language_complex.json --output /tmp/v1_3_model_complex.json
+(cd renderer/vendor/drawio-mcp && shasum -a 256 -c SHA256SUMS)
 ```
 
-模型命令使用已配置的 OpenAI-compatible 服务。自然语言基本样例和复杂样例分别计数。Windows 增测多页打开、拖动、保存、同一 `pageId` 回导及续编，核对非目标页与回滚后的文件。当前结果见[实施报告](../IMPLEMENTATION_REPORT.md#23-v13-分阶段实现与验证2026-12-01)。
+`--xsd` 依赖 `xmllint`。断网验证需隔离进程或容器网络。路由对照用同一 Graph，分别检查三种引擎的节点几何、cell ID、分组、端点、受保护路径与质量指标。
 
-## V1.2 验证命令
+## 真实模型
 
-在仓库根目录运行。
+通过 [部署配置](09_DEPLOYMENT.md#3-环境变量) 将 `LLM_ENABLED=true`、`LLM_PROVIDER=openai` 和真实服务信息注入环境。基础集含 30 条生成、3 条 Patch，复杂集单独计 2 条生成。基础集和复杂集均需保留失败样本。使用下面命令跑带原文复核的路径。
 
 ```bash
-npm --prefix renderer test
-.venv/bin/python -m pytest backend/tests
-npm --prefix frontend run build
-.venv/bin/python scripts/validate_fixtures.py
-.venv/bin/python scripts/benchmark_v1_2.py
+.venv/bin/python scripts/verify_v1_2_model.py --review-draft --output /tmp/model-base.json
+.venv/bin/python scripts/verify_v1_2_model.py --review-draft --cases fixtures/acceptance/v1_3_natural_language_complex.json --output /tmp/model-complex.json
 ```
 
-使用配置好的 OpenAI-compatible 服务运行固定的 30 条生成和 3 条 Patch 样本。模型评估独立记录 Schema 合法率、节点和连线的精确率与召回率、素材匹配和运行耗时。
+评估节点名称和类型、边端点和类型、未请求的物理边、确认状态和渲染。素材非兜底覆盖率需补人工标注才能用于明确图标准确率。Patch 基础集只验证标准操作和 Graph 预览，另用实际 REST 预览、应用、导出并核对历史哈希。原生 `json_schema` 和兼容模式分别记录供应商 HTTP 结果。
 
-```bash
-.venv/bin/python scripts/verify_v1_2_model.py --output /tmp/v1_2_model_report.json
-```
+## Windows Desktop 验收
 
-- 确定性验收覆盖 V1.2 的 T01–T20，其中 Desktop 编辑通过程序构造的回存文件测试。原生 Cisco 图形另在 Chrome 中使用官方只读 Viewer 及固定版本 stencil 测试渲染。
-- 在真实 Windows Desktop 打开 [V1.2 网络样例](../out/v1_2_network.drawio)，继续执行本手册的打开、拖动、改样式、改折点、保存、回导和再次打开流程。记录 Desktop 版本、SHA-256 与截图。
-- 使用 React 工作台验证文本草稿、下载、主题、素材检索、收藏、默认映射、SVG 预览与素材库导出。部署实机验收仍按 [部署文档](09_DEPLOYMENT.md)执行。
+在真实 Windows 和用户实际 draw.io Desktop 版本执行。归档的浏览器、程序模拟回存和容器结果可供对照。
 
+1. 从网络与业务 Graph 生成两张图并记录 SHA-256。使用 Desktop 确认节点、分组、文字和连线可以独立编辑，原生图标、标签和线策略正常。增加 [多组多主题样例](../out/v1_2_network.drawio)及一份多页文件。
+2. 改节点名、位置、缩放、线端点与手工折点，保存、重新打开。分别覆盖压缩和普通文件。上传后检查回导差异、警告和明确的目标页，再提交为 `desktop_import`。
+3. 从工作台预览并确认局部 Patch，下载并用 Desktop 再打开。核对旧对象位置、未知 cell、非目标页、手工折点和源文件。通过版本页回滚，校验新版内容和被引用历史版本的哈希相同。
+4. 记录日期、Windows / Desktop 版本、输入输出哈希、分步 PASS / FAIL / BLOCKED、截图和缺陷。任一人工场景缺证据时保持对应验收项未通过。
 
-分两部分：**自动化验证**（可在任何开发机重复）与 **Windows Desktop 人工验收**（必须在真实 Windows 环境，当前 BLOCKED）。
+## 部署验证
 
-## 1. 自动化验证
-
-前置：Node ≥ 20、Python ≥ 3.9；首次需 `cd renderer && npm install`、`cd frontend && npm install`、`pip install -r backend/requirements.txt`。
-
-```bash
-# ① 素材契约自检（输入 fixtures + 预制 XML）
-python3 scripts/validate_fixtures.py
-# 预期：3 行 PASS + "NOTE: Windows draw.io Desktop ... still required"
-
-# ② 渲染器套件（构建 + 64 个测试，并产出 out/*.drawio 交付物）
-cd renderer && npm test
-# 预期：# tests 64 / # pass 64 / # fail 0
-
-# ③ 后端套件（108 个测试：校验 + API + 回导/Patch + 加固 + 主题同步）
-cd ../backend && python3 -m pytest
-# 预期：108 passed
-
-# ④ 交付物复验（标准 XML 解析器）
-python3 -m pytest tests/test_render_output.py
-# 预期：全部 passed（要求 ② 已执行，out/ 存在）
-```
-
-测试与文档需求的对应：G-01~G-05（语义校验）、X-01~X-05（XML/转义/往返/性能）、A-01~A-03（生成路径）、V-01~V-03（版本事务）、I-01~I-05（回导与安全）、P-01~P-05（Patch）；另有 12 个文本用例与 P1 加固/同步测试。
-
-### API 级全链路脚本（可选，验证 v1→v2→v3）
-
-```bash
-# 服务启动后（LLM_ENABLED=true LLM_PROVIDER=mock）：
-# 1. POST /api/v1/diagrams 提交 fixtures/network.graph.json        → v1 initial
-# 2. POST /api/v1/diagrams/{id}/patch/preview {"instruction":"新增两台服务器并连接核心交换机"}
-# 3. POST /api/v1/diagrams/{id}/patch/apply {confirmationToken, baseVersion} → v2 ai_patch
-# 4. 下载 v2，在 XML 上手工改名/移动（模拟 Desktop）再走 import preview→commit → v3 desktop_import
-# 5. GET /api/v1/diagrams/{id}/versions 断言 [(1,initial),(2,ai_patch),(3,desktop_import)]
-```
-
-## 2. Windows Desktop 人工验收（BLOCKED——必须真实执行）
-
-环境要求：真实 Windows + 已安装 draw.io Desktop（记录版本号）。
-
-### 2.1 首次生成验收（Phase 0 闸门）
-
-1. 从工作台（或 `out/` 目录）取得 `network.drawio`、`business.drawio`，核对 SHA-256 与报告 §11.4 一致
-2. 打开后逐项确认：
-   - [ ] 所有节点/分组/连线可**单独选中、拖动、缩放**；无对象合并为图片
-   - [ ] 图标：网络拓扑图为 draw.io 内置 Cisco 风格（实心蓝：交换机=Route Switch Processor、防火墙=砖墙+箭头、服务器=塔式、云=白底描边）；业务架构图为线稿风格
-   - [ ] 网络图连线为细黑直线、无箭头无标签；层级自上而下为 公网→防火墙→核心交换机→服务器；业务图逻辑线虚线带箭头、数据流双向
-   - [ ] 中文标签完整显示于图标下方，无截断乱码
-3. 编辑并保存：改一个节点名 → 拖动位置 → 改一条连线端点 → 保存 → 重新打开无丢失
-
-### 2.2 回导闭环验收（Phase 2 闸门）
-
-1. 工作台“导入回导”页上传刚保存的文件 → 检查差异表包含改名/移动/重接项
-2. 确认提交 → “图纸与版本”页确认新版本 origin=desktop_import
-3. “AI 修改”页输入 `新增两台服务器并连接核心交换机` → 预览（受影响对象/差异）→ 确认应用 → 下载新版本
-4. 重新在 Desktop 打开新版本：[ ] 仅新增了目标对象，旧对象位置未变；[ ] 新服务器图标正确且可编辑
-5. 压缩页专项：在 Desktop 用“另存为”或让 Desktop 产生压缩保存 → 回导 → 确认提示“规范化” → 再执行一次 AI 修改应成功（不得被拒绝）
-
-### 2.3 回滚验收
-
-- [ ] “图纸与版本”页对历史版本点“回滚到此版本” → 生成 origin=rollback 的新版本 → 下载内容与目标版本一致 → 历史版本仍全部可下载
-
-### 2.4 记录模板（回填到 IMPLEMENTATION_REPORT.md §6）
-
-```text
-验收时间 / Windows 版本 / draw.io Desktop 版本 / 文件 SHA-256
-测试项：打开 / 拖动 / 缩放 / 重命名 / 改线 / 保存 / 回导 / AI 修改 / 回滚 / 压缩页专项
-结果：PASS / FAIL / BLOCKED
-观察与错误、是否丢失节点样式连接、验收人
-```
-
-**规则**：任何一项未真实执行，总闸门保持 BLOCKED，不得写 PASS。
+按 [部署手册](09_DEPLOYMENT.md)执行。区分本机进程、隔离 Docker 和目标服务。实际生成下载一份样例，在宿主核对版本、SQLite 与日志，重启后验证历史文件摘要。迁移验收需使用保留的源卷验证复制和回退。

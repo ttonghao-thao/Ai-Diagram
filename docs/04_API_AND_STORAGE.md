@@ -1,148 +1,29 @@
-# 04｜API、数据持久化与部署
+# REST API 与版本存储
 
-## 1. API 约定
+## 入口
 
-所有 API 位于 `/api/v1`；JSON 成功响应提供 `requestId` 与 `data`，异常响应提供 `error.code`、`error.message`、可选 `error.details`。修改类操作必须携带 `baseVersion` 并进行服务器版本检查。文件下载使用 streaming，携带合理的文件名、Content-Type 和校验哈希。
+应用启动后在 `/api/docs` 和 `/api/openapi.json` 提供实际接口定义。业务 JSON 的成功封套为 `requestId` 与 `data`，域错误经 `error.code`、`message` 和可选 `details` 返回。下载、缩略图和健康接口按各自格式响应。
 
-| 方法 | 路径 | 目标 | 阶段 |
-|---|---|---|---|
-| POST | `/diagrams` | 创建图纸及初始版本 | 1 |
-| GET | `/diagrams/{id}` | 获取最新图模型/版本信息 | 1 |
-| POST | `/diagrams/parse` | 文本 → Graph 草稿，不写入版本 | 1 |
-| POST | `/diagrams/{id}/validate` | 对最新/提交图模型做校验 | 1 |
-| POST | `/diagrams/{id}/layout` | 首次布局或受控局部布局 | 1/2 |
-| GET | `/diagrams/{id}/export/drawio?version=N` | 下载对应原始 `.drawio` | 1 |
-| GET | `/diagrams/{id}/versions` | 图纸版本列表 | 1 |
-| POST | `/diagrams/{id}/import/drawio` | 上传 Desktop 文件，返回差异预览，不提交 | 2 |
-| POST | `/diagrams/{id}/import/preview` | 和 `/import/drawio` 相同，支持可选表单字段 `pageId` | V1.3 |
-| POST | `/diagrams/{id}/import/commit` | 确认保存回导，创建新版本 | 2 |
-| POST | `/diagrams/{id}/patch/preview` | 指令 → Patch + 影响分析，不提交 | 2 |
-| POST | `/diagrams/{id}/patch/apply` | 确认应用 Patch，创建新版本 | 2 |
-| GET | `/health` | 服务存活/依赖检查 | 1 |
+| 分组 | 关键路径（业务前缀 `/api/v1`） | 权威实现 |
+|---|---|---|
+| 草稿和图纸 | `POST /diagrams/parse`、`GET/POST /diagrams`、`GET /diagrams/{id}`、`POST /diagrams/{id}/validate` | [图纸路由](../backend/app/api/diagrams.py) |
+| 布局和历史 | `POST /diagrams/{id}/layout`、`POST /diagrams/{id}/quality`、`GET /diagrams/{id}/versions`、`POST /diagrams/{id}/rollback` | [图纸路由](../backend/app/api/diagrams.py) |
+| 文件 | `GET /diagrams/{id}/export/drawio?version=N`、`POST /diagrams/{id}/import/preview`、`POST /diagrams/{id}/import/commit` | [图纸路由](../backend/app/api/diagrams.py) · [回导路由](../backend/app/api/imports.py) |
+| 增量 | `POST /diagrams/{id}/patch/preview`、`POST /diagrams/{id}/patch/apply` | [Patch 路由](../backend/app/api/patches.py) |
+| 素材 | 检索、详情、预览、缩略图、导入、提取、导出，以及主题和实例级素材偏好 | [素材路由](../backend/app/api/materials.py) |
 
-**V1.3 兼容字段。** 单页上传继续使用 `file` 和 `baseVersion`。多页首次回导使用明确选定的 `pageId`，同一图纸续编继续使用该页；快照和下载保留完整原生文件。版本清单记录 `pageId`，其余页面在续编中保留源字节。多页上限 32 页，首次回导同时检查各页 cell 数与合计解压大小。
+`/health` 是 Compose 使用的存活接口，并报告 Renderer 入口文件是否存在。`/api/v1/health` 提供业务健康信息。检查健康路由之外，还需实际执行渲染和下载验证。[应用入口](../backend/app/main.py)
 
-`/patch/preview` 可附带 `intent`，默认为 `patch`，`restyle` 仅允许主题和样式操作，`relayout` 仅允许布局操作并保护已锁定的位置。质量响应可包含 `routingQuality` 和 `routing`，历史版本仍按之前的快照读取。
+创建图纸的请求体直接传 GraphDocument。返回 `data.diagram.id` 和版本信息。布局、Patch 和回导接口各有独立请求封套，按对应路由提交。
 
-## 2. 关键请求示例
+## 回导与修改
 
-文本提取：
+- 回导表单为 `file`、`baseVersion` 和可选 `pageId`。`/import/drawio` 为兼容预览入口。首次多页需要明确页面，绑定后续编沿用该页。默认上传上限 10 MiB、每页 5,000 cell、每个压缩内容解码上限 6 MiB，多页最多 32 页。首轮多页另检查按上传上限计的合计解压量。[解析](../backend/app/importer/xml_parser.py) · [选页](../backend/app/importer/pages.py)
+- Patch 预览接收 `instruction` 或 `patch`，可选 `intent=patch|restyle|relayout`。后两者分别限制到样式和布局。预览阶段验证基线和完整变更，返回影响及确认提示。Apply/Import Commit 使用 `confirmationToken` 和 `baseVersion`。回滚从历史内容创建新版本。
+- 预览令牌存于进程内，每类最多 12 个，有效期 900 秒，提交时一次性消费。旧版本、过期或失效令牌按 `VERSION_CONFLICT` 处理。完整错误码定义见 [ErrorCode](../backend/app/schemas/api.py)。
 
-```json
-{
-  "text": "一台核心交换机连接三台服务器",
-  "diagramType": "network_topology"
-}
-```
+## 快照与事务
 
-Patch 预览：
+SQLite 管理图纸元数据、当前版本指针、版本索引、素材与偏好、AI 任务记录。版本目录 `diagrams/<id>/vNNNN/` 保存 `graph.json`、`diagram.drawio`、`manifest.json`，在相关操作中添加 `source.drawio`、`patch.json`、`visual-state.json`、`quality.json`。
 
-```json
-{
-  "intent": "patch",
-  "instruction": "给核心交换机再连接两台服务器，原有设备位置不变"
-}
-```
-
-预览返回至少 `patch`、`impactedIds`、`requiresConfirmation`、`warnings`，可增加 `layoutPlan`。应用操作需要引用同一预览的 `confirmationToken` 和 `baseVersion`，不能接受客户端随意跳过确认。模型输出不可信，必须由后端验证。
-
-## 3. 建议错误码
-
-| 错误码 | 场景 |
-|---|---|
-| `SCHEMA_INVALID` | JSON 结构或字段不合法 |
-| `GRAPH_INVALID_REFERENCE` | 引用不存在的节点或组 |
-| `GRAPH_DUPLICATE_ID` | 图对象 ID 重复 |
-| `GRAPH_GROUP_CYCLE` | 嵌套组引用成环 |
-| `AMBIGUOUS_RELATION` | 边类型或端点不明确 |
-| `DESTRUCTIVE_CHANGE_CONFIRMATION_REQUIRED` | 删除、重接线等高风险行为未确认 |
-| `LAYOUT_CONFLICT` | 无法在保持人工布局的前提下插入 |
-| `DRAWIO_PARSE_FAILED` | XML 无法解析 |
-| `DRAWIO_UNSUPPORTED_CONTENT` | 文件内容不在 V1 安全支持范围 |
-| `DRAWIO_UPLOAD_TOO_LARGE` | 文件体积超限 |
-| `VERSION_CONFLICT` | baseVersion 过期，HTTP 409 |
-| `LLM_UNAVAILABLE` | 模型服务不可访问 |
-| `LLM_INVALID_OUTPUT` | 输出反复不符合约束 |
-
-## 4. 数据库存储
-
-使用 SQLite 即可满足单机 MVP；未来可迁移 PostgreSQL。建议表：
-
-```text
-projects(id, name, created_at, updated_at)
-diagrams(id, project_id, name, diagram_type, current_version, created_at, updated_at)
-diagram_versions(
-  id, diagram_id, version, parent_version, graph_path, drawio_path,
-  patch_path, manifest_path, sha256, origin, created_at
-)
-ai_jobs(id, diagram_id, version, request_type, model, status, error_code, duration_ms, created_at)
-```
-
-每个图纸版本至少保存：
-
-```text
-storage/diagrams/<diagram-id>/
-  v0001/
-    graph.json         # 语义图模型
-    diagram.drawio     # 完整的原始 XML，可再次下载
-    manifest.json      # 版本、父版本、SHA-256、来源、告警
-  v0002/
-    graph.json
-    diagram.drawio
-    manifest.json
-    patch.json         # 如果该版本由 AI Patch 产生
-```
-
-XML 与 Graph **双重存储**是必要条件：用户桌面上的样式和坐标可能无法完全表达在简化 Graph 中；不能仅存 JSON 重新生成并覆盖人工编辑。
-
-## 5. 版本事务要求
-
-1. 读取 current_version，核对 `baseVersion`，不一致则 HTTP 409。
-2. 计算新 Graph / XML 到内存或临时路径，完成语义校验、XML 校验和差异审查。
-3. 写入新版本临时目录，计算 SHA-256，确认完整性。
-4. 原子 rename 到版本路径，数据库事务推进 current_version；任何失败不得修改已有版本。对数据库/文件系统提交间隙的异常做恢复处理。
-5. 永不直接覆盖 `v0001`；回滚通过创建指向目标内容的新版本实现。
-
-## 6. 安全边界
-
-- 服务器只接收用户上传的 `.drawio`，限制文件大小、页数、解压后体积和复杂度，防止解压炸弹。
-- 禁用外部实体和外部资源访问；客户端传来的 XML/HTML 不在服务端执行。
-- Renderer 调用使用参数数组 + `shell=False` + timeout + 最大输出；不能拼接用户命令。
-- LLM 接口地址、key 不写入 Git；日志默认不保留原始网络拓扑或 IP 清单。
-- 未来正式部署需增加身份鉴权和项目级权限控制；首版仅适用于受控内网环境，不应直接暴露公网且无鉴权。
-
-## 7. 建议新仓库目录（由 Codex 实现）
-
-```text
-ai-diagram-studio/
-  AGENTS.md
-  README.md
-  docs/
-  contracts/
-  fixtures/
-  backend/
-    app/
-      main.py
-      api/
-      schemas/
-      graph/{validate.py,patch.py,diff.py}
-      llm/{adapter.py,prompts.py}
-      importer/
-      storage/
-      services/
-    tests/
-    pyproject.toml
-  renderer/
-    src/{layout/,drawio/,shapes/,cli.ts}
-    tests/
-    package.json
-    package-lock.json
-  frontend/
-    src/{pages/,components/,api/}
-    package.json
-  deploy/{compose.yaml,env.example}
-  scripts/
-  IMPLEMENTATION_REPORT.md
-```
-
-注意：当前交付包**尚不包含**上述应用实现目录，Codex 负责创建。不要把它误称为一键部署的成品。
+写入在同一文件系统的 staging 目录完成后原子重命名。SQLite 事务按父版本更新当前指针。进程内可处理的失败会回收已发布但未索引的目录。进程在文件发布与数据库提交之间中断仍有孤儿目录窗口。备份保存 SQLite 与整套快照。[版本事务](../backend/app/storage/versions.py) · [数据库](../backend/app/storage/db.py) · [运维](09_DEPLOYMENT.md)

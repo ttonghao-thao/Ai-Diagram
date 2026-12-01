@@ -40,7 +40,7 @@
 | `GET /api/v1/themes`、`GET /api/v1/themes/{id}` | 浏览绘图主题 |
 | `GET/PUT /api/v1/preferences/shapes` | 持久化设备默认映射和收藏 |
 
-图纸、素材与主题的待验证事项见 [遗留问题](11_OPEN_ISSUES.md)。执行记录见 [实施报告](../IMPLEMENTATION_REPORT.md) 第 17 节。
+图纸、素材与主题的待验证事项见 [遗留问题](11_OPEN_ISSUES.md)。执行记录见 [实施报告](IMPLEMENTATION_REPORT_2026-12-01.md) 第 17 节。
 
 ## 三机房拓扑样例与设备图标
 
@@ -56,7 +56,7 @@
 
 内置模板按可辨认结构使用通用名称。它包含 28 个节点、48 条独立物理连线、3 个机房及 2 个机房内分区。设备组保留聚合表达，例如「平台服务器组」，组内单机和端口由编辑者根据实际资料补全。ELK.js 负责首次布局，模板用 `rank` 和 `order` 固定层级及 A/B 相对顺序。线色用于区分骨干、管理、内容接入、同层互联和机房内连接。带宽标签挂在线路上，例如 `2×10G`。直播矩阵用通用设备图形保留。
 
-生成页加载「三机房组网模板」或解析新文本草稿时，工作台分配独立的 `diagramId`，同一模板或需求可以反复生成新图。Graph JSON 是工作台和命令行共用的模板来源。[Graph JSON](../fixtures/templates/multi_site_network.graph.json) · [可编辑样例](../out/multi_site_network.drawio)
+生成页加载「三机房组网模板」或解析新文本草稿时，工作台分配独立的 `diagramId`，同一模板或需求可以反复生成新图。Graph JSON 是工作台和命令行共用的模板来源。[Graph JSON](../../fixtures/templates/multi_site_network.graph.json) · [可编辑样例](../../out/multi_site_network.drawio)
 
 ### 设备选择
 
