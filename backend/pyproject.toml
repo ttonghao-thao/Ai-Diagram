@@ -1,8 +1,8 @@
 [project]
 name = "ai-diagram-studio-backend"
 version = "0.1.0"
-description = "AI Diagram Studio backend: GraphDocument model + semantic validation (Phase 0)"
-requires-python = ">=3.9"
+description = "Ai-Diagram Studio semantic graph and official drawio-mcp integration"
+requires-python = ">=3.11"
 dependencies = [
     "pydantic>=2.7,<3",
 ]

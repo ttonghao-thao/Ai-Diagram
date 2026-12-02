@@ -1,0 +1,225 @@
+{
+  "isolated": true,
+  "platform": "linux/arm64",
+  "composeVersion": "v5.8.1",
+  "image": "sha256:4bf4b2e84e1dc0cad08e4a43de4b2c41e3c46b3eea2bb839259f9a2a0b3fc4f3",
+  "scenarios": [
+    {
+      "phase": "start",
+      "health": {
+        "tool": {
+          "ready": true,
+          "version": "1.13.1",
+          "transport": "stdio"
+        },
+        "app": {
+          "ready": true,
+          "version": "1.11.0",
+          "transport": "stdio"
+        }
+      },
+      "drawRequestId": "b865d9ca7c6b4eb6b8ca8673e88efde2",
+      "patchRequestId": "7bc45d63276e45f1b6be31f801f0b8ae",
+      "graph": {
+        "nodes": 28,
+        "groups": 5,
+        "edges": 48,
+        "matchedShapes": 27,
+        "warnings": 1,
+        "errors": 0
+      },
+      "metrics": {
+        "nodeOverlaps": 0,
+        "nodeLabelOverlaps": 0,
+        "lineLabelOverlaps": 0,
+        "deviceCrossings": 0,
+        "edgeCrossings": 95,
+        "sharedSegments": 41,
+        "bendCount": 66,
+        "estimatedPathLength": 35426.6,
+        "implicitPaths": 0,
+        "groupOverflow": 0,
+        "renderedLabelCollisions": null
+      },
+      "tools": [
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "search_shapes",
+          "operation": "default",
+          "result": "ok",
+          "durationMs": 2,
+          "inputSha256": "6da7e21ed6f9194293f0477e83e02a5db6d5b65e5fef212a6380173878372f08",
+          "outputSha256": "25aa9082da2da3fadb67b6c03ba3ee682f931a264ba0cba353d6a83502d6f280",
+          "outputBytes": 3004
+        },
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "search_shapes",
+          "operation": "default",
+          "result": "ok",
+          "durationMs": 1,
+          "inputSha256": "1d7647bd67c9ae61a6af6b70b36c3c029b3eca3a44585593d40b5ebfe183de91",
+          "outputSha256": "dc6adec374331f9d5dfa443e213037a8a4964e59603a918813f1ff25c163fdb8",
+          "outputBytes": 2778
+        },
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "search_shapes",
+          "operation": "default",
+          "result": "ok",
+          "durationMs": 1,
+          "inputSha256": "83afb765d1e79f3e2606b531c0f0bb1549e3f912bd70af1f6b1cc0eeba68d755",
+          "outputSha256": "a6a417529300b6085b0ec8d529384fdb97d4e86c604b7580ec219ac4593dd63b",
+          "outputBytes": 16142
+        },
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "search_shapes",
+          "operation": "default",
+          "result": "ok",
+          "durationMs": 1,
+          "inputSha256": "62412201b8b6e130a78d68bbb21c5988d49f37e2cd9796cdbe889e253c36d424",
+          "outputSha256": "6ec6ca873f83b61a363aba3220c2afe8249fbc093abd99ae9febaafc6a7ee49b",
+          "outputBytes": 374
+        },
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "search_shapes",
+          "operation": "default",
+          "result": "ok",
+          "durationMs": 1,
+          "inputSha256": "94dde21f5672bb41cb573adb3911314ead52ea84e34811707abc81917c333428",
+          "outputSha256": "e634ea5233595d1947b891d75946ffbb0dd11281329a7a83da2a87d1ef177531",
+          "outputBytes": 390
+        },
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "search_shapes",
+          "operation": "default",
+          "result": "ok",
+          "durationMs": 1,
+          "inputSha256": "8cde579a4f1991a91fe0393680531f0c31b757ba0652ffcd33d4f7923f0217bb",
+          "outputSha256": "26f8d8ce40d90047fb207d9b61ea0a729c5880c69bed98485c5a557ce807c3ea",
+          "outputBytes": 744
+        },
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "search_shapes",
+          "operation": "default",
+          "result": "ok",
+          "durationMs": 0,
+          "inputSha256": "c9e5c5f539bb9423f3f55944f1d0b1580e6d9891fde0e1d46e4722967a19d6e5",
+          "outputSha256": "087fc210794b8fd86ab7cbb539f26f61f32f9445afc60a62582a408f5c961cd7",
+          "outputBytes": 1970
+        },
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "open_drawio_xml",
+          "operation": "default",
+          "result": "ok",
+          "durationMs": 17,
+          "inputSha256": "1195cf3cddc8b9142261bc224791fe980165ccf243be30cd0206f719967f4f10",
+          "outputSha256": "9d0370122d6c6be6b04d40671a9b7ee75ef5f52fe45e8de433f8e21c2d3dc982",
+          "outputBytes": 4430
+        },
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "open_drawio_xml",
+          "operation": "libavoid",
+          "result": "ok",
+          "durationMs": 203,
+          "inputSha256": "297cf096b71fa9ef175afe8a844b296781ea762aee3ea98e72b53e4ddb4340ac",
+          "outputSha256": "444db0e7b5ed3afa70dace4e5cb191d6224a21239bc863a8aad4b0e380b01cb3",
+          "outputBytes": 5304
+        }
+      ],
+      "version": 2
+    },
+    {
+      "phase": "start",
+      "artifactHashes": {
+        "original": "afc214b1e2b6477f776526bebf0de7189d2250ca8c291accb5c91fd59c58cc91",
+        "threeSites": "e67c8fb2b8dd80df2dbb040fedc9feba7eda219281117c8b6ca4797f2f5c50cd"
+      },
+      "healthy": "ok"
+    },
+    {
+      "phase": "recreated",
+      "artifactHashes": {
+        "original": "afc214b1e2b6477f776526bebf0de7189d2250ca8c291accb5c91fd59c58cc91",
+        "threeSites": "e67c8fb2b8dd80df2dbb040fedc9feba7eda219281117c8b6ca4797f2f5c50cd"
+      },
+      "healthy": "ok"
+    },
+    {
+      "phase": "network_none",
+      "drawRequestId": "d3dd188bc44944b2bae0cd657fef4fb0",
+      "conversionRequestId": "e099ce424bf5437b869c58e40067756b",
+      "sha256": "e51c6e7a9b16f81fe4615484ac66c84c57d9ad3ad4649a6c79dd38e1bab14506",
+      "tools": [
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "search_shapes",
+          "operation": "default",
+          "result": "ok",
+          "durationMs": 1,
+          "inputSha256": "1d7647bd67c9ae61a6af6b70b36c3c029b3eca3a44585593d40b5ebfe183de91",
+          "outputSha256": "dc6adec374331f9d5dfa443e213037a8a4964e59603a918813f1ff25c163fdb8",
+          "outputBytes": 2778
+        },
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "search_shapes",
+          "operation": "default",
+          "result": "ok",
+          "durationMs": 2,
+          "inputSha256": "83afb765d1e79f3e2606b531c0f0bb1549e3f912bd70af1f6b1cc0eeba68d755",
+          "outputSha256": "a6a417529300b6085b0ec8d529384fdb97d4e86c604b7580ec219ac4593dd63b",
+          "outputBytes": 16142
+        },
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "search_shapes",
+          "operation": "default",
+          "result": "ok",
+          "durationMs": 1,
+          "inputSha256": "73f4dec977475ea5cf0f69fe79e55ea1c309152883dc0a0c968f86787bfbda85",
+          "outputSha256": "29d22763473b6cfcc6e253a7712d1dc5eebbedef638b8aa4135c63a55c046884",
+          "outputBytes": 1543
+        },
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "open_drawio_xml",
+          "operation": "elk",
+          "result": "ok",
+          "durationMs": 5,
+          "inputSha256": "4a0896a1a637193c020a77d9124c7b3dbf2fc010e930d82a41e23d7eec574298",
+          "outputSha256": "30f29030e5aa611f33318faefcdbbe33c3e93604c5fd156880eed571c41c2995",
+          "outputBytes": 1536
+        }
+      ]
+    }
+  ],
+  "offlineNetworkMode": "none",
+  "windowsDesktop": {
+    "status": "BLOCKED",
+    "reason": "No Windows Desktop test machine was available."
+  },
+  "targetDeployment": {
+    "status": "BLOCKED",
+    "reason": "Target environment access and deployment credentials were unavailable."
+  }
+}

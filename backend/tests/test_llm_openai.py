@@ -243,3 +243,23 @@ def test_parse_prompt_requires_user_language_and_no_physical_labels() -> None:
     system = parse_graph_system_prompt()
     assert "原文语言" in system and "Core Switch" in system
     assert "物理连线" in system and "默认不写 label" in system
+
+
+@pytest.mark.asyncio
+async def test_propose_patch_repairs_theme_written_under_value(monkeypatch) -> None:
+    from app.schemas.graph import GraphDocument
+
+    adapter = _adapter()
+    graph = GraphDocument.model_validate_json(VALID_GRAPH_JSON)
+    calls = []
+
+    async def fake_chat(system: str, user: str) -> str:
+        calls.append(user)
+        if len(calls) == 1:
+            return '{"baseVersion":1,"operations":[{"op":"update_theme","id":"t1","value":{"themeId":"networks"}}]}'
+        return '{"baseVersion":1,"operations":[{"op":"update_theme","id":"t1","changes":{"themeId":"networks","edgeLabelPolicy":"hidden"}}]}'
+
+    monkeypatch.setattr(adapter, "_chat", fake_chat)
+    patch = await adapter.propose_patch("切换到 networks 并隐藏连线标签", graph, 1)
+    assert len(calls) == 2 and "requires the current diagramId and changes" in calls[1]
+    assert patch["operations"][0]["changes"]["edgeLabelPolicy"] == "hidden"

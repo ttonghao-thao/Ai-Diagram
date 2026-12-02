@@ -75,6 +75,7 @@
         "label": {"type": "string", "maxLength": 500},
         "sourcePort": {"type": "string", "maxLength": 100},
         "targetPort": {"type": "string", "maxLength": 100},
+        "bandwidth": {"type": "string", "maxLength": 100},
         "waypoints": {"type": "array", "items": {"$ref": "#/$defs/point"}},
         "style": {"$ref": "#/$defs/style"}
       }
@@ -87,7 +88,8 @@
         "direction": {"enum": ["DOWN", "RIGHT", "UP", "LEFT"]},
         "preserveManualPositions": {"type": "boolean"},
         "constraints": {"type": "array", "maxItems": 100, "items": {"$ref": "#/$defs/layoutConstraint"}},
-        "centerNodeId": {"$ref": "#/$defs/id"}
+        "centerNodeId": {"$ref": "#/$defs/id"},
+        "templateId": {"enum": ["network-hierarchy", "fanout", "radial", "dual-core", "three-sites", "iptv"]}
       }
     },
     "layoutConstraint": {

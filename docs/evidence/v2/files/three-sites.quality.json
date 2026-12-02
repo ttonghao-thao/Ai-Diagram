@@ -1,0 +1,761 @@
+{
+  "ok": true,
+  "counts": {
+    "nodes": 28,
+    "groups": 5,
+    "edges": 48,
+    "matchedShapes": 27,
+    "warnings": 1,
+    "errors": 0
+  },
+  "issues": [
+    {
+      "severity": "warning",
+      "code": "SHAPE_FALLBACK",
+      "message": "官方候选无适配图标，采用原生矩形",
+      "relatedIds": [
+        "live_matrix"
+      ]
+    }
+  ],
+  "truncated": false,
+  "routing": {
+    "engine": "drawio-mcp/libavoid",
+    "attempted": 48,
+    "accepted": 48,
+    "fallback": 0
+  },
+  "routingQuality": {
+    "deviceOrLabelCollisions": 0,
+    "edgeLabelCollisions": null,
+    "crossings": 95
+  },
+  "visualMetrics": {
+    "nodeOverlaps": 0,
+    "nodeLabelOverlaps": 0,
+    "lineLabelOverlaps": 0,
+    "deviceCrossings": 0,
+    "edgeCrossings": 95,
+    "sharedSegments": 41,
+    "bendCount": 66,
+    "estimatedPathLength": 35426.6,
+    "implicitPaths": 0,
+    "groupOverflow": 0,
+    "renderedLabelCollisions": null
+  },
+  "jobId": "5144a72282664187b5509061e097aa6e",
+  "upstreamCommit": "b7941af5541ba45edb72d6db164302294bf6cb40",
+  "plan": {
+    "operation": "CREATE",
+    "layoutMode": "PRECISE",
+    "direction": "DOWN",
+    "templateId": "three-sites",
+    "semanticRevision": "7269ed8b64c8f5378cd119f5f3dd1807b7e5e014284838c2fad9a1bdb8776292",
+    "scope": "new_diagram",
+    "appearance": "cisco",
+    "constraints": [
+      {
+        "nodes": [
+          "backbone_a",
+          "backbone_b",
+          "management",
+          "provider_a",
+          "provider_b",
+          "provider_c"
+        ],
+        "type": "rank",
+        "rank": 0
+      },
+      {
+        "nodes": [
+          "router_a",
+          "router_b"
+        ],
+        "type": "rank",
+        "rank": 1
+      },
+      {
+        "nodes": [
+          "firewall_a",
+          "library_a",
+          "edge_a",
+          "expansion_a",
+          "firewall_b",
+          "library_b",
+          "edge_b",
+          "expansion_b"
+        ],
+        "type": "rank",
+        "rank": 2
+      },
+      {
+        "nodes": [
+          "platform_a",
+          "platform_b"
+        ],
+        "type": "rank",
+        "rank": 3
+      },
+      {
+        "nodes": [
+          "platform_servers_a",
+          "platform_servers_b",
+          "platform_servers_c",
+          "content_storage",
+          "content_servers",
+          "cache_servers",
+          "edge_storage",
+          "live_servers",
+          "monitor_servers",
+          "live_matrix"
+        ],
+        "type": "rank",
+        "rank": 4
+      },
+      {
+        "nodes": [
+          "router_a",
+          "router_b"
+        ],
+        "type": "order",
+        "axis": "x"
+      },
+      {
+        "nodes": [
+          "firewall_a",
+          "firewall_b"
+        ],
+        "type": "order",
+        "axis": "x"
+      },
+      {
+        "nodes": [
+          "platform_a",
+          "platform_b"
+        ],
+        "type": "order",
+        "axis": "x"
+      },
+      {
+        "nodes": [
+          "library_a",
+          "library_b"
+        ],
+        "type": "order",
+        "axis": "x"
+      },
+      {
+        "nodes": [
+          "edge_a",
+          "edge_b"
+        ],
+        "type": "order",
+        "axis": "x"
+      },
+      {
+        "nodes": [
+          "expansion_a",
+          "expansion_b"
+        ],
+        "type": "order",
+        "axis": "x"
+      },
+      {
+        "nodes": [
+          "provider_a",
+          "provider_b",
+          "provider_c",
+          "backbone_a",
+          "backbone_b",
+          "management"
+        ],
+        "type": "order",
+        "axis": "x"
+      }
+    ]
+  },
+  "topologyDiff": [],
+  "hardConstraintViolations": [],
+  "shapeBindings": {
+    "backbone_a": {
+      "status": "matched",
+      "query": "cisco Cloud",
+      "cached": true,
+      "candidates": [
+        "cisco_safe.compositeIcon--cisco_safe.design.cisco_cloud_web_security",
+        "cisco.storage.cloud",
+        "cisco19.cloud",
+        "cisco19.cloud2",
+        "cisco_safe.security_icons.cloud_based"
+      ],
+      "id": "cisco.storage.cloud",
+      "title": "Cloud",
+      "family": "cisco",
+      "style": "strokeColor=#ffffff;sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.cisco.storage.cloud;",
+      "w": 186,
+      "h": 106
+    },
+    "backbone_b": {
+      "status": "matched",
+      "query": "cisco Cloud",
+      "cached": true,
+      "candidates": [
+        "cisco_safe.compositeIcon--cisco_safe.design.cisco_cloud_web_security",
+        "cisco.storage.cloud",
+        "cisco19.cloud",
+        "cisco19.cloud2",
+        "cisco_safe.security_icons.cloud_based"
+      ],
+      "id": "cisco.storage.cloud",
+      "title": "Cloud",
+      "family": "cisco",
+      "style": "strokeColor=#ffffff;sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.cisco.storage.cloud;",
+      "w": 186,
+      "h": 106
+    },
+    "management": {
+      "status": "matched",
+      "query": "cisco Cloud",
+      "cached": true,
+      "candidates": [
+        "cisco_safe.compositeIcon--cisco_safe.design.cisco_cloud_web_security",
+        "cisco.storage.cloud",
+        "cisco19.cloud",
+        "cisco19.cloud2",
+        "cisco_safe.security_icons.cloud_based"
+      ],
+      "id": "cisco.storage.cloud",
+      "title": "Cloud",
+      "family": "cisco",
+      "style": "strokeColor=#ffffff;sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.cisco.storage.cloud;",
+      "w": 186,
+      "h": 106
+    },
+    "provider_a": {
+      "status": "matched",
+      "query": "cisco Cloud",
+      "cached": true,
+      "candidates": [
+        "cisco_safe.compositeIcon--cisco_safe.design.cisco_cloud_web_security",
+        "cisco.storage.cloud",
+        "cisco19.cloud",
+        "cisco19.cloud2",
+        "cisco_safe.security_icons.cloud_based"
+      ],
+      "id": "cisco.storage.cloud",
+      "title": "Cloud",
+      "family": "cisco",
+      "style": "strokeColor=#ffffff;sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.cisco.storage.cloud;",
+      "w": 186,
+      "h": 106
+    },
+    "provider_b": {
+      "status": "matched",
+      "query": "cisco Cloud",
+      "cached": true,
+      "candidates": [
+        "cisco_safe.compositeIcon--cisco_safe.design.cisco_cloud_web_security",
+        "cisco.storage.cloud",
+        "cisco19.cloud",
+        "cisco19.cloud2",
+        "cisco_safe.security_icons.cloud_based"
+      ],
+      "id": "cisco.storage.cloud",
+      "title": "Cloud",
+      "family": "cisco",
+      "style": "strokeColor=#ffffff;sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.cisco.storage.cloud;",
+      "w": 186,
+      "h": 106
+    },
+    "provider_c": {
+      "status": "matched",
+      "query": "cisco Cloud",
+      "cached": true,
+      "candidates": [
+        "cisco_safe.compositeIcon--cisco_safe.design.cisco_cloud_web_security",
+        "cisco.storage.cloud",
+        "cisco19.cloud",
+        "cisco19.cloud2",
+        "cisco_safe.security_icons.cloud_based"
+      ],
+      "id": "cisco.storage.cloud",
+      "title": "Cloud",
+      "family": "cisco",
+      "style": "strokeColor=#ffffff;sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.cisco.storage.cloud;",
+      "w": 186,
+      "h": 106
+    },
+    "router_a": {
+      "status": "matched",
+      "query": "cisco Router",
+      "cached": true,
+      "candidates": [
+        "cisco.routers.10700",
+        "cisco.routers.atm_router",
+        "cisco.routers.atm_tag_switch_router",
+        "cisco.routers.broadcast_router",
+        "cisco19.rect--content_router",
+        "cisco.routers.content_service_router",
+        "cisco.routers.gigabit_switch_atm_tag_router",
+        "cisco.routers.iad_router",
+        "cisco.routers.router"
+      ],
+      "id": "cisco.routers.router",
+      "title": "Router",
+      "family": "cisco",
+      "style": "strokeColor=#ffffff;sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.cisco.routers.router;",
+      "w": 78,
+      "h": 53
+    },
+    "firewall_a": {
+      "status": "matched",
+      "query": "cisco iOS Firewall",
+      "cached": true,
+      "candidates": [
+        "cisco.security.ios_firewall"
+      ],
+      "id": "cisco.security.ios_firewall",
+      "title": "iOS Firewall",
+      "family": "cisco",
+      "style": "strokeColor=#ffffff;sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.cisco.security.ios_firewall;",
+      "w": 40,
+      "h": 66
+    },
+    "platform_a": {
+      "status": "matched",
+      "query": "cisco Route Switch Processor",
+      "cached": true,
+      "candidates": [
+        "cisco.misc.route_switch_processor"
+      ],
+      "id": "cisco.misc.route_switch_processor",
+      "title": "Route Switch Processor",
+      "family": "cisco",
+      "style": "sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.cisco.misc.route_switch_processor;",
+      "w": 64,
+      "h": 86
+    },
+    "library_a": {
+      "status": "matched",
+      "query": "cisco Route Switch Processor",
+      "cached": true,
+      "candidates": [
+        "cisco.misc.route_switch_processor"
+      ],
+      "id": "cisco.misc.route_switch_processor",
+      "title": "Route Switch Processor",
+      "family": "cisco",
+      "style": "sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.cisco.misc.route_switch_processor;",
+      "w": 64,
+      "h": 86
+    },
+    "edge_a": {
+      "status": "matched",
+      "query": "cisco Route Switch Processor",
+      "cached": true,
+      "candidates": [
+        "cisco.misc.route_switch_processor"
+      ],
+      "id": "cisco.misc.route_switch_processor",
+      "title": "Route Switch Processor",
+      "family": "cisco",
+      "style": "sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.cisco.misc.route_switch_processor;",
+      "w": 64,
+      "h": 86
+    },
+    "expansion_a": {
+      "status": "matched",
+      "query": "cisco Route Switch Processor",
+      "cached": true,
+      "candidates": [
+        "cisco.misc.route_switch_processor"
+      ],
+      "id": "cisco.misc.route_switch_processor",
+      "title": "Route Switch Processor",
+      "family": "cisco",
+      "style": "sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.cisco.misc.route_switch_processor;",
+      "w": 64,
+      "h": 86
+    },
+    "router_b": {
+      "status": "matched",
+      "query": "cisco Router",
+      "cached": true,
+      "candidates": [
+        "cisco.routers.10700",
+        "cisco.routers.atm_router",
+        "cisco.routers.atm_tag_switch_router",
+        "cisco.routers.broadcast_router",
+        "cisco19.rect--content_router",
+        "cisco.routers.content_service_router",
+        "cisco.routers.gigabit_switch_atm_tag_router",
+        "cisco.routers.iad_router",
+        "cisco.routers.router"
+      ],
+      "id": "cisco.routers.router",
+      "title": "Router",
+      "family": "cisco",
+      "style": "strokeColor=#ffffff;sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.cisco.routers.router;",
+      "w": 78,
+      "h": 53
+    },
+    "firewall_b": {
+      "status": "matched",
+      "query": "cisco iOS Firewall",
+      "cached": true,
+      "candidates": [
+        "cisco.security.ios_firewall"
+      ],
+      "id": "cisco.security.ios_firewall",
+      "title": "iOS Firewall",
+      "family": "cisco",
+      "style": "strokeColor=#ffffff;sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.cisco.security.ios_firewall;",
+      "w": 40,
+      "h": 66
+    },
+    "platform_b": {
+      "status": "matched",
+      "query": "cisco Route Switch Processor",
+      "cached": true,
+      "candidates": [
+        "cisco.misc.route_switch_processor"
+      ],
+      "id": "cisco.misc.route_switch_processor",
+      "title": "Route Switch Processor",
+      "family": "cisco",
+      "style": "sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.cisco.misc.route_switch_processor;",
+      "w": 64,
+      "h": 86
+    },
+    "library_b": {
+      "status": "matched",
+      "query": "cisco Route Switch Processor",
+      "cached": true,
+      "candidates": [
+        "cisco.misc.route_switch_processor"
+      ],
+      "id": "cisco.misc.route_switch_processor",
+      "title": "Route Switch Processor",
+      "family": "cisco",
+      "style": "sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.cisco.misc.route_switch_processor;",
+      "w": 64,
+      "h": 86
+    },
+    "edge_b": {
+      "status": "matched",
+      "query": "cisco Route Switch Processor",
+      "cached": true,
+      "candidates": [
+        "cisco.misc.route_switch_processor"
+      ],
+      "id": "cisco.misc.route_switch_processor",
+      "title": "Route Switch Processor",
+      "family": "cisco",
+      "style": "sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.cisco.misc.route_switch_processor;",
+      "w": 64,
+      "h": 86
+    },
+    "expansion_b": {
+      "status": "matched",
+      "query": "cisco Route Switch Processor",
+      "cached": true,
+      "candidates": [
+        "cisco.misc.route_switch_processor"
+      ],
+      "id": "cisco.misc.route_switch_processor",
+      "title": "Route Switch Processor",
+      "family": "cisco",
+      "style": "sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.cisco.misc.route_switch_processor;",
+      "w": 64,
+      "h": 86
+    },
+    "platform_servers_a": {
+      "status": "matched",
+      "query": "cisco Fileserver",
+      "cached": true,
+      "candidates": [
+        "cisco.servers.fileserver",
+        "floorplan.couch",
+        "floorplan.sofa"
+      ],
+      "id": "cisco.servers.fileserver",
+      "title": "Fileserver",
+      "family": "cisco",
+      "style": "strokeColor=#ffffff;sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.cisco.servers.fileserver;",
+      "w": 43,
+      "h": 62
+    },
+    "platform_servers_b": {
+      "status": "matched",
+      "query": "cisco Fileserver",
+      "cached": true,
+      "candidates": [
+        "cisco.servers.fileserver",
+        "floorplan.couch",
+        "floorplan.sofa"
+      ],
+      "id": "cisco.servers.fileserver",
+      "title": "Fileserver",
+      "family": "cisco",
+      "style": "strokeColor=#ffffff;sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.cisco.servers.fileserver;",
+      "w": 43,
+      "h": 62
+    },
+    "platform_servers_c": {
+      "status": "matched",
+      "query": "cisco Fileserver",
+      "cached": true,
+      "candidates": [
+        "cisco.servers.fileserver",
+        "floorplan.couch",
+        "floorplan.sofa"
+      ],
+      "id": "cisco.servers.fileserver",
+      "title": "Fileserver",
+      "family": "cisco",
+      "style": "strokeColor=#ffffff;sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.cisco.servers.fileserver;",
+      "w": 43,
+      "h": 62
+    },
+    "content_storage": {
+      "status": "selected",
+      "query": null,
+      "cached": false,
+      "candidates": [],
+      "id": "cisco.servers.storage_server",
+      "title": "Storage Server",
+      "family": "cisco",
+      "style": "strokeColor=#ffffff;sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.cisco.servers.storage_server;",
+      "w": 54,
+      "h": 83
+    },
+    "content_servers": {
+      "status": "matched",
+      "query": "cisco Fileserver",
+      "cached": true,
+      "candidates": [
+        "cisco.servers.fileserver",
+        "floorplan.couch",
+        "floorplan.sofa"
+      ],
+      "id": "cisco.servers.fileserver",
+      "title": "Fileserver",
+      "family": "cisco",
+      "style": "strokeColor=#ffffff;sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.cisco.servers.fileserver;",
+      "w": 43,
+      "h": 62
+    },
+    "cache_servers": {
+      "status": "matched",
+      "query": "cisco Fileserver",
+      "cached": true,
+      "candidates": [
+        "cisco.servers.fileserver",
+        "floorplan.couch",
+        "floorplan.sofa"
+      ],
+      "id": "cisco.servers.fileserver",
+      "title": "Fileserver",
+      "family": "cisco",
+      "style": "strokeColor=#ffffff;sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.cisco.servers.fileserver;",
+      "w": 43,
+      "h": 62
+    },
+    "edge_storage": {
+      "status": "selected",
+      "query": null,
+      "cached": false,
+      "candidates": [],
+      "id": "cisco.servers.storage_server",
+      "title": "Storage Server",
+      "family": "cisco",
+      "style": "strokeColor=#ffffff;sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.cisco.servers.storage_server;",
+      "w": 54,
+      "h": 83
+    },
+    "live_servers": {
+      "status": "matched",
+      "query": "cisco Fileserver",
+      "cached": true,
+      "candidates": [
+        "cisco.servers.fileserver",
+        "floorplan.couch",
+        "floorplan.sofa"
+      ],
+      "id": "cisco.servers.fileserver",
+      "title": "Fileserver",
+      "family": "cisco",
+      "style": "strokeColor=#ffffff;sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.cisco.servers.fileserver;",
+      "w": 43,
+      "h": 62
+    },
+    "monitor_servers": {
+      "status": "matched",
+      "query": "cisco Fileserver",
+      "cached": true,
+      "candidates": [
+        "cisco.servers.fileserver",
+        "floorplan.couch",
+        "floorplan.sofa"
+      ],
+      "id": "cisco.servers.fileserver",
+      "title": "Fileserver",
+      "family": "cisco",
+      "style": "strokeColor=#ffffff;sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.cisco.servers.fileserver;",
+      "w": 43,
+      "h": 62
+    },
+    "live_matrix": {
+      "status": "fallback",
+      "query": "cisco generic",
+      "cached": false,
+      "candidates": [
+        "cisco_safe.compositeIcon--cisco_safe.architecture.generic_appliance",
+        "cisco.buildings.generic_building",
+        "cisco.hubs_and_gateways.generic_gateway",
+        "cisco.misc.generic_processor",
+        "cisco.switches.generic_softswitch"
+      ],
+      "id": null,
+      "title": null,
+      "family": null,
+      "style": null,
+      "w": null,
+      "h": null
+    }
+  },
+  "shapeSummary": {
+    "fallback": 1,
+    "matched": 25,
+    "selected": 2
+  },
+  "firstVisualMetrics": {
+    "nodeOverlaps": 0,
+    "nodeLabelOverlaps": 0,
+    "lineLabelOverlaps": 0,
+    "deviceCrossings": 0,
+    "edgeCrossings": 74,
+    "sharedSegments": 0,
+    "bendCount": 0,
+    "estimatedPathLength": 29273.2,
+    "implicitPaths": 48,
+    "groupOverflow": 0,
+    "renderedLabelCollisions": null
+  },
+  "repairHistory": [
+    {
+      "tool": "open_drawio_xml",
+      "mode": "libavoid",
+      "edgeIds": [
+        "l_backbone_a_router_a",
+        "l_backbone_a_router_b",
+        "l_backbone_b_router_a",
+        "l_backbone_b_router_b",
+        "l_edge_a_cache_servers",
+        "l_edge_a_edge_b",
+        "l_edge_a_edge_storage",
+        "l_edge_b_cache_servers",
+        "l_edge_b_edge_storage",
+        "l_expansion_a_expansion_b",
+        "l_expansion_a_live_matrix",
+        "l_expansion_a_live_servers",
+        "l_expansion_a_monitor_servers",
+        "l_expansion_b_live_matrix",
+        "l_expansion_b_live_servers",
+        "l_expansion_b_monitor_servers",
+        "l_firewall_a_firewall_b",
+        "l_firewall_a_platform_a",
+        "l_firewall_b_platform_b",
+        "l_library_a_content_servers",
+        "l_library_a_content_storage",
+        "l_library_a_library_b",
+        "l_library_b_content_servers",
+        "l_library_b_content_storage",
+        "l_management_firewall_a",
+        "l_management_firewall_b",
+        "l_platform_a_platform_b",
+        "l_platform_a_platform_servers_a",
+        "l_platform_a_platform_servers_b",
+        "l_platform_a_platform_servers_c",
+        "l_platform_b_platform_servers_a",
+        "l_platform_b_platform_servers_b",
+        "l_platform_b_platform_servers_c",
+        "l_provider_a_expansion_a",
+        "l_provider_a_expansion_b",
+        "l_provider_b_expansion_a",
+        "l_provider_b_expansion_b",
+        "l_provider_c_expansion_a",
+        "l_provider_c_expansion_b",
+        "l_router_a_edge_a",
+        "l_router_a_expansion_a",
+        "l_router_a_firewall_a",
+        "l_router_a_library_a",
+        "l_router_a_router_b",
+        "l_router_b_edge_b",
+        "l_router_b_expansion_b",
+        "l_router_b_firewall_b",
+        "l_router_b_library_b"
+      ],
+      "accepted": true,
+      "visualMetrics": {
+        "nodeOverlaps": 0,
+        "nodeLabelOverlaps": 0,
+        "lineLabelOverlaps": 0,
+        "deviceCrossings": 0,
+        "edgeCrossings": 95,
+        "sharedSegments": 41,
+        "bendCount": 66,
+        "estimatedPathLength": 35426.6,
+        "implicitPaths": 0,
+        "groupOverflow": 0,
+        "renderedLabelCollisions": null
+      }
+    }
+  ],
+  "decorations": [],
+  "status": "DELIVERED_WITH_WARNINGS",
+  "stages": [
+    "PLAN_READY",
+    "MCP_RUNNING",
+    "VALIDATING",
+    "REPAIRING",
+    "DELIVERED_WITH_WARNINGS"
+  ],
+  "durationMs": 193,
+  "artifactHash": "e67c8fb2b8dd80df2dbb040fedc9feba7eda219281117c8b6ca4797f2f5c50cd",
+  "toolCalls": [
+    {
+      "server": "tool",
+      "version": "1.13.1",
+      "tool": "search_shapes",
+      "operation": "default",
+      "result": "ok",
+      "durationMs": 0,
+      "inputSha256": "c9e5c5f539bb9423f3f55944f1d0b1580e6d9891fde0e1d46e4722967a19d6e5",
+      "outputSha256": "087fc210794b8fd86ab7cbb539f26f61f32f9445afc60a62582a408f5c961cd7",
+      "outputBytes": 1970
+    },
+    {
+      "server": "tool",
+      "version": "1.13.1",
+      "tool": "open_drawio_xml",
+      "operation": "default",
+      "result": "ok",
+      "durationMs": 5,
+      "inputSha256": "1195cf3cddc8b9142261bc224791fe980165ccf243be30cd0206f719967f4f10",
+      "outputSha256": "9d0370122d6c6be6b04d40671a9b7ee75ef5f52fe45e8de433f8e21c2d3dc982",
+      "outputBytes": 4430
+    },
+    {
+      "server": "tool",
+      "version": "1.13.1",
+      "tool": "open_drawio_xml",
+      "operation": "libavoid",
+      "result": "ok",
+      "durationMs": 152,
+      "inputSha256": "297cf096b71fa9ef175afe8a844b296781ea762aee3ea98e72b53e4ddb4340ac",
+      "outputSha256": "444db0e7b5ed3afa70dace4e5cb191d6224a21239bc863a8aad4b0e380b01cb3",
+      "outputBytes": 5304
+    }
+  ]
+}

@@ -10,7 +10,6 @@ import pytest
 
 from app.llm.adapter import MockLlmAdapter, _infer_kind, _safe_id
 from app.schemas.api import ApiException
-from app.schemas.graph import GraphDocument
 
 # 10+ structured text cases: (text, diagram_type, expected node count, expected edge count)
 TEXT_CASES = [

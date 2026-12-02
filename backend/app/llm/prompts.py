@@ -10,6 +10,7 @@ Rules baked into every prompt:
 from __future__ import annotations
 
 from pathlib import Path
+import re
 from typing import List
 
 from app.services.materials import device_aliases, theme_catalog
@@ -40,10 +41,11 @@ PARSE_GRAPH_SYSTEM_PROMPT = """你是一个严格的网络/业务拓扑结构化
 10. 语言一致：label、name、连线 label 必须使用用户输入的原文语言和原文措辞。用户写“核心交换机”就写“核心交换机”，不要翻译成 Core Switch。
 11. 连线标签：物理连线（kind="physical"）默认不写 label；只有用户明确说出了链路名称、带宽或用途时才填写。不要添加 Connection、Uplink、连接、上联 之类自行编造的泛称标签。
 
-12. 仅从明确描述提取布局约束 sameRank、order、align、relativePosition、rank、preservePosition，使用实际节点 ID，不能编造坐标、宽高、线路折点、原生 Shape ID、style、XML、厂商或型号。
-13. 主题与连线偏好用 appearance，允许主题：{themes}。标准设备子类型：{devices}。
+12. 仅从明确描述提取布局约束 sameRank、order、align、relativePosition、rank、preservePosition，使用实际节点 ID。可原样传递用户明确给出的 style.shapeId。禁止为未指定图标填写 ID，禁止编造坐标、宽高、线路折点、XML、厂商或型号。
+13. 用户提及主题、连线样式或标签偏好时写入 appearance。未提及的样式字段省略。允许主题：{themes}。标准设备子类型：{devices}。
 14. 物理链路的隐藏箭头或标签是视觉配置，不改变已有实体、方向和连接事实。
 15. 明确的设备数量必须逐台输出。例如“三台服务器连交换机1”输出服务器 01、02、03 三个 kind="server" 节点，各有一条到交换机1的物理边。“两台设备”输出设备 01、02 两个 kind="generic" 节点，保留原始类型“设备”。“交换机1”中的数字是编号。连接两端都有多台且未说明配对时，使用 AMBIGUOUS_RELATION 警告。“通公网”表达可达性，使用 logical 边。
+16. 图类型为 auto 时，根据物理设备连接或系统调用关系选择 network_topology 或 business_architecture。明确指定的图类型原样使用。
 
 """
 
@@ -57,13 +59,19 @@ def parse_graph_user_prompt(text: str, diagram_type: str) -> str:
     return PARSE_GRAPH_USER_TEMPLATE.format(diagram_type=diagram_type, text=text)
 
 
-def parse_graph_system_prompt() -> str:
+def parse_graph_system_prompt(text: str | None = None) -> str:
     # NOTE: .format() is forbidden here — the template intentionally contains
     # literal JSON examples ({code: "AMBIGUOUS_RELATION", ...}) which format()
     # treats as replacement fields (KeyError: 'code' in the first real LLM
     # call). A precise placeholder replace is brace-safe.
+    names = device_aliases()
+    if text is not None:
+        source = re.sub(r"[\s_-]+", "", text.casefold())
+        names = [name for name, entry in names.items() if any(
+            re.sub(r"[\s_-]+", "", alias.casefold()) in source for alias in (name, *entry["aliases"])
+        )][:16]
     return (PARSE_GRAPH_SYSTEM_PROMPT.replace("{themes}", ", ".join(theme_catalog()))
-            .replace("{devices}", ", ".join(device_aliases())))
+            .replace("{devices}", ", ".join(names) or "按原文保留"))
 
 
 PROPOSE_PATCH_SYSTEM_PROMPT = """你是一个拓扑增量修改助手。根据用户指令和当前 GraphDocument 输出一个符合数据契约的 GraphPatch。
@@ -75,8 +83,8 @@ PROPOSE_PATCH_SYSTEM_PROMPT = """你是一个拓扑增量修改助手。根据�
 4. 删除有关联边的节点时必须设置 cascade=true 或 requiresConfirmation=true。
 5. operations 中 add_node 的 value 必须是完整的节点对象（含 id/label/kind）；update_node 的 changes 只允许改 label/style/geometry/manualLocked/properties/groupId。
 6. 对破坏性操作（remove_*、update_edge 改端点）设置 requiresConfirmation=true。
-7. 使用 update_layout 表达算法、方向和相对布局约束，使用 update_theme 表达主题、线路和标签偏好，id 是当前 diagramId。两者仅改用户明确指定的选项。
-8. 不生成坐标、XML、图像数据、底层样式或 Shape ID。只有用户给出确切素材 ID 时可以原样传递 style.shapeId，由本地素材目录校验。
+7. update_layout 和 update_theme 的 id 必须是当前 diagramId。把明确修改的字段放入 changes，不使用 value。只改主题或标签时只输出 update_theme。示例操作为 {"op":"update_theme","id":"当前 diagramId","changes":{"themeId":"networks","edgeLabelPolicy":"hidden"}}。edgeLabelPolicy 可取 hidden、explicit_only、all。没有排布需求时省略 update_layout。
+8. 图标意图写入 properties.deviceType。只有用户明确给出素材 ID 才可原样传递 style.shapeId，后端用官方目录校验。坐标、XML、图像和底层样式由绘图流程处理。
 
 """
 

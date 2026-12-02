@@ -7,7 +7,7 @@ from hashlib import sha256
 from xml.parsers import expat
 
 from app.importer.xml_parser import (
-    compress_diagram_content, guard_no_dtd, normalize_to_uncompressed, parse_drawio_bytes,
+    guard_no_dtd, normalize_to_uncompressed, parse_drawio_bytes,
 )
 from app.schemas.api import ApiException, ErrorCode
 
@@ -26,20 +26,17 @@ class SelectedPage:
     wrapper: bytes
     other_pages: tuple[bytes, ...]
 
-    def replace(self, edited: bytes) -> bytes:
+    def replace_body(self, payload: bytes) -> bytes:
         def parse(data):
             return ET.fromstring(data, parser=ET.XMLParser(target=ET.TreeBuilder(insert_comments=True, insert_pis=True)))
 
         old_page = parse(self.wrapper + self.source[self.start:self.end] + b"</mxfile>").find("diagram")
-        new_root = parse(edited)
-        new_model = new_root.find("diagram/mxGraphModel") if new_root.tag == "mxfile" else new_root
-        if new_model is None or new_model.tag != "mxGraphModel":
-            raise ApiException(ErrorCode.DRAWIO_PARSE_FAILED, "edited page has no mxGraphModel")
         old_model = old_page.find("mxGraphModel")
         if self.compressed:
-            old_page.text = compress_diagram_content(ET.tostring(new_model, encoding="unicode"))
+            old_page.text = payload.decode()
         elif old_model is not None:
             position = list(old_page).index(old_model)
+            new_model = parse(payload)
             new_model.tail = old_model.tail
             old_page.remove(old_model)
             old_page.insert(position, new_model)
@@ -50,7 +47,7 @@ class SelectedPage:
 
 
 def select_page(
-    data: bytes, page_id: str, *, max_bytes: int = XML_LIMIT, validate_siblings: bool = False, max_cells: int = 5000,
+    data: bytes, page_id: str | None, *, max_bytes: int = XML_LIMIT, validate_siblings: bool = False, max_cells: int = 5000,
 ) -> SelectedPage:
     """Return an uncompressed one-page view and the exact byte range to replace."""
     guard_no_dtd(data, max_bytes)
@@ -112,7 +109,3 @@ def select_page(
             parse_drawio_bytes(sibling, max_cells=max_cells, max_bytes=max_bytes)
     siblings = tuple(sha256(data[lo:hi]).digest() for lo, hi in spans)
     return SelectedPage(data, start, end, xml, compressed, max_bytes, wrapper, siblings)
-
-
-def diagram_page_xml(data: bytes, page_id: str | None, *, max_bytes: int = XML_LIMIT) -> bytes:
-    return select_page(data, page_id, max_bytes=max_bytes).xml if page_id is not None else data

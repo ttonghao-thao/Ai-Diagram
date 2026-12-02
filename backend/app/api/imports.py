@@ -11,17 +11,15 @@ import uuid
 from typing import Any, Dict, Optional
 
 from fastapi import APIRouter, File, Form, Request, UploadFile
-from starlette.concurrency import run_in_threadpool
 
 from app.api.envelope import ok
 
 from app.importer.model_map import diff_graphs, graph_from_cells
-from app.importer.pages import select_page
 from app.importer.visual import cell_mapping, visual_state
-from app.importer.xml_parser import normalize_to_uncompressed, parse_drawio_bytes
+from app.importer.xml_parser import normalize_to_uncompressed
 from app.schemas.api import ApiException, ErrorCode
 from app.schemas.graph import GraphDocument
-from app.services.diagram_changes import require_quality
+from app.services.drawing_checks import quality
 from app.services.materials import catalog_version, normalize_devices
 from app.storage.versions import utc_now
 
@@ -122,24 +120,18 @@ async def import_preview(
     if current_page is not None and pageId not in (None, current_page):
         raise ApiException(ErrorCode.DRAWIO_UNSUPPORTED_CONTENT, "pageId must match the previously imported page")
     page_id = pageId or current_page
-    selected = select_page(data, page_id, max_bytes=state.settings.max_drawio_upload_bytes,
-                           validate_siblings=current_page is None, max_cells=state.settings.max_xml_cells) if page_id else None
-    page_xml = selected.xml if selected else data
-    parsed = parse_drawio_bytes(
-        page_xml,
-        max_cells=state.settings.max_xml_cells,
-        max_bytes=state.settings.max_drawio_upload_bytes,
-    )
+    inspected = await state.drawing.read_page(data, page_id, require_choice=True)
+    selected = inspected.selected
+    parsed = state.drawing.parse(inspected.model)
     current_graph = store.read_graph(diagram_id, diagram.current_version)
     old_doc = GraphDocument.model_validate(current_graph)
     old_mapping = cell_mapping(old_doc, manifest.get("cellMapping"))
     result = graph_from_cells(parsed, diagram_id, diagram.name, diagram.diagram_type, old_mapping)
     old_xml, _ = store.read_drawio(diagram_id, diagram.current_version)
-    previous_page = select_page(old_xml, current_page) if current_page else None
-    if previous_page and selected and previous_page.other_pages != selected.other_pages:
+    old_view = await state.drawing.read_page(old_xml, current_page)
+    if current_page and old_view.selected and selected and old_view.selected.other_pages != selected.other_pages:
         raise ApiException(ErrorCode.DRAWIO_UNSUPPORTED_CONTENT, "pages outside the selected pageId were changed")
-    old_parsed = parse_drawio_bytes(previous_page.xml if previous_page else old_xml,
-                                   max_cells=state.settings.max_xml_cells)
+    old_parsed = state.drawing.parse(old_view.model)
     result.graph.schemaVersion = "1.1"
     result.graph.appearance = old_doc.appearance
     result.graph.metadata = dict(old_doc.metadata)
@@ -183,6 +175,8 @@ async def import_preview(
         before = old_parsed.cell_by_id.get(old_mapping.get(edge.id))
         after = parsed.cell_by_id.get(result.graph_id_to_cell.get(edge.id))
         edge.sourcePort, edge.targetPort = prev.sourcePort, prev.targetPort
+        if edge.bandwidth is None:
+            edge.bandwidth = prev.bandwidth
         edge.style = dict(prev.style)
         if before and after and (before.value or "") == (after.value or ""):
             edge.label = prev.label
@@ -199,14 +193,7 @@ async def import_preview(
             data, max_cells=state.settings.max_xml_cells, max_bytes=state.settings.max_drawio_upload_bytes,
         )
     )
-    report = await run_in_threadpool(
-        state.renderer.quality, result.graph.model_dump(exclude_none=True), normalized,
-        state.materials.renderer_context(result.graph) | {
-            "cellMapping": result.graph_id_to_cell,
-            "manualStyleIds": [id_ for id_, mark in visual["nodes"].items() if mark["manualStyleLocked"]],
-        },
-    )
-    require_quality(report)
+    report = quality(result.graph, parsed, result.graph_id_to_cell, strict_groups=False)
     warnings = []
     if len(result.graph.layout.constraints or ()) < len(old_doc.layout.constraints or ()):
         warnings.append({"code": "LAYOUT_CONSTRAINTS_PRUNED", "message": "已移除引用被删除对象的布局约束",
@@ -232,7 +219,7 @@ async def import_preview(
         })
     requires_confirmation = diff.summary()["nodeRemoved"] > 0 or diff.summary()["edgeRemoved"] > 0 or \
         bool(diff.summary()["edgeReconnected"])
-    stored_xml = previous_page.replace(normalized) if previous_page else (data if selected else normalized)
+    stored_xml = data if page_id else normalized
     token = state.import_tokens.put({
         "diagramId": diagram_id,
         "baseVersion": baseVersion,
@@ -268,6 +255,7 @@ async def import_commit(request: Request, diagram_id: str, body: Dict[str, Any])
     base_version = body.get("baseVersion")
     if not token or not isinstance(base_version, int):
         raise ApiException(ErrorCode.SCHEMA_INVALID, "confirmationToken and integer baseVersion are required")
+    state.mcp.require_ready()
     entry = state.import_tokens.take(token, diagram_id)
     if entry is None:
         raise ApiException(

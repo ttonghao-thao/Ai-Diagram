@@ -10,7 +10,6 @@ import time
 from typing import Any, Dict, Literal, Optional
 
 from fastapi import APIRouter, Request
-from starlette.concurrency import run_in_threadpool
 from pydantic import BaseModel, Field
 
 from app.api.envelope import ok
@@ -112,8 +111,8 @@ async def patch_preview(request: Request, diagram_id: str, body: PatchPreviewReq
     scope = "global" if any((op.get("changes") or {}).keys() & {"algorithm", "direction", "centerNodeId"}
                             for op in layout_changes) else "local"
     preserve_positions = body.intent == "relayout" or not layout_changes or preview.graph.layout.preserveManualPositions
-    prepared = await run_in_threadpool(
-        prepare_change, state, diagram_id, diagram.current_version, doc, preview.graph,
+    prepared = await prepare_change(
+        state, diagram_id, diagram.current_version, doc, preview.graph,
         patch["operations"], scope=scope, preserve_positions=preserve_positions,
     )
     original = {item.id: item for item in [*doc.nodes, *doc.groups]}
@@ -158,7 +157,7 @@ async def patch_preview(request: Request, diagram_id: str, body: PatchPreviewReq
             {"code": w.code, "message": w.message, "relatedIds": w.relatedIds,
              "requiresConfirmation": w.requiresConfirmation}
             for w in preview.warnings
-        ] + prepared.renderer_warnings,
+        ] + prepared.warnings,
         "layoutPlan": layout_plan,
         "diff": prepared.diff,
         "quality": prepared.quality,
@@ -171,6 +170,7 @@ async def patch_apply(request: Request, diagram_id: str, body: PatchApplyRequest
     state = request.app.state
     _register_token_store(request.app)
     diagram, _ = _current_doc(request, diagram_id)
+    state.mcp.require_ready()
 
     entry = state.patch_tokens.take(body.confirmationToken, diagram_id)
     if entry is None:

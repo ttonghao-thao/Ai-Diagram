@@ -1,55 +1,36 @@
-"""X-01/X-02: validate renderer output (out/*.drawio) with a standard XML
-parser (ElementTree). Run `npm test` in renderer/ first to produce the files.
-
-Checks: well-formed XML, mxfile structure, unique cell ids, valid
-parent/source/target references, stable n_/g_/e_ id mapping, and that grouped
-nodes carry coordinates relative to their parent group (abs - parentAbs).
-"""
+"""Validate native output from real MCP requests through the REST entry point."""
 from __future__ import annotations
 
-import json
 import xml.etree.ElementTree as ET
-from pathlib import Path
 
 import pytest
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
-OUT_DIR = REPO_ROOT / "out"
+from conftest import load_fixture
 
 
-def _require_out(name: str) -> Path:
-    path = OUT_DIR / name
-    if not path.exists():
-        pytest.fail(
-            f"{path} is missing. Run `cd renderer && npm test` (or `npm run generate:all`) "
-            "before the backend test suite so the renderer deliverables exist."
-        )
-    return path
-
-
-def _cells(path: Path):
-    tree = ET.parse(path)
+def _cells(data: bytes):
+    tree = ET.ElementTree(ET.fromstring(data))
     root = tree.getroot()
-    assert root.tag == "mxfile", f"{path.name}: root must be mxfile"
+    assert root.tag == "mxfile", "root must be mxfile"
     assert root.get("compressed") == "false"
     diagrams = root.findall("diagram")
-    assert len(diagrams) == 1, f"{path.name}: Phase 0 must be single page"
+    assert len(diagrams) == 1, "initial Graph output must be single page"
     model = diagrams[0].find("mxGraphModel")
-    assert model is not None, f"{path.name}: missing mxGraphModel"
+    assert model is not None, "missing mxGraphModel"
     cells = model.find("root").findall("mxCell")
     by_id = {c.get("id"): c for c in cells}
-    assert len(by_id) == len(cells), f"{path.name}: duplicate cell ids"
+    assert len(by_id) == len(cells), "duplicate cell ids"
     return root, diagrams[0], cells, by_id
 
 
-@pytest.mark.parametrize("fixture_name,out_name", [
-    ("network.graph.json", "network.drawio"),
-    ("business.graph.json", "business.drawio"),
-])
-def test_x01_x02_rendered_drawio_structure(fixture_name: str, out_name: str) -> None:
-    graph = json.loads((REPO_ROOT / "fixtures" / fixture_name).read_text(encoding="utf-8"))
-    path = _require_out(out_name)
-    _, diagram, cells, by_id = _cells(path)
+@pytest.mark.parametrize("fixture_name", ["network.graph.json", "business.graph.json"])
+def test_native_drawio_structure(app_client, fixture_name: str) -> None:
+    client, _ = app_client
+    graph = load_fixture(fixture_name)
+    response = client.post("/api/v1/diagrams", json=graph)
+    assert response.status_code == 200, response.text
+    export = client.get(f'/api/v1/diagrams/{graph["diagramId"]}/export/drawio')
+    _, diagram, cells, by_id = _cells(export.content)
 
     # Stable id mapping n_/g_/e_ (docs/02 section 7).
     for node in graph["nodes"]:

@@ -1,1 +1,1 @@
-"""Service bridges (renderer subprocess)."""
+"""Official drawio-mcp and Studio drawing orchestration."""

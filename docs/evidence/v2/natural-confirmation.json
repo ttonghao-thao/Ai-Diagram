@@ -1,0 +1,9 @@
+{
+  "sourceCase": "V13-L02",
+  "automaticDelivery": false,
+  "confirmedExistingEdges": 2,
+  "unknownPairsDrawn": 0,
+  "gateRequestId": "7c513a87daf54ac5b0f3e5376f450e5a",
+  "confirmedRequestId": "147439c3d8b64324b5b6be6900373426",
+  "artifactSha256": "f6ff11a2cbaa4e3cee87497178a3b4239cbb9704ebdb2e716a5cba3cfa7f79e2"
+}

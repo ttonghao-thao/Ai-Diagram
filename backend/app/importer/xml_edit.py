@@ -1,8 +1,9 @@
-"""Edit known cells in the original draw.io XML using resolved renderer output."""
+"""Apply semantic changes only to known cells in the original draw.io XML."""
 from __future__ import annotations
 
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass
+from html import escape
 from typing import Any, Dict, Optional
 
 from app.importer.model_map import parse_style
@@ -119,6 +120,10 @@ def _set_label(el: ET.Element, label: str) -> None:
         el.set("value", label)
 
 
+def plain_label(value: str) -> str:
+    return escape(value, quote=False).replace("\n", "<br>")
+
+
 def _ensure_geometry(inner: ET.Element) -> ET.Element:
     geo = inner.find("mxGeometry")
     if geo is None:
@@ -227,13 +232,16 @@ def apply_resolved_xml(
     def update_vertex(obj, kind: str, parent_id: Optional[str]) -> None:
         old_obj = prior.get(obj.id)
         entry = resolved[kind + "s"][obj.id]
-        el, created = element(obj.id, kind, obj.label)
+        el, created = element(obj.id, kind, plain_label(obj.label))
         inner = _inner(el)
         original_parent = inner.get("parent")
         if created or (getattr(old_obj, "groupId" if kind == "node" else "parentId", None) != parent_id):
             inner.set("parent", mapper.group_cell(parent_id) if parent_id else "1")
         if not created and old_obj.label != obj.label:
-            _set_label(el, obj.label)
+            html = parse_style(inner.get("style")).get("html") == "1"
+            _set_label(el, plain_label(obj.label) if html else obj.label)
+            if html and "aiPlainLabel=1;" not in (inner.get("style") or ""):
+                inner.set("style", (inner.get("style") or "").rstrip(";") + ";aiPlainLabel=1;")
         change = changes.get(obj.id, {})
         locked = manual.get(kind + "s", {}).get(obj.id, {}).get("manualStyleLocked")
         if created or restyle and not locked:
@@ -285,12 +293,14 @@ def apply_resolved_xml(
         if reconnected:
             inner.set("source", mapper.node_cell(edge.source))
             inner.set("target", mapper.node_cell(edge.target))
-        if restyle or not created and old_edge.label != edge.label:
+        if restyle or not created and (old_edge.label, old_edge.bandwidth) != (edge.label, edge.bandwidth):
             _set_label(el, ent["value"])
         if created or restyle and not locked:
             inner.set("style", ent["style"])
         else:
             keys = set(change.get("style") or {})
+            if {"sourcePort", "targetPort", "bandwidth", "label"} & change.keys():
+                keys.update({"aiSourcePort", "aiTargetPort", "aiBandwidth", "aiHiddenLabel"})
             if recalculate and not locked:
                 keys.update(ROUTE_KEYS - set(edge.style))
             if {"kind", "direction"} & change.keys():
@@ -305,10 +315,5 @@ def apply_resolved_xml(
                 _set_points(ctx, inner, [point.model_dump() for point in edge.waypoints])
         elif created or "waypoints" in change or (restyle or recalculate) and not locked:
             _set_points(ctx, inner, ent.get("waypoints") or [])
-    if geometry_delta:
-        for key in ("pageWidth", "pageHeight"):
-            previous = float(ctx.model.get(key) or 0)
-            if resolved[key] > previous:
-                ctx.model.set(key, str(resolved[key]))
     out = ET.tostring(ctx.tree.getroot(), encoding="utf-8", xml_declaration=True)
     return out + b"\n", unknown

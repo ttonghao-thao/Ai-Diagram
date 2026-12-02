@@ -1,0 +1,2309 @@
+{
+  "health": {
+    "status": "ok",
+    "rendererAvailable": true,
+    "drawioMcp": {
+      "tool": {
+        "ready": true,
+        "version": "1.13.1",
+        "transport": "stdio"
+      },
+      "app": {
+        "ready": true,
+        "version": "1.11.0",
+        "transport": "stdio"
+      }
+    },
+    "llm": {
+      "enabled": false,
+      "provider": null
+    },
+    "time": "2026-12-02T05:50:05+00:00"
+  },
+  "confirmedCorpus": [
+    {
+      "name": "truth-L01",
+      "requestId": "2c4f4994ffa448a4a1856f29d227945e",
+      "statusCode": 200,
+      "delivered": true,
+      "sha256": "e23ff04a9e9914f956744dca2224f7ce7344cde1696126c8ed45a1b450526bc4",
+      "metrics": {
+        "nodeOverlaps": 0,
+        "nodeLabelOverlaps": 0,
+        "lineLabelOverlaps": 0,
+        "deviceCrossings": 0,
+        "edgeCrossings": 0,
+        "sharedSegments": 0,
+        "bendCount": 2,
+        "estimatedPathLength": 224.5,
+        "implicitPaths": 0,
+        "groupOverflow": 0,
+        "renderedLabelCollisions": null
+      },
+      "toolCalls": [
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "search_shapes",
+          "operation": "default",
+          "result": "ok",
+          "durationMs": 1,
+          "inputSha256": "6da7e21ed6f9194293f0477e83e02a5db6d5b65e5fef212a6380173878372f08",
+          "outputSha256": "25aa9082da2da3fadb67b6c03ba3ee682f931a264ba0cba353d6a83502d6f280",
+          "outputBytes": 3004
+        },
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "search_shapes",
+          "operation": "default",
+          "result": "ok",
+          "durationMs": 0,
+          "inputSha256": "62412201b8b6e130a78d68bbb21c5988d49f37e2cd9796cdbe889e253c36d424",
+          "outputSha256": "6ec6ca873f83b61a363aba3220c2afe8249fbc093abd99ae9febaafc6a7ee49b",
+          "outputBytes": 374
+        },
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "search_shapes",
+          "operation": "default",
+          "result": "ok",
+          "durationMs": 0,
+          "inputSha256": "73f4dec977475ea5cf0f69fe79e55ea1c309152883dc0a0c968f86787bfbda85",
+          "outputSha256": "29d22763473b6cfcc6e253a7712d1dc5eebbedef638b8aa4135c63a55c046884",
+          "outputBytes": 1543
+        },
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "open_drawio_xml",
+          "operation": "elk",
+          "result": "ok",
+          "durationMs": 6,
+          "inputSha256": "7ee4bdaeb458a99cf6e52b10f4ae5be7910863d62a4ecca7089513eb1139f6cb",
+          "outputSha256": "4614028fafb64c899011a39f5c7228020b2cc3028c0863b611cd1bcec946213f",
+          "outputBytes": 1738
+        }
+      ],
+      "durationMs": 92
+    },
+    {
+      "name": "truth-L02",
+      "requestId": "546bd8fdb8684684a396abd7e13db8d8",
+      "statusCode": 200,
+      "delivered": true,
+      "sha256": "6f628dc8926aaf03c5f8853c47eb7dc902d24b23870dd1dfc5415fed9a8b539a",
+      "metrics": {
+        "nodeOverlaps": 0,
+        "nodeLabelOverlaps": 0,
+        "lineLabelOverlaps": 0,
+        "deviceCrossings": 0,
+        "edgeCrossings": 0,
+        "sharedSegments": 0,
+        "bendCount": 5,
+        "estimatedPathLength": 610.1,
+        "implicitPaths": 0,
+        "groupOverflow": 0,
+        "renderedLabelCollisions": null
+      },
+      "toolCalls": [
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "open_drawio_xml",
+          "operation": "elk",
+          "result": "ok",
+          "durationMs": 4,
+          "inputSha256": "fe08eaccd65c5e7d5a94b7bd7ed24f35ef69330dd9acc037b767b8b84774cb11",
+          "outputSha256": "e6519afe05033c1b902fdfc6116f6f148a1cb6d0ff51f4099ce7103be73d0071",
+          "outputBytes": 1738
+        }
+      ],
+      "durationMs": 16
+    },
+    {
+      "name": "truth-L03",
+      "requestId": "413ca0850dbd4b1389b5fcad4991a28b",
+      "statusCode": 200,
+      "delivered": true,
+      "sha256": "ab058ca93069cf640775e71bd7dd111e88b1025ad6a3365ce5966478e1d97b54",
+      "metrics": {
+        "nodeOverlaps": 0,
+        "nodeLabelOverlaps": 0,
+        "lineLabelOverlaps": 0,
+        "deviceCrossings": 0,
+        "edgeCrossings": 0,
+        "sharedSegments": 0,
+        "bendCount": 3,
+        "estimatedPathLength": 321.4,
+        "implicitPaths": 0,
+        "groupOverflow": 0,
+        "renderedLabelCollisions": null
+      },
+      "toolCalls": [
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "search_shapes",
+          "operation": "default",
+          "result": "ok",
+          "durationMs": 1,
+          "inputSha256": "1d7647bd67c9ae61a6af6b70b36c3c029b3eca3a44585593d40b5ebfe183de91",
+          "outputSha256": "dc6adec374331f9d5dfa443e213037a8a4964e59603a918813f1ff25c163fdb8",
+          "outputBytes": 2778
+        },
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "search_shapes",
+          "operation": "default",
+          "result": "ok",
+          "durationMs": 1,
+          "inputSha256": "83afb765d1e79f3e2606b531c0f0bb1549e3f912bd70af1f6b1cc0eeba68d755",
+          "outputSha256": "a6a417529300b6085b0ec8d529384fdb97d4e86c604b7580ec219ac4593dd63b",
+          "outputBytes": 16142
+        },
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "open_drawio_xml",
+          "operation": "elk",
+          "result": "ok",
+          "durationMs": 3,
+          "inputSha256": "4c78d91534b47da29788c892a3cf8c8cf9e4e838396f56720a77caa8dee07e1b",
+          "outputSha256": "0dde8a3ce8e482ac8d6a77e1cbc7170bbfb21acc96dc9479bf969582a3bf5eaa",
+          "outputBytes": 1884
+        }
+      ],
+      "durationMs": 11
+    },
+    {
+      "name": "truth-L04",
+      "requestId": "c937b1c5e12848ab90f469fa5de83b08",
+      "statusCode": 200,
+      "delivered": true,
+      "sha256": "ee70c932b6799697f682062627b8a1f9110cde840ac218f02d2635b3bfd0742d",
+      "metrics": {
+        "nodeOverlaps": 0,
+        "nodeLabelOverlaps": 0,
+        "lineLabelOverlaps": 0,
+        "deviceCrossings": 0,
+        "edgeCrossings": 0,
+        "sharedSegments": 0,
+        "bendCount": 2,
+        "estimatedPathLength": 221.8,
+        "implicitPaths": 0,
+        "groupOverflow": 0,
+        "renderedLabelCollisions": null
+      },
+      "toolCalls": [
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "search_shapes",
+          "operation": "default",
+          "result": "ok",
+          "durationMs": 1,
+          "inputSha256": "4c8c7e8a950b6067c076d4bbd8e30984d84412c5a012f4b69904c5de82a2aa3d",
+          "outputSha256": "75db6aee6cb7bc11a8fee6ce1a562d1948debf312376b7c5efde3b2a68754ddb",
+          "outputBytes": 1395
+        },
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "open_drawio_xml",
+          "operation": "elk",
+          "result": "ok",
+          "durationMs": 2,
+          "inputSha256": "e8d3a4ed8d01de6c3c7b111ca94851fedc73eb9612a4d7215e7b60fb67c99fae",
+          "outputSha256": "17de49f06f1d92438e1badb2c35a4496896ab3d0f764fe402f0fe2cbd6284471",
+          "outputBytes": 1738
+        }
+      ],
+      "durationMs": 8
+    },
+    {
+      "name": "truth-L05",
+      "requestId": "8aed44b07b6346fa85d70dce7cc34c88",
+      "statusCode": 200,
+      "delivered": true,
+      "sha256": "bd4a2c583ab48afe2240d60d6440d0a1448eb2739581e888e732e09dd8fae404",
+      "metrics": {
+        "nodeOverlaps": 0,
+        "nodeLabelOverlaps": 0,
+        "lineLabelOverlaps": 0,
+        "deviceCrossings": 0,
+        "edgeCrossings": 0,
+        "sharedSegments": 0,
+        "bendCount": 3,
+        "estimatedPathLength": 352.9,
+        "implicitPaths": 0,
+        "groupOverflow": 0,
+        "renderedLabelCollisions": null
+      },
+      "toolCalls": [
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "search_shapes",
+          "operation": "default",
+          "result": "ok",
+          "durationMs": 1,
+          "inputSha256": "b4e07683f42d3860fefddebcf9924da15828804b4ddf04ae297e1f41488de495",
+          "outputSha256": "1d20f460671544ec30ace9fa42b8476b8e67e9bb87c5ee37bdb57f86e98e8ab3",
+          "outputBytes": 890
+        },
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "open_drawio_xml",
+          "operation": "elk",
+          "result": "ok",
+          "durationMs": 2,
+          "inputSha256": "8be23b76573b8b3e9e2d0b08c9ca220f8cac741bbf78c5f563258c0a1eb065f7",
+          "outputSha256": "45c2a669c4bb933219acedc04dc3a7c8366ab1deb6b90ce4a41185f0787e3ed6",
+          "outputBytes": 1890
+        }
+      ],
+      "durationMs": 8
+    },
+    {
+      "name": "truth-L06",
+      "requestId": "92e43a6419d54781b3a5c2d6e7ff422e",
+      "statusCode": 200,
+      "delivered": true,
+      "sha256": "76a7f8264647cebb80442421475f3a0d13c89ed1cd24199ffe95bb120f68ee37",
+      "metrics": {
+        "nodeOverlaps": 0,
+        "nodeLabelOverlaps": 0,
+        "lineLabelOverlaps": 0,
+        "deviceCrossings": 0,
+        "edgeCrossings": 0,
+        "sharedSegments": 0,
+        "bendCount": 2,
+        "estimatedPathLength": 172.0,
+        "implicitPaths": 0,
+        "groupOverflow": 0,
+        "renderedLabelCollisions": null
+      },
+      "toolCalls": [
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "search_shapes",
+          "operation": "default",
+          "result": "ok",
+          "durationMs": 1,
+          "inputSha256": "5439d4412f964f0e2280235ec234d42d08930dc1e4ba2e6f2b0d9865dd8b7605",
+          "outputSha256": "c9dafd6c82065edbae7d5ecd39fdf032d1674687a428c5d26476b6e2029bad0e",
+          "outputBytes": 2900
+        },
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "search_shapes",
+          "operation": "default",
+          "result": "ok",
+          "durationMs": 1,
+          "inputSha256": "fb4d1060bad0d31c7fb254d48e9b55e99f780abbd91302570e08c73fef145c05",
+          "outputSha256": "3465e8e478e74efa1287462d04078706dd84cb2e6bacd8e9c364d6c577a8cc4d",
+          "outputBytes": 2619
+        },
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "search_shapes",
+          "operation": "default",
+          "result": "ok",
+          "durationMs": 1,
+          "inputSha256": "a38730ff3f6b6d07fa10d747d116aabe0738c8d78b3d7e6b1b182957d904e6ba",
+          "outputSha256": "c9dafd6c82065edbae7d5ecd39fdf032d1674687a428c5d26476b6e2029bad0e",
+          "outputBytes": 2900
+        },
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "open_drawio_xml",
+          "operation": "elk",
+          "result": "ok",
+          "durationMs": 2,
+          "inputSha256": "4367ce5434d7f82807b6d0d83e2ebad54914ad12bc94f140515a4a9f81e443e5",
+          "outputSha256": "c0eaf388793e6e3eed5f51422cfd49fe5fed28d898a836404767e4b46ba13090",
+          "outputBytes": 1468
+        }
+      ],
+      "durationMs": 11
+    },
+    {
+      "name": "truth-L07",
+      "requestId": "afb578979ab9483eabed7bfc059b85ce",
+      "statusCode": 200,
+      "delivered": true,
+      "sha256": "cadbb078f7ff70400ad52ce46e63958d6d6ed495673874030779dd9b65206215",
+      "metrics": {
+        "nodeOverlaps": 0,
+        "nodeLabelOverlaps": 0,
+        "lineLabelOverlaps": 0,
+        "deviceCrossings": 0,
+        "edgeCrossings": 0,
+        "sharedSegments": 0,
+        "bendCount": 3,
+        "estimatedPathLength": 278.8,
+        "implicitPaths": 0,
+        "groupOverflow": 0,
+        "renderedLabelCollisions": null
+      },
+      "toolCalls": [
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "search_shapes",
+          "operation": "default",
+          "result": "ok",
+          "durationMs": 1,
+          "inputSha256": "1271b4504e0d6c08a7bd886a27259dcf4d36b9019473e757ca47bffd6fa749ad",
+          "outputSha256": "df427d03beed26ea244e07ee7ad0fdf30969f920ead014566750a1e47ddfdb12",
+          "outputBytes": 3012
+        },
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "search_shapes",
+          "operation": "default",
+          "result": "ok",
+          "durationMs": 1,
+          "inputSha256": "a408c60868e946fa6512a4d0559375f52a47b3af6de7baf8901de8f13672c7b1",
+          "outputSha256": "43a6b8ea2479cc9f7d7ee24d544b755b0d07e1189713b67328d058159f022a0a",
+          "outputBytes": 3206
+        },
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "open_drawio_xml",
+          "operation": "elk",
+          "result": "ok",
+          "durationMs": 3,
+          "inputSha256": "336b3d2b6d0e973419ff76c1c2d688182306c2c796a709ee80bceb036dddebc8",
+          "outputSha256": "a9665f54563d34a7841b096c4b5c42a47cd7a49b29115f9d5cefae14e4c01477",
+          "outputBytes": 1488
+        }
+      ],
+      "durationMs": 11
+    },
+    {
+      "name": "truth-L08",
+      "requestId": "85e06a6ec5b549039cfc0cba31bfe82a",
+      "statusCode": 200,
+      "delivered": true,
+      "sha256": "d05b1618bb6149de6356db77404c37937d13d5e003bca873226a6ffb7fd19949",
+      "metrics": {
+        "nodeOverlaps": 0,
+        "nodeLabelOverlaps": 0,
+        "lineLabelOverlaps": 0,
+        "deviceCrossings": 0,
+        "edgeCrossings": 0,
+        "sharedSegments": 0,
+        "bendCount": 3,
+        "estimatedPathLength": 262.9,
+        "implicitPaths": 0,
+        "groupOverflow": 0,
+        "renderedLabelCollisions": null
+      },
+      "toolCalls": [
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "search_shapes",
+          "operation": "default",
+          "result": "ok",
+          "durationMs": 1,
+          "inputSha256": "cadfd7b201ee30aa6df011ffe5c47f46adcfa1db3c3753f58476d4501f66887b",
+          "outputSha256": "9df0a167c1f1f8270f070bdbd3880150459cd8fe585709b9b2e45c57cc1ec36a",
+          "outputBytes": 897
+        },
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "search_shapes",
+          "operation": "default",
+          "result": "ok",
+          "durationMs": 0,
+          "inputSha256": "dd61046e574f94e7e0c6f21477e7bcf21805e0e02968757d331f3c4d4f42bdea",
+          "outputSha256": "9eaa6659412bf61c6ce1abf3cadd8c370dd34fbb6c3554585ddf09149be09c51",
+          "outputBytes": 2941
+        },
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "open_drawio_xml",
+          "operation": "elk",
+          "result": "ok",
+          "durationMs": 2,
+          "inputSha256": "5c2fc6ad66ddcc567bd1452fd2d9c3b53aeae09f623aac06d7cdcebe1f44d77b",
+          "outputSha256": "763e955d7d9722598b97843612db286fa5bfe442af36eb9a91ecab3ee3e6f712",
+          "outputBytes": 1714
+        }
+      ],
+      "durationMs": 9
+    },
+    {
+      "name": "truth-L09",
+      "requestId": "0f67a8ad72594de8941733e1ede951a9",
+      "statusCode": 200,
+      "delivered": true,
+      "sha256": "8e1cad51c25ed26a99755c3d31493e8b1de457d9806f27ece3e0c4b7a189fab4",
+      "metrics": {
+        "nodeOverlaps": 0,
+        "nodeLabelOverlaps": 0,
+        "lineLabelOverlaps": 0,
+        "deviceCrossings": 0,
+        "edgeCrossings": 0,
+        "sharedSegments": 0,
+        "bendCount": 2,
+        "estimatedPathLength": 204.8,
+        "implicitPaths": 0,
+        "groupOverflow": 0,
+        "renderedLabelCollisions": null
+      },
+      "toolCalls": [
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "search_shapes",
+          "operation": "default",
+          "result": "ok",
+          "durationMs": 0,
+          "inputSha256": "e59d1d822cffed174c4c9f64c11a8825cb115719f1e69e58ce5d9bf725deec97",
+          "outputSha256": "6f30bcd13a166b75fc5885188924d5fa28fa8a3917a80cad926726337fb4ae32",
+          "outputBytes": 381
+        },
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "search_shapes",
+          "operation": "default",
+          "result": "ok",
+          "durationMs": 0,
+          "inputSha256": "c6573c8b9181945a26a53e1f86a8c1326e6b6d8d0052451fb0190e01fba5c050",
+          "outputSha256": "a675535d16b01db453745d50a7c38c88d1278ce6d2864e81abe8dcebbc18c832",
+          "outputBytes": 391
+        },
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "open_drawio_xml",
+          "operation": "elk",
+          "result": "ok",
+          "durationMs": 2,
+          "inputSha256": "1a6d14318a73e900c661316a05c7b34890d475c556327f9271ca78348cbb4c9a",
+          "outputSha256": "bfcc3371659dff114e9e56e1c5cdc17db0e3a5cfc7eacaa699cd407a32d7f786",
+          "outputBytes": 1890
+        }
+      ],
+      "durationMs": 8
+    },
+    {
+      "name": "truth-L10",
+      "requestId": "2b8da56b01d54565a01cc7674e043939",
+      "statusCode": 200,
+      "delivered": true,
+      "sha256": "2345e0370d0c6c0ad9a99e1042afb4f1b0f709442649a9c4c180c6b78e4fc08f",
+      "metrics": {
+        "nodeOverlaps": 0,
+        "nodeLabelOverlaps": 0,
+        "lineLabelOverlaps": 0,
+        "deviceCrossings": 0,
+        "edgeCrossings": 0,
+        "sharedSegments": 0,
+        "bendCount": 1,
+        "estimatedPathLength": 108.5,
+        "implicitPaths": 0,
+        "groupOverflow": 0,
+        "renderedLabelCollisions": null
+      },
+      "toolCalls": [
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "open_drawio_xml",
+          "operation": "elk",
+          "result": "ok",
+          "durationMs": 1,
+          "inputSha256": "017adcd89aade6fc44cba521b1c18aea92c0216fcd1d0383e592ff7a349b74fa",
+          "outputSha256": "8b79fcb1e147f8f0b56723ab40caceb3012b91221c5e6b7d09d72869b86f2d42",
+          "outputBytes": 1588
+        }
+      ],
+      "durationMs": 6
+    },
+    {
+      "name": "truth-L11",
+      "requestId": "ba01b5c5cedb40a895615abb2ad56cb1",
+      "statusCode": 200,
+      "delivered": true,
+      "sha256": "147121c208596b1d1e8c5b4baafb58b20b7b3dcb4f8ea044ae7c9337193f0a95",
+      "metrics": {
+        "nodeOverlaps": 0,
+        "nodeLabelOverlaps": 0,
+        "lineLabelOverlaps": 0,
+        "deviceCrossings": 0,
+        "edgeCrossings": 0,
+        "sharedSegments": 0,
+        "bendCount": 2,
+        "estimatedPathLength": 198.0,
+        "implicitPaths": 0,
+        "groupOverflow": 0,
+        "renderedLabelCollisions": null
+      },
+      "toolCalls": [
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "search_shapes",
+          "operation": "default",
+          "result": "ok",
+          "durationMs": 1,
+          "inputSha256": "f36081f97b7f5ba580558db50c3d6d78924a35320243c9dbff1696249581084f",
+          "outputSha256": "c89708f04ea3e87bfd99ffd9d65116b0556042895f9545d68fc050cf956aa13b",
+          "outputBytes": 2663
+        },
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "search_shapes",
+          "operation": "default",
+          "result": "ok",
+          "durationMs": 1,
+          "inputSha256": "70a245cab5dd5e0e026d3faef56efc0d571463728aff9e821a6120ff0ec096af",
+          "outputSha256": "c89708f04ea3e87bfd99ffd9d65116b0556042895f9545d68fc050cf956aa13b",
+          "outputBytes": 2663
+        },
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "open_drawio_xml",
+          "operation": "elk",
+          "result": "ok",
+          "durationMs": 2,
+          "inputSha256": "2fcfa11fa23767627e4757c95483ef137d627ea520e76e1cb82c07ee4ed3a6df",
+          "outputSha256": "37c4cebdbce52657cb482d56db174d1edaada3a4a3047e5116ac0e307ffd0db2",
+          "outputBytes": 1664
+        }
+      ],
+      "durationMs": 9
+    },
+    {
+      "name": "truth-L12",
+      "requestId": "0da49938a02b4f92ad6b1a23bca87a69",
+      "statusCode": 200,
+      "delivered": true,
+      "sha256": "95127ef36574f5e27f6326ebcf5760902fb15907550a0004bda399dc8b5fab69",
+      "metrics": {
+        "nodeOverlaps": 0,
+        "nodeLabelOverlaps": 0,
+        "lineLabelOverlaps": 0,
+        "deviceCrossings": 0,
+        "edgeCrossings": 0,
+        "sharedSegments": 0,
+        "bendCount": 2,
+        "estimatedPathLength": 189.9,
+        "implicitPaths": 0,
+        "groupOverflow": 0,
+        "renderedLabelCollisions": null
+      },
+      "toolCalls": [
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "search_shapes",
+          "operation": "default",
+          "result": "ok",
+          "durationMs": 0,
+          "inputSha256": "55e443f6cbc1ff0b0d8e7a32b162fb202f521c1ad76d7dd920c47d0ccc6e5ab9",
+          "outputSha256": "f76f13e2cd1f8cb80b6737ff810f01b704c3ef73cde97ef1d095cbbf5a9605f9",
+          "outputBytes": 2833
+        },
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "open_drawio_xml",
+          "operation": "elk",
+          "result": "ok",
+          "durationMs": 1,
+          "inputSha256": "cd5300e7746fc19147a8904ce7268ff73d9ce817df911729a049cdcf859e9dc9",
+          "outputSha256": "fc5641ac3d5d7dbe49bb4816396b62631828975937ffa72a4bc81af6e4a5a48a",
+          "outputBytes": 1758
+        }
+      ],
+      "durationMs": 7
+    },
+    {
+      "name": "truth-L13",
+      "requestId": "638bf66f177d4397bf8f598437770c82",
+      "statusCode": 200,
+      "delivered": true,
+      "sha256": "83f02eb879681b77f58537993bcf3d357321f87ebbac0beb72ad991305a46cbf",
+      "metrics": {
+        "nodeOverlaps": 0,
+        "nodeLabelOverlaps": 0,
+        "lineLabelOverlaps": 0,
+        "deviceCrossings": 0,
+        "edgeCrossings": 0,
+        "sharedSegments": 0,
+        "bendCount": 2,
+        "estimatedPathLength": 232.9,
+        "implicitPaths": 0,
+        "groupOverflow": 0,
+        "renderedLabelCollisions": null
+      },
+      "toolCalls": [
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "open_drawio_xml",
+          "operation": "elk",
+          "result": "ok",
+          "durationMs": 1,
+          "inputSha256": "f46cf114efede7670b12b8f13a4d498472df35d23ec0116f356262948c6a567d",
+          "outputSha256": "63235910378e03a86fc53300d9efe5fffe739265d882d9a2afbe884a695407a4",
+          "outputBytes": 1756
+        }
+      ],
+      "durationMs": 6
+    },
+    {
+      "name": "truth-L14",
+      "requestId": "d8c972def7b14f86ad03ec5479f3cca5",
+      "statusCode": 200,
+      "delivered": true,
+      "sha256": "8b11ec1227a6f7234e41b766b95066a14487a71fe3487fbf90bb496a27a6a0fc",
+      "metrics": {
+        "nodeOverlaps": 0,
+        "nodeLabelOverlaps": 0,
+        "lineLabelOverlaps": 0,
+        "deviceCrossings": 0,
+        "edgeCrossings": 0,
+        "sharedSegments": 0,
+        "bendCount": 0,
+        "estimatedPathLength": 0.0,
+        "implicitPaths": 0,
+        "groupOverflow": 0,
+        "renderedLabelCollisions": null
+      },
+      "toolCalls": [
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "open_drawio_xml",
+          "operation": "elk",
+          "result": "ok",
+          "durationMs": 1,
+          "inputSha256": "bd3813844e6d856b94ddd04020ae81d7a8e789a288997d4bb36d2db1065f1f8e",
+          "outputSha256": "90324d17c57367cea716f93c4178527194f59fbc3b58aa41d52b412585315aaf",
+          "outputBytes": 1364
+        }
+      ],
+      "durationMs": 6
+    },
+    {
+      "name": "truth-L15",
+      "requestId": "6016332d47b944639760bb07289088dd",
+      "statusCode": 200,
+      "delivered": true,
+      "sha256": "9c6c3bc264b7f2abefd65fa3b4654e04d019642ccd02c4b456179546d703f4fe",
+      "metrics": {
+        "nodeOverlaps": 0,
+        "nodeLabelOverlaps": 0,
+        "lineLabelOverlaps": 0,
+        "deviceCrossings": 0,
+        "edgeCrossings": 0,
+        "sharedSegments": 0,
+        "bendCount": 1,
+        "estimatedPathLength": 82.1,
+        "implicitPaths": 0,
+        "groupOverflow": 0,
+        "renderedLabelCollisions": null
+      },
+      "toolCalls": [
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "open_drawio_xml",
+          "operation": "elk",
+          "result": "ok",
+          "durationMs": 1,
+          "inputSha256": "8efc003a2ab934155034be2ed626f0e42f7c54819c98f1669e1b56bc60c7b8b3",
+          "outputSha256": "8d8f6f633ff54a2e97998cc8940ae22f5adda782f1fcb400e1d48824900c1af5",
+          "outputBytes": 1620
+        }
+      ],
+      "durationMs": 6
+    },
+    {
+      "name": "truth-L16",
+      "requestId": "806e342502ae426e83574e57745304c7",
+      "statusCode": 200,
+      "delivered": true,
+      "sha256": "8e33259ef86f9d49d0dd0a8abb2db8a1280af52332b025d57c3d3eb9c553fef4",
+      "metrics": {
+        "nodeOverlaps": 0,
+        "nodeLabelOverlaps": 0,
+        "lineLabelOverlaps": 0,
+        "deviceCrossings": 0,
+        "edgeCrossings": 0,
+        "sharedSegments": 0,
+        "bendCount": 3,
+        "estimatedPathLength": 309.7,
+        "implicitPaths": 0,
+        "groupOverflow": 0,
+        "renderedLabelCollisions": null
+      },
+      "toolCalls": [
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "open_drawio_xml",
+          "operation": "elk",
+          "result": "ok",
+          "durationMs": 1,
+          "inputSha256": "23035f5e76f14d6451b60ac8889df4d7ecb2c62a50b8789e177fffde98e0f3a5",
+          "outputSha256": "8df746cedcd1212f29f974e25c16e9ab57368124baa8ad020efae4511cd655e8",
+          "outputBytes": 1696
+        }
+      ],
+      "durationMs": 6
+    },
+    {
+      "name": "truth-L17",
+      "requestId": "1087b9b7e24649eaa1eef689d5d0e176",
+      "statusCode": 200,
+      "delivered": true,
+      "sha256": "853ae60a8c813c784b89f05f24469689695f58a14f1872a0c44de10fee306dae",
+      "metrics": {
+        "nodeOverlaps": 0,
+        "nodeLabelOverlaps": 0,
+        "lineLabelOverlaps": 0,
+        "deviceCrossings": 0,
+        "edgeCrossings": 0,
+        "sharedSegments": 0,
+        "bendCount": 1,
+        "estimatedPathLength": 104.5,
+        "implicitPaths": 0,
+        "groupOverflow": 0,
+        "renderedLabelCollisions": null
+      },
+      "toolCalls": [
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "open_drawio_xml",
+          "operation": "elk",
+          "result": "ok",
+          "durationMs": 1,
+          "inputSha256": "87ac8c9d91f5fd10351fc0da03754bc7c1cf18cf9aed8eb2c8cbbc6bb76f48db",
+          "outputSha256": "0e73c0c60fa3e9ee5b1547117a749c4a4e2f9cd3d028dc56c08806d293798e73",
+          "outputBytes": 1692
+        }
+      ],
+      "durationMs": 6
+    },
+    {
+      "name": "truth-L18",
+      "requestId": "d501f05297b14f93a7614ca73cb4700d",
+      "statusCode": 200,
+      "delivered": true,
+      "sha256": "1a1181ac87bc776cdb25629bca9589d908e87a022fbdaa38c988973f317210a2",
+      "metrics": {
+        "nodeOverlaps": 0,
+        "nodeLabelOverlaps": 0,
+        "lineLabelOverlaps": 0,
+        "deviceCrossings": 0,
+        "edgeCrossings": 0,
+        "sharedSegments": 0,
+        "bendCount": 1,
+        "estimatedPathLength": 108.5,
+        "implicitPaths": 0,
+        "groupOverflow": 0,
+        "renderedLabelCollisions": null
+      },
+      "toolCalls": [
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "open_drawio_xml",
+          "operation": "elk",
+          "result": "ok",
+          "durationMs": 1,
+          "inputSha256": "71f1cd171f4069c4573d6fd04efc3cb6c7fdda059f46fefc277205212ffcc26d",
+          "outputSha256": "b2240459120d5125d538a70eb026208874b1285ad1de01fd0da172acdc99c3cc",
+          "outputBytes": 1602
+        }
+      ],
+      "durationMs": 6
+    },
+    {
+      "name": "truth-L19",
+      "requestId": "4ef75b8a75a84dabb8ba323e78d43084",
+      "statusCode": 200,
+      "delivered": true,
+      "sha256": "b91f6b045d97741374d0675d4da5a136691f4184a37320782169c4cc9e1f67da",
+      "metrics": {
+        "nodeOverlaps": 0,
+        "nodeLabelOverlaps": 0,
+        "lineLabelOverlaps": 0,
+        "deviceCrossings": 0,
+        "edgeCrossings": 0,
+        "sharedSegments": 0,
+        "bendCount": 2,
+        "estimatedPathLength": 224.5,
+        "implicitPaths": 0,
+        "groupOverflow": 0,
+        "renderedLabelCollisions": null
+      },
+      "toolCalls": [
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "open_drawio_xml",
+          "operation": "elk",
+          "result": "ok",
+          "durationMs": 2,
+          "inputSha256": "915b400290b1eca1ef642382710dde61745fd0149497a3f749f740105095abef",
+          "outputSha256": "17951150db808e557bea33149fed7a247586fd3ec475c205acf1a4c550c1a156",
+          "outputBytes": 1696
+        }
+      ],
+      "durationMs": 7
+    },
+    {
+      "name": "truth-L20",
+      "requestId": "5e2dee79daaa4a4ca8b1a671ae7132b2",
+      "statusCode": 200,
+      "delivered": true,
+      "sha256": "681481910fbc330ba1aa1d5a24c19568bee61090bc0a9d7da609d60fb0198171",
+      "metrics": {
+        "nodeOverlaps": 0,
+        "nodeLabelOverlaps": 0,
+        "lineLabelOverlaps": 0,
+        "deviceCrossings": 0,
+        "edgeCrossings": 0,
+        "sharedSegments": 0,
+        "bendCount": 2,
+        "estimatedPathLength": 192.1,
+        "implicitPaths": 0,
+        "groupOverflow": 0,
+        "renderedLabelCollisions": null
+      },
+      "toolCalls": [
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "open_drawio_xml",
+          "operation": "elk",
+          "result": "ok",
+          "durationMs": 1,
+          "inputSha256": "b67fd79fff345e973073ff3b88b6489e9268e9be8166b8b58ebc0e80b6307044",
+          "outputSha256": "6c96bebc15199ab979d2415faeeb375d9147da8e7576959f5e4a7ef8373d262a",
+          "outputBytes": 1680
+        }
+      ],
+      "durationMs": 7
+    },
+    {
+      "name": "truth-L21",
+      "requestId": "c2813712471244658c9ba99ccff27bdc",
+      "statusCode": 200,
+      "delivered": true,
+      "sha256": "152e50728b98f39ec896a02e20fb41d49c32205a7769969a821b82417fe25fa1",
+      "metrics": {
+        "nodeOverlaps": 0,
+        "nodeLabelOverlaps": 0,
+        "lineLabelOverlaps": 0,
+        "deviceCrossings": 0,
+        "edgeCrossings": 0,
+        "sharedSegments": 0,
+        "bendCount": 1,
+        "estimatedPathLength": 100.3,
+        "implicitPaths": 0,
+        "groupOverflow": 0,
+        "renderedLabelCollisions": null
+      },
+      "toolCalls": [
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "open_drawio_xml",
+          "operation": "elk",
+          "result": "ok",
+          "durationMs": 1,
+          "inputSha256": "cef21ea22d02a141685e4e36f9cc37634ebf4df23ce51c244a564a89805424da",
+          "outputSha256": "139c147151d25314718600df2bfdb61073277c814875b4d5cb5ee3b8afe6d7dc",
+          "outputBytes": 1572
+        }
+      ],
+      "durationMs": 6
+    },
+    {
+      "name": "truth-L22",
+      "requestId": "fe5b1472e6a341d79ecafd2186d41ba8",
+      "statusCode": 200,
+      "delivered": true,
+      "sha256": "7442ca5691724787dc530c864826050f2f70c2ee708dd83692c1e23e0079918f",
+      "metrics": {
+        "nodeOverlaps": 0,
+        "nodeLabelOverlaps": 0,
+        "lineLabelOverlaps": 0,
+        "deviceCrossings": 0,
+        "edgeCrossings": 0,
+        "sharedSegments": 0,
+        "bendCount": 2,
+        "estimatedPathLength": 175.0,
+        "implicitPaths": 0,
+        "groupOverflow": 0,
+        "renderedLabelCollisions": null
+      },
+      "toolCalls": [
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "search_shapes",
+          "operation": "default",
+          "result": "ok",
+          "durationMs": 0,
+          "inputSha256": "0e801350e3d60c24a686216a77d277d989ca26f0bdae4372805d2e321f1cb429",
+          "outputSha256": "172027587610e37f535bcf3b8074024d69e99beebdd43edc146068099eaa0e85",
+          "outputBytes": 1559
+        },
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "search_shapes",
+          "operation": "default",
+          "result": "ok",
+          "durationMs": 0,
+          "inputSha256": "2fe66a3dde8669471afef598160771c3799b8354dfc53c10d32f3d842bec4cc7",
+          "outputSha256": "e4f91031e931b5716ee1e0d8b623df73a196d27efae95f7ab91e1ed4901a16a3",
+          "outputBytes": 1276
+        },
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "open_drawio_xml",
+          "operation": "elk",
+          "result": "ok",
+          "durationMs": 1,
+          "inputSha256": "16f271a9c4b95274b7165cd90b43f66dbfd9b5526c34412d2c17d1a3b71bae1f",
+          "outputSha256": "fca9bb4a1267c0a99b029fbd3096c2ffb76cba5bedfd1c95985702d6d9e329c0",
+          "outputBytes": 1518
+        }
+      ],
+      "durationMs": 7
+    },
+    {
+      "name": "truth-L23",
+      "requestId": "4f353ac277fa4bbea911afc8523c1f2d",
+      "statusCode": 200,
+      "delivered": true,
+      "sha256": "219eaf81177545b608efa0f7a5eba72be626b28ee085f2ddfed8695fdc9bca64",
+      "metrics": {
+        "nodeOverlaps": 0,
+        "nodeLabelOverlaps": 0,
+        "lineLabelOverlaps": 0,
+        "deviceCrossings": 0,
+        "edgeCrossings": 0,
+        "sharedSegments": 0,
+        "bendCount": 2,
+        "estimatedPathLength": 176.0,
+        "implicitPaths": 0,
+        "groupOverflow": 0,
+        "renderedLabelCollisions": null
+      },
+      "toolCalls": [
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "search_shapes",
+          "operation": "default",
+          "result": "ok",
+          "durationMs": 0,
+          "inputSha256": "a836ba6397cb107bf28f1af243b79fa333a112e3bc56ed147564ba39184a5c5d",
+          "outputSha256": "c87323a3d9385e7fdacdef676f39d59a6dc27528a82ca10afed4845a67d15868",
+          "outputBytes": 2125
+        },
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "open_drawio_xml",
+          "operation": "elk",
+          "result": "ok",
+          "durationMs": 1,
+          "inputSha256": "39d2d79cd6a090b02456fc46bece3c96eb199fc1b412bbaab63296b8ce35f521",
+          "outputSha256": "35593648ba88d80d791aecb8bec3aeb92b681f07ec80ebf5368fc57ca796e429",
+          "outputBytes": 1534
+        }
+      ],
+      "durationMs": 7
+    },
+    {
+      "name": "truth-L24",
+      "requestId": "398037fbed534ccfb49f19866cc52762",
+      "statusCode": 200,
+      "delivered": true,
+      "sha256": "f2cd6b98dde8ba457a0e640494a7cfe78a45bf7b37ee9680a9875f8ea90169da",
+      "metrics": {
+        "nodeOverlaps": 0,
+        "nodeLabelOverlaps": 0,
+        "lineLabelOverlaps": 0,
+        "deviceCrossings": 0,
+        "edgeCrossings": 0,
+        "sharedSegments": 0,
+        "bendCount": 3,
+        "estimatedPathLength": 298.5,
+        "implicitPaths": 0,
+        "groupOverflow": 0,
+        "renderedLabelCollisions": null
+      },
+      "toolCalls": [
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "open_drawio_xml",
+          "operation": "elk",
+          "result": "ok",
+          "durationMs": 2,
+          "inputSha256": "079dfcfff2450057111428a1ec0cd1702155e16fe480d757bac6218d3b9455be",
+          "outputSha256": "a09bd1fefd624b3c4c21cabc9379e9c9cc4ebb634ab259a0025b9fbbd76c9c04",
+          "outputBytes": 1458
+        }
+      ],
+      "durationMs": 7
+    },
+    {
+      "name": "truth-L25",
+      "requestId": "5ac16cd36d6d4747ba1c76493d2235bd",
+      "statusCode": 200,
+      "delivered": true,
+      "sha256": "f81286990edce89c36e875aba1222952e1c2a285d6216e86c293dc983f30d4e6",
+      "metrics": {
+        "nodeOverlaps": 0,
+        "nodeLabelOverlaps": 0,
+        "lineLabelOverlaps": 0,
+        "deviceCrossings": 0,
+        "edgeCrossings": 0,
+        "sharedSegments": 0,
+        "bendCount": 2,
+        "estimatedPathLength": 176.0,
+        "implicitPaths": 0,
+        "groupOverflow": 0,
+        "renderedLabelCollisions": null
+      },
+      "toolCalls": [
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "open_drawio_xml",
+          "operation": "elk",
+          "result": "ok",
+          "durationMs": 1,
+          "inputSha256": "a0957ae48a6bbfe939c53ed0ea419c96882a50bd092ed45381e4169f406834fa",
+          "outputSha256": "12bb578955319f6e16f96d03723d58bea332fe64b3e58da31807eb9c2f19bcd6",
+          "outputBytes": 1628
+        }
+      ],
+      "durationMs": 6
+    },
+    {
+      "name": "truth-L26",
+      "requestId": "d874bb0de1104ea887f486ef281a958f",
+      "statusCode": 200,
+      "delivered": true,
+      "sha256": "637df8df06fb121881280e225606f8c77e92087617bf1fe8f06b91abb2261d72",
+      "metrics": {
+        "nodeOverlaps": 0,
+        "nodeLabelOverlaps": 0,
+        "lineLabelOverlaps": 0,
+        "deviceCrossings": 0,
+        "edgeCrossings": 0,
+        "sharedSegments": 0,
+        "bendCount": 1,
+        "estimatedPathLength": 88.0,
+        "implicitPaths": 0,
+        "groupOverflow": 0,
+        "renderedLabelCollisions": null
+      },
+      "toolCalls": [
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "open_drawio_xml",
+          "operation": "elk",
+          "result": "ok",
+          "durationMs": 1,
+          "inputSha256": "ae38c5cd92c27f6661420944928de427c25a042289d118690d231dcfbc1e5cef",
+          "outputSha256": "cf31235cc15ae0b9c2fb51777fc52add39c8a1a803716f0081f2455e96660457",
+          "outputBytes": 1386
+        }
+      ],
+      "durationMs": 7
+    },
+    {
+      "name": "truth-L27",
+      "requestId": "89a0dcd5ba614d0c856abd220575e279",
+      "statusCode": 200,
+      "delivered": true,
+      "sha256": "146eac6cb9ac7106ae515d8a2214a573d86beca11b21a39c1d5704ea8ea93f30",
+      "metrics": {
+        "nodeOverlaps": 0,
+        "nodeLabelOverlaps": 0,
+        "lineLabelOverlaps": 0,
+        "deviceCrossings": 0,
+        "edgeCrossings": 0,
+        "sharedSegments": 0,
+        "bendCount": 1,
+        "estimatedPathLength": 88.0,
+        "implicitPaths": 0,
+        "groupOverflow": 0,
+        "renderedLabelCollisions": null
+      },
+      "toolCalls": [
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "open_drawio_xml",
+          "operation": "elk",
+          "result": "ok",
+          "durationMs": 2,
+          "inputSha256": "08144493ee6c38290e6ea0e7c0decd2ba81f9b25d62a78480f1e278327ad10c6",
+          "outputSha256": "ab298b08712e0d9e463f50cc657ed2544a779a017a51caad6f64e302dd86c891",
+          "outputBytes": 1430
+        }
+      ],
+      "durationMs": 7
+    },
+    {
+      "name": "truth-L28",
+      "requestId": "187f298fe1804e95a12640afe5e8c834",
+      "statusCode": 200,
+      "delivered": true,
+      "sha256": "73e2eb637ca2ac71499396f85b8afdd3c584861fdcf846055f3f05e4e99c52f7",
+      "metrics": {
+        "nodeOverlaps": 0,
+        "nodeLabelOverlaps": 0,
+        "lineLabelOverlaps": 0,
+        "deviceCrossings": 0,
+        "edgeCrossings": 0,
+        "sharedSegments": 0,
+        "bendCount": 0,
+        "estimatedPathLength": 0.0,
+        "implicitPaths": 0,
+        "groupOverflow": 0,
+        "renderedLabelCollisions": null
+      },
+      "toolCalls": [
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "open_drawio_xml",
+          "operation": "elk",
+          "result": "ok",
+          "durationMs": 1,
+          "inputSha256": "3e7f1821182766f90a9ec37c2e27a0cb15b73c909ddd2c99fa32e8f2e6c87538",
+          "outputSha256": "44b423da85d737a5d4d70805b95b32373c018784a7fefdb9e69627fe8c52f5d5",
+          "outputBytes": 1044
+        }
+      ],
+      "durationMs": 5
+    },
+    {
+      "name": "truth-L29",
+      "requestId": "a6a1d024ef8d4666828ead7632a0dc46",
+      "statusCode": 200,
+      "delivered": true,
+      "sha256": "f9e9bfeb44ca5a3f62589f03af23e6b202b74f87a6389afcad4e4989534959f3",
+      "metrics": {
+        "nodeOverlaps": 0,
+        "nodeLabelOverlaps": 0,
+        "lineLabelOverlaps": 0,
+        "deviceCrossings": 0,
+        "edgeCrossings": 0,
+        "sharedSegments": 0,
+        "bendCount": 4,
+        "estimatedPathLength": 375.5,
+        "implicitPaths": 0,
+        "groupOverflow": 0,
+        "renderedLabelCollisions": null
+      },
+      "toolCalls": [
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "open_drawio_xml",
+          "operation": "elk",
+          "result": "ok",
+          "durationMs": 2,
+          "inputSha256": "67a5a17d7f13d372b42d46a5bfda9e45be69b601df8c61fc2f890ae0c778579f",
+          "outputSha256": "f816fde24fd3344902921f936dcb8b79ca5055eba3dfa94f344451645e953c37",
+          "outputBytes": 1634
+        }
+      ],
+      "durationMs": 7
+    },
+    {
+      "name": "truth-L30",
+      "requestId": "3e2f2c601c99433db85d938c91fbf06b",
+      "statusCode": 200,
+      "delivered": true,
+      "sha256": "2b9551c855a9c0ef2a94569401a8d0ed52d4c5b59cac28c210882ecc55078fc8",
+      "metrics": {
+        "nodeOverlaps": 0,
+        "nodeLabelOverlaps": 0,
+        "lineLabelOverlaps": 0,
+        "deviceCrossings": 0,
+        "edgeCrossings": 0,
+        "sharedSegments": 0,
+        "bendCount": 2,
+        "estimatedPathLength": 176.0,
+        "implicitPaths": 0,
+        "groupOverflow": 0,
+        "renderedLabelCollisions": null
+      },
+      "toolCalls": [
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "open_drawio_xml",
+          "operation": "elk",
+          "result": "ok",
+          "durationMs": 2,
+          "inputSha256": "07b39267841257e4ebca8c3b5d9aef6b495b74632c1ce51df5aa585a78290baf",
+          "outputSha256": "ccfc95a0476931d91dca120981c60a1891541876896f683bb0b6d28955a449c7",
+          "outputBytes": 1520
+        }
+      ],
+      "durationMs": 7
+    },
+    {
+      "name": "truth-V13-L01",
+      "requestId": "0bce473685ec4e3d8bf0393b42e5e3ec",
+      "statusCode": 200,
+      "delivered": true,
+      "sha256": "b83982c2eb95e2d204cc1322d2bc344432f13978525f4cdfdd288f341135f7a5",
+      "metrics": {
+        "nodeOverlaps": 0,
+        "nodeLabelOverlaps": 0,
+        "lineLabelOverlaps": 0,
+        "deviceCrossings": 0,
+        "edgeCrossings": 0,
+        "sharedSegments": 0,
+        "bendCount": 11,
+        "estimatedPathLength": 1138.1,
+        "implicitPaths": 0,
+        "groupOverflow": 0,
+        "renderedLabelCollisions": null
+      },
+      "toolCalls": [
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "open_drawio_xml",
+          "operation": "elk",
+          "result": "ok",
+          "durationMs": 3,
+          "inputSha256": "73790047fd309f3250f4c7472dc1bc7b2672c0f864054410021995666aa810eb",
+          "outputSha256": "a586f8fdf905076ee839ab0373c37cfc0f842e837f2713d7f1d3d6e01d82b6a1",
+          "outputBytes": 2248
+        }
+      ],
+      "durationMs": 12
+    },
+    {
+      "name": "truth-V13-L02",
+      "requestId": "7c45ca2803e1481b843ae1118b67ece1",
+      "statusCode": 200,
+      "delivered": true,
+      "sha256": "9bade7f78deed6fa0f7e687cec82a7b496deca52fc2c9c4ba3af34bb8b31e8b4",
+      "metrics": {
+        "nodeOverlaps": 0,
+        "nodeLabelOverlaps": 0,
+        "lineLabelOverlaps": 0,
+        "deviceCrossings": 0,
+        "edgeCrossings": 0,
+        "sharedSegments": 0,
+        "bendCount": 3,
+        "estimatedPathLength": 319.6,
+        "implicitPaths": 0,
+        "groupOverflow": 0,
+        "renderedLabelCollisions": null
+      },
+      "toolCalls": [
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "open_drawio_xml",
+          "operation": "elk",
+          "result": "ok",
+          "durationMs": 2,
+          "inputSha256": "67b58cd1babf3892000a1673537ffee651e2da750a0f2b1d6f084f4a97904584",
+          "outputSha256": "3ed2544958a1361e4bd28f3c75c68ffedaf821a6cefdd550cbc3a95c53e73c31",
+          "outputBytes": 1812
+        }
+      ],
+      "durationMs": 9
+    }
+  ],
+  "representatives": [
+    {
+      "name": "network",
+      "requestId": "d91d8bbb0d644b7283f2510f45b9d108",
+      "statusCode": 200,
+      "delivered": true,
+      "sha256": "bee4113bd8ebae64fc8982891a19d71ad3527108861c81a0bda9871e99c673db",
+      "metrics": {
+        "nodeOverlaps": 0,
+        "nodeLabelOverlaps": 0,
+        "lineLabelOverlaps": 0,
+        "deviceCrossings": 0,
+        "edgeCrossings": 0,
+        "sharedSegments": 0,
+        "bendCount": 0,
+        "estimatedPathLength": 883.4,
+        "implicitPaths": 5,
+        "groupOverflow": 0,
+        "renderedLabelCollisions": null
+      },
+      "toolCalls": [
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "open_drawio_xml",
+          "operation": "default",
+          "result": "ok",
+          "durationMs": 2,
+          "inputSha256": "79edd52fe93e889d6e9116761a83f2a5e4db33c822f25bc5704c94c03a132567",
+          "outputSha256": "61e4477f80b41a19c0f4d724523c20f20b029a414d49ba84b168dad14506f10e",
+          "outputBytes": 2114
+        }
+      ],
+      "durationMs": 9
+    },
+    {
+      "name": "business",
+      "requestId": "bf4e361e58a94bd88b68b5e7acedea0a",
+      "statusCode": 200,
+      "delivered": true,
+      "sha256": "acc75ee903dced6e67a5e1dea316110b4a9d5c0c4a7dca7ce14b9f469f1aa08f",
+      "metrics": {
+        "nodeOverlaps": 0,
+        "nodeLabelOverlaps": 0,
+        "lineLabelOverlaps": 0,
+        "deviceCrossings": 0,
+        "edgeCrossings": 0,
+        "sharedSegments": 0,
+        "bendCount": 8,
+        "estimatedPathLength": 844.2,
+        "implicitPaths": 0,
+        "groupOverflow": 0,
+        "renderedLabelCollisions": null
+      },
+      "toolCalls": [
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "open_drawio_xml",
+          "operation": "elk",
+          "result": "ok",
+          "durationMs": 8,
+          "inputSha256": "99f09c0bcde1c92ccd23505aab10ac6fcfdccb52fae2cdf6bbb714806598905d",
+          "outputSha256": "565c3ac716f1a4703e277b42fac297e3064127a33c11c24593960357b8c15d30",
+          "outputBytes": 2342
+        }
+      ],
+      "durationMs": 15
+    },
+    {
+      "name": "enterprise",
+      "requestId": "8cb612516d6e4a748b9036468d0650c5",
+      "statusCode": 200,
+      "delivered": true,
+      "sha256": "8dc2a1e566b55233335f143d6120cc4ff4e8b43b5435967262bef48392e7938b",
+      "metrics": {
+        "nodeOverlaps": 0,
+        "nodeLabelOverlaps": 0,
+        "lineLabelOverlaps": 0,
+        "deviceCrossings": 0,
+        "edgeCrossings": 0,
+        "sharedSegments": 0,
+        "bendCount": 19,
+        "estimatedPathLength": 2659.8,
+        "implicitPaths": 0,
+        "groupOverflow": 0,
+        "renderedLabelCollisions": null
+      },
+      "toolCalls": [
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "search_shapes",
+          "operation": "default",
+          "result": "ok",
+          "durationMs": 1,
+          "inputSha256": "e71a5ced15e1895687617512e73e183eac1c4d792f698b85661971136e061be4",
+          "outputSha256": "1df3dd6483e11d33845facf66dd1240d06c5693d020add9af538ace45d03a20e",
+          "outputBytes": 377
+        },
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "open_drawio_xml",
+          "operation": "elk",
+          "result": "ok",
+          "durationMs": 6,
+          "inputSha256": "fefd1b87ac930acbfb75492f0873a2114dcb7e824f605e371ac55dbddc8db491",
+          "outputSha256": "4811eddd43a8abf4338ae5010559ad53d8e9fcf7a35ce0442c04f0cfe0b2c999",
+          "outputBytes": 3550
+        }
+      ],
+      "durationMs": 19
+    },
+    {
+      "name": "three-sites",
+      "requestId": "5144a72282664187b5509061e097aa6e",
+      "statusCode": 200,
+      "delivered": true,
+      "sha256": "e67c8fb2b8dd80df2dbb040fedc9feba7eda219281117c8b6ca4797f2f5c50cd",
+      "metrics": {
+        "nodeOverlaps": 0,
+        "nodeLabelOverlaps": 0,
+        "lineLabelOverlaps": 0,
+        "deviceCrossings": 0,
+        "edgeCrossings": 95,
+        "sharedSegments": 41,
+        "bendCount": 66,
+        "estimatedPathLength": 35426.6,
+        "implicitPaths": 0,
+        "groupOverflow": 0,
+        "renderedLabelCollisions": null
+      },
+      "toolCalls": [
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "search_shapes",
+          "operation": "default",
+          "result": "ok",
+          "durationMs": 0,
+          "inputSha256": "c9e5c5f539bb9423f3f55944f1d0b1580e6d9891fde0e1d46e4722967a19d6e5",
+          "outputSha256": "087fc210794b8fd86ab7cbb539f26f61f32f9445afc60a62582a408f5c961cd7",
+          "outputBytes": 1970
+        },
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "open_drawio_xml",
+          "operation": "default",
+          "result": "ok",
+          "durationMs": 5,
+          "inputSha256": "1195cf3cddc8b9142261bc224791fe980165ccf243be30cd0206f719967f4f10",
+          "outputSha256": "9d0370122d6c6be6b04d40671a9b7ee75ef5f52fe45e8de433f8e21c2d3dc982",
+          "outputBytes": 4430
+        },
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "open_drawio_xml",
+          "operation": "libavoid",
+          "result": "ok",
+          "durationMs": 152,
+          "inputSha256": "297cf096b71fa9ef175afe8a844b296781ea762aee3ea98e72b53e4ddb4340ac",
+          "outputSha256": "444db0e7b5ed3afa70dace4e5cb191d6224a21239bc863a8aad4b0e380b01cb3",
+          "outputBytes": 5304
+        }
+      ],
+      "durationMs": 202
+    },
+    {
+      "name": "ordered-servers",
+      "requestId": "daa8f9b8fcb14d8d943d14d778e51293",
+      "statusCode": 200,
+      "delivered": true,
+      "sha256": "d8340dd87501847de8e2c640608bb99769fa1b1959865eaeba979a6a5bbea2a4",
+      "metrics": {
+        "nodeOverlaps": 0,
+        "nodeLabelOverlaps": 0,
+        "lineLabelOverlaps": 0,
+        "deviceCrossings": 0,
+        "edgeCrossings": 0,
+        "sharedSegments": 0,
+        "bendCount": 2,
+        "estimatedPathLength": 2463.3,
+        "implicitPaths": 7,
+        "groupOverflow": 0,
+        "renderedLabelCollisions": null
+      },
+      "toolCalls": [
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "open_drawio_xml",
+          "operation": "default",
+          "result": "ok",
+          "durationMs": 1,
+          "inputSha256": "de7f84ce454d01d0e7ae28c8800495d66550c3789a30d2477be0381f90785364",
+          "outputSha256": "76339d022cc733befd3b7cfd414701c93dec96254febdd113cff0a49e44a1d3f",
+          "outputBytes": 2632
+        },
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "open_drawio_xml",
+          "operation": "libavoid",
+          "result": "ok",
+          "durationMs": 1,
+          "inputSha256": "5db10353790946d4f078da67cd489e729bf7753e5bd65c33e8744dec013acc35",
+          "outputSha256": "6db5c1cf27cdc451ee7d8555b5387b869cadab6180f275f7c3c669fa0e3753db",
+          "outputBytes": 2508
+        }
+      ],
+      "durationMs": 14
+    },
+    {
+      "name": "obstacles",
+      "requestId": "7dcc1cc2a98e415f94867e525f1dd837",
+      "statusCode": 200,
+      "delivered": true,
+      "sha256": "21040970983b47a3d28df65a8074c3b52dd39e4327e8fd694fc9cc3cbc74200b",
+      "metrics": {
+        "nodeOverlaps": 0,
+        "nodeLabelOverlaps": 0,
+        "lineLabelOverlaps": 0,
+        "deviceCrossings": 0,
+        "edgeCrossings": 0,
+        "sharedSegments": 0,
+        "bendCount": 5,
+        "estimatedPathLength": 1010.1,
+        "implicitPaths": 0,
+        "groupOverflow": 0,
+        "renderedLabelCollisions": null
+      },
+      "toolCalls": [
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "open_drawio_xml",
+          "operation": "default",
+          "result": "ok",
+          "durationMs": 1,
+          "inputSha256": "c8d2c7d76f9c05353ebfe378fe22ffb4e10ead3d1220d5dfd896881512287d95",
+          "outputSha256": "ed231822c49b28d47fa60398f754be90b73944942784a7cce070eff1fcfc1675",
+          "outputBytes": 1758
+        },
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "open_drawio_xml",
+          "operation": "libavoid",
+          "result": "ok",
+          "durationMs": 1,
+          "inputSha256": "da26aca7563a281bdd4a05ffdbc6c8e86251e1401fcdebc2fd181b33d87fa0a7",
+          "outputSha256": "3c14eacaa28f2428ff2d61b6474448b6ddd5385cba50fd5e68748c43285ac9e5",
+          "outputBytes": 1802
+        }
+      ],
+      "durationMs": 11
+    },
+    {
+      "name": "radial",
+      "requestId": "6365b7357a2643648542f8d0a5f7eacf",
+      "statusCode": 200,
+      "delivered": true,
+      "sha256": "1ad54753536b23258fa8f37b68dcc09baba084f527f07f4d69362f43c6f0e692",
+      "metrics": {
+        "nodeOverlaps": 0,
+        "nodeLabelOverlaps": 0,
+        "lineLabelOverlaps": 0,
+        "deviceCrossings": 0,
+        "edgeCrossings": 0,
+        "sharedSegments": 0,
+        "bendCount": 0,
+        "estimatedPathLength": 755.2,
+        "implicitPaths": 3,
+        "groupOverflow": 0,
+        "renderedLabelCollisions": null
+      },
+      "toolCalls": [
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "open_drawio_xml",
+          "operation": "default",
+          "result": "ok",
+          "durationMs": 1,
+          "inputSha256": "22c9b2822d1c8d17f9f23a6c29c3c090cf28a3e79b5175cf9b791c39cdb66182",
+          "outputSha256": "add67bee68b93e0f1d79cce91751d53b5001f77a22cd6c08bf14d604e91a0ec6",
+          "outputBytes": 1700
+        }
+      ],
+      "durationMs": 6
+    },
+    {
+      "name": "fanout",
+      "requestId": "6f3d3b3fa0e546a88848e8d65461552f",
+      "statusCode": 200,
+      "delivered": true,
+      "sha256": "01a321278cffa865f6f09ab2bdf46560b63c7fb5cb795a8da9a20c46f0272363",
+      "metrics": {
+        "nodeOverlaps": 0,
+        "nodeLabelOverlaps": 0,
+        "lineLabelOverlaps": 0,
+        "deviceCrossings": 0,
+        "edgeCrossings": 0,
+        "sharedSegments": 0,
+        "bendCount": 0,
+        "estimatedPathLength": 651.7,
+        "implicitPaths": 3,
+        "groupOverflow": 0,
+        "renderedLabelCollisions": null
+      },
+      "toolCalls": [
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "open_drawio_xml",
+          "operation": "default",
+          "result": "ok",
+          "durationMs": 1,
+          "inputSha256": "6e74b9477bc349e32f5380f389cbaef51cbd2224621c753c425fb722c0a706af",
+          "outputSha256": "733d27d0a18100768ffdc57515aab44a2007a684276eaf1e8c2c8c25b9dc59ef",
+          "outputBytes": 1706
+        }
+      ],
+      "durationMs": 6
+    },
+    {
+      "name": "dual-core",
+      "requestId": "1ba1bc1954ab4f51967d9586bd1729b3",
+      "statusCode": 200,
+      "delivered": true,
+      "sha256": "638b8fb3357bde7b74a52ad25356def39ba0fe5432133efd48c5cf8e006ef02c",
+      "metrics": {
+        "nodeOverlaps": 0,
+        "nodeLabelOverlaps": 0,
+        "lineLabelOverlaps": 0,
+        "deviceCrossings": 0,
+        "edgeCrossings": 1,
+        "sharedSegments": 2,
+        "bendCount": 4,
+        "estimatedPathLength": 1004.0,
+        "implicitPaths": 0,
+        "groupOverflow": 0,
+        "renderedLabelCollisions": null
+      },
+      "toolCalls": [
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "open_drawio_xml",
+          "operation": "default",
+          "result": "ok",
+          "durationMs": 1,
+          "inputSha256": "65ba6a83f3ceffd93b8b27e919526eca72f8d7fd81d1ac3545deb148b9dc4b5f",
+          "outputSha256": "2ff14e4cad6b4f6874a3f0eb399c7c485d75972a6e9fe304c0a74edc64f82849",
+          "outputBytes": 1636
+        },
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "open_drawio_xml",
+          "operation": "libavoid",
+          "result": "ok",
+          "durationMs": 1,
+          "inputSha256": "314825b51082c46ea89351a3055614d9ac9159027c30e3937cdad4a2cf7b0de5",
+          "outputSha256": "ed90fd78ff8e52935bbf68bbf158a988085ccb3669731633d5d062031c901055",
+          "outputBytes": 1792
+        }
+      ],
+      "durationMs": 9
+    },
+    {
+      "name": "iptv",
+      "requestId": "e37a85920023484ab56d28ddf0644f82",
+      "statusCode": 200,
+      "delivered": true,
+      "sha256": "2545874c2de43ddfc22c01a71cc3562973233a87828fee423934f4e628c447e0",
+      "metrics": {
+        "nodeOverlaps": 0,
+        "nodeLabelOverlaps": 0,
+        "lineLabelOverlaps": 0,
+        "deviceCrossings": 0,
+        "edgeCrossings": 0,
+        "sharedSegments": 0,
+        "bendCount": 0,
+        "estimatedPathLength": 884.9,
+        "implicitPaths": 5,
+        "groupOverflow": 0,
+        "renderedLabelCollisions": null
+      },
+      "toolCalls": [
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "search_shapes",
+          "operation": "default",
+          "result": "ok",
+          "durationMs": 0,
+          "inputSha256": "fe0d031f39a1ad55de20a8e79a207b6a6c159e243850cb0367b83965b1397109",
+          "outputSha256": "92ce7adca25c541abf7daacb09929b50b5f6aadb04cc1c5d88ce03e3cecc735c",
+          "outputBytes": 1979
+        },
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "open_drawio_xml",
+          "operation": "default",
+          "result": "ok",
+          "durationMs": 1,
+          "inputSha256": "ec2250f9accebdfed5105c60ed89dbeca924586a45e79586d1ca6316da1ad9e5",
+          "outputSha256": "dfadac7dcee78bd2efdb4b76a4ab672dc4c5a1da9f29e56fafae047c736e9a89",
+          "outputBytes": 2162
+        }
+      ],
+      "durationMs": 7
+    },
+    {
+      "name": "parallel",
+      "requestId": "dfb6150eec5b4457a6185555d70d1389",
+      "statusCode": 200,
+      "delivered": true,
+      "sha256": "5b957fb6848abf7e6dc88ecf9dddc3889ae60a42dd38148e7ffc409b21190fdf",
+      "metrics": {
+        "nodeOverlaps": 0,
+        "nodeLabelOverlaps": 0,
+        "lineLabelOverlaps": 0,
+        "deviceCrossings": 0,
+        "edgeCrossings": 0,
+        "sharedSegments": 0,
+        "bendCount": 0,
+        "estimatedPathLength": 350.0,
+        "implicitPaths": 0,
+        "groupOverflow": 0,
+        "renderedLabelCollisions": null
+      },
+      "toolCalls": [
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "open_drawio_xml",
+          "operation": "default",
+          "result": "ok",
+          "durationMs": 1,
+          "inputSha256": "3adce48c6362c8de7808f59ab52276577940a81f67790e4200dcf4ccdbcc041e",
+          "outputSha256": "8485fb9f56d3cd80f4d4f2e9e953a12a4fb08ff4e584368470266505a6356d64",
+          "outputBytes": 1756
+        }
+      ],
+      "durationMs": 6
+    }
+  ],
+  "native": [
+    {
+      "name": "native-flowchart",
+      "requestId": "696e245a1e864b088d38980961378542",
+      "sha256": "4b598f1e96b18ae3dbab9a10a7e1d1c09c217ed3269be89db24fc568b654c53b"
+    },
+    {
+      "name": "native-swimlane",
+      "requestId": "3149b4fdd0cf42c0930fd66d79e92f9c",
+      "sha256": "a6300f7488186cb67789693715363d5a454c74a47ba50baf8600d2491cf84551"
+    },
+    {
+      "name": "native-er",
+      "requestId": "b4b44d605b894196b665aa89c88e7ee3",
+      "sha256": "d7f8be6d4d175c521e308c15887aa6a3c3aa23aee62335704976bd03dcdd574d"
+    },
+    {
+      "name": "native-mermaid_sequence",
+      "requestId": "e6f9bf8609f74501b855b96b254271b0",
+      "sha256": "6646a12378448028f29488f909220e8a48a9ac7e4abfaf5d523a614ce9071e34"
+    },
+    {
+      "name": "native-plantuml_sequence",
+      "requestId": "a4527a0a04dc4c15870b92b153d2458e",
+      "sha256": "7793a8d574343782b02bc15ed5dd7bde78ab892a6f6f53eb5d848eb4e8695b5d"
+    }
+  ],
+  "shapes": {
+    "cases": [
+      {
+        "theme": "cisco",
+        "label": "核心交换机",
+        "expected": "cisco.switches.layer_3_switch",
+        "actual": "cisco.switches.layer_3_switch",
+        "binding": "matched",
+        "correct": true,
+        "requestId": "6fb8367576184325b49c62d79f014b85"
+      },
+      {
+        "theme": "cisco",
+        "label": "三层交换机",
+        "expected": "cisco.switches.layer_3_switch",
+        "actual": "cisco.switches.layer_3_switch",
+        "binding": "matched",
+        "correct": true,
+        "requestId": "6fb8367576184325b49c62d79f014b85"
+      },
+      {
+        "theme": "cisco",
+        "label": "接入交换机",
+        "expected": "cisco.switches.workgroup_switch",
+        "actual": "cisco.switches.workgroup_switch",
+        "binding": "matched",
+        "correct": true,
+        "requestId": "6fb8367576184325b49c62d79f014b85"
+      },
+      {
+        "theme": "cisco",
+        "label": "交换机",
+        "expected": "cisco.misc.route_switch_processor",
+        "actual": "cisco.misc.route_switch_processor",
+        "binding": "matched",
+        "correct": true,
+        "requestId": "6fb8367576184325b49c62d79f014b85"
+      },
+      {
+        "theme": "cisco",
+        "label": "出口路由器",
+        "expected": "cisco.routers.router",
+        "actual": "cisco.routers.router",
+        "binding": "matched",
+        "correct": true,
+        "requestId": "6fb8367576184325b49c62d79f014b85"
+      },
+      {
+        "theme": "cisco",
+        "label": "防火墙",
+        "expected": "cisco.security.ios_firewall",
+        "actual": "cisco.security.ios_firewall",
+        "binding": "matched",
+        "correct": true,
+        "requestId": "6fb8367576184325b49c62d79f014b85"
+      },
+      {
+        "theme": "cisco",
+        "label": "公网",
+        "expected": "cisco.storage.cloud",
+        "actual": "cisco.storage.cloud",
+        "binding": "matched",
+        "correct": true,
+        "requestId": "6fb8367576184325b49c62d79f014b85"
+      },
+      {
+        "theme": "cisco",
+        "label": "服务器",
+        "expected": "cisco.servers.fileserver",
+        "actual": "cisco.servers.fileserver",
+        "binding": "matched",
+        "correct": true,
+        "requestId": "6fb8367576184325b49c62d79f014b85"
+      },
+      {
+        "theme": "cisco",
+        "label": "虚拟机",
+        "expected": "cisco.servers.software_based_server",
+        "actual": "cisco.servers.software_based_server",
+        "binding": "matched",
+        "correct": true,
+        "requestId": "6fb8367576184325b49c62d79f014b85"
+      },
+      {
+        "theme": "cisco",
+        "label": "数据库",
+        "expected": "cisco.storage.relational_database",
+        "actual": "cisco.storage.relational_database",
+        "binding": "matched",
+        "correct": true,
+        "requestId": "6fb8367576184325b49c62d79f014b85"
+      },
+      {
+        "theme": "cisco",
+        "label": "无线接入点",
+        "expected": "cisco.misc.access_point",
+        "actual": "cisco.misc.access_point",
+        "binding": "matched",
+        "correct": true,
+        "requestId": "6fb8367576184325b49c62d79f014b85"
+      },
+      {
+        "theme": "cisco",
+        "label": "VPN 网关",
+        "expected": "cisco.hubs_and_gateways.vpn_gateway",
+        "actual": "cisco.hubs_and_gateways.vpn_gateway",
+        "binding": "matched",
+        "correct": true,
+        "requestId": "6fb8367576184325b49c62d79f014b85"
+      },
+      {
+        "theme": "cisco",
+        "label": "无线控制器",
+        "expected": "cisco.wireless.wlan_controller",
+        "actual": "cisco.wireless.wlan_controller",
+        "binding": "matched",
+        "correct": true,
+        "requestId": "6fb8367576184325b49c62d79f014b85"
+      },
+      {
+        "theme": "cisco",
+        "label": "摄像头",
+        "expected": "cisco.computers_and_peripherals.video_camera",
+        "actual": "cisco.computers_and_peripherals.video_camera",
+        "binding": "matched",
+        "correct": true,
+        "requestId": "6fb8367576184325b49c62d79f014b85"
+      },
+      {
+        "theme": "cisco",
+        "label": "负载均衡器",
+        "expected": "cisco.directors.localdirector",
+        "actual": "cisco.directors.localdirector",
+        "binding": "matched",
+        "correct": true,
+        "requestId": "6fb8367576184325b49c62d79f014b85"
+      },
+      {
+        "theme": "cisco",
+        "label": "路由设备",
+        "expected": "cisco.routers.router",
+        "actual": "cisco.routers.router",
+        "binding": "selected",
+        "correct": true,
+        "requestId": "6fb8367576184325b49c62d79f014b85"
+      },
+      {
+        "theme": "networks",
+        "label": "交换机",
+        "expected": "networks.switch",
+        "actual": "networks.switch",
+        "binding": "matched",
+        "correct": true,
+        "requestId": "f7522a9ca5d44ac88234ebf20c836ca9"
+      },
+      {
+        "theme": "networks",
+        "label": "路由器",
+        "expected": "networks.router",
+        "actual": "networks.router",
+        "binding": "matched",
+        "correct": true,
+        "requestId": "f7522a9ca5d44ac88234ebf20c836ca9"
+      },
+      {
+        "theme": "networks",
+        "label": "防火墙",
+        "expected": "networks.firewall",
+        "actual": "networks.firewall",
+        "binding": "matched",
+        "correct": true,
+        "requestId": "f7522a9ca5d44ac88234ebf20c836ca9"
+      },
+      {
+        "theme": "networks",
+        "label": "公网",
+        "expected": "networks.cloud",
+        "actual": "networks.cloud",
+        "binding": "matched",
+        "correct": true,
+        "requestId": "f7522a9ca5d44ac88234ebf20c836ca9"
+      },
+      {
+        "theme": "networks",
+        "label": "服务器",
+        "expected": "networks.server",
+        "actual": "networks.server",
+        "binding": "matched",
+        "correct": true,
+        "requestId": "f7522a9ca5d44ac88234ebf20c836ca9"
+      },
+      {
+        "theme": "networks",
+        "label": "存储",
+        "expected": "networks.storage",
+        "actual": "networks.storage",
+        "binding": "matched",
+        "correct": true,
+        "requestId": "f7522a9ca5d44ac88234ebf20c836ca9"
+      },
+      {
+        "theme": "networks",
+        "label": "虚拟机",
+        "expected": "networks.virtual_server",
+        "actual": "networks.virtual_server",
+        "binding": "matched",
+        "correct": true,
+        "requestId": "f7522a9ca5d44ac88234ebf20c836ca9"
+      },
+      {
+        "theme": "networks",
+        "label": "客户端",
+        "expected": "networks.pc",
+        "actual": "networks.pc",
+        "binding": "matched",
+        "correct": true,
+        "requestId": "f7522a9ca5d44ac88234ebf20c836ca9"
+      },
+      {
+        "theme": "networks",
+        "label": "电脑",
+        "expected": "networks.desktop_pc",
+        "actual": "networks.desktop_pc",
+        "binding": "matched",
+        "correct": true,
+        "requestId": "f7522a9ca5d44ac88234ebf20c836ca9"
+      },
+      {
+        "theme": "networks",
+        "label": "调制解调器",
+        "expected": "networks.modem",
+        "actual": "networks.modem",
+        "binding": "matched",
+        "correct": true,
+        "requestId": "f7522a9ca5d44ac88234ebf20c836ca9"
+      },
+      {
+        "theme": "networks",
+        "label": "无线路由器",
+        "expected": "networks.wireless_modem",
+        "actual": "networks.wireless_modem",
+        "binding": "matched",
+        "correct": true,
+        "requestId": "f7522a9ca5d44ac88234ebf20c836ca9"
+      },
+      {
+        "theme": "networks",
+        "label": "摄像头",
+        "expected": "networks.security_camera",
+        "actual": "networks.security_camera",
+        "binding": "matched",
+        "correct": true,
+        "requestId": "f7522a9ca5d44ac88234ebf20c836ca9"
+      },
+      {
+        "theme": "networks",
+        "label": "配线架",
+        "expected": "networks.patch_panel",
+        "actual": "networks.patch_panel",
+        "binding": "matched",
+        "correct": true,
+        "requestId": "f7522a9ca5d44ac88234ebf20c836ca9"
+      },
+      {
+        "theme": "networks",
+        "label": "负载均衡",
+        "expected": "networks.load_balancer",
+        "actual": "networks.load_balancer",
+        "binding": "matched",
+        "correct": true,
+        "requestId": "f7522a9ca5d44ac88234ebf20c836ca9"
+      },
+      {
+        "theme": "modern",
+        "label": "交换机",
+        "expected": "cisco19.rect--l3_switch",
+        "actual": "cisco19.rect--l3_switch",
+        "binding": "matched",
+        "correct": true,
+        "requestId": "c1eb955b174b4f63be29e322d541b7b1"
+      },
+      {
+        "theme": "modern",
+        "label": "接入交换机",
+        "expected": "cisco19.rect--l2_switch",
+        "actual": "cisco19.rect--l2_switch",
+        "binding": "matched",
+        "correct": true,
+        "requestId": "c1eb955b174b4f63be29e322d541b7b1"
+      },
+      {
+        "theme": "modern",
+        "label": "路由器",
+        "expected": "cisco19.rect--router",
+        "actual": "cisco19.rect--router",
+        "binding": "matched",
+        "correct": true,
+        "requestId": "c1eb955b174b4f63be29e322d541b7b1"
+      },
+      {
+        "theme": "modern",
+        "label": "防火墙",
+        "expected": "cisco19.rect--firewall",
+        "actual": "cisco19.rect--firewall",
+        "binding": "matched",
+        "correct": true,
+        "requestId": "c1eb955b174b4f63be29e322d541b7b1"
+      },
+      {
+        "theme": "modern",
+        "label": "服务器",
+        "expected": "cisco19.server2",
+        "actual": "cisco19.server2",
+        "binding": "matched",
+        "correct": true,
+        "requestId": "c1eb955b174b4f63be29e322d541b7b1"
+      },
+      {
+        "theme": "modern",
+        "label": "互联网",
+        "expected": "cisco19.cloud2",
+        "actual": "cisco19.cloud2",
+        "binding": "matched",
+        "correct": true,
+        "requestId": "c1eb955b174b4f63be29e322d541b7b1"
+      },
+      {
+        "theme": "modern",
+        "label": "客户端",
+        "expected": "cisco19.workstation2",
+        "actual": "cisco19.workstation2",
+        "binding": "matched",
+        "correct": true,
+        "requestId": "c1eb955b174b4f63be29e322d541b7b1"
+      },
+      {
+        "theme": "modern",
+        "label": "无线AP",
+        "expected": "cisco19.wireless_access_point2",
+        "actual": "cisco19.wireless_access_point2",
+        "binding": "matched",
+        "correct": true,
+        "requestId": "c1eb955b174b4f63be29e322d541b7b1"
+      },
+      {
+        "theme": "modern",
+        "label": "摄像机",
+        "expected": "cisco19.camera2",
+        "actual": "cisco19.camera2",
+        "binding": "matched",
+        "correct": true,
+        "requestId": "c1eb955b174b4f63be29e322d541b7b1"
+      },
+      {
+        "theme": "modern",
+        "label": "手机",
+        "expected": "cisco19.cell_phone2",
+        "actual": "cisco19.cell_phone2",
+        "binding": "matched",
+        "correct": true,
+        "requestId": "c1eb955b174b4f63be29e322d541b7b1"
+      },
+      {
+        "theme": "modern",
+        "label": "数据库",
+        "expected": "cisco19.rect--database_relational",
+        "actual": "cisco19.rect--database_relational",
+        "binding": "matched",
+        "correct": true,
+        "requestId": "c1eb955b174b4f63be29e322d541b7b1"
+      },
+      {
+        "theme": "modern",
+        "label": "存储",
+        "expected": "cisco19.rect--storage",
+        "actual": "cisco19.rect--storage",
+        "binding": "matched",
+        "correct": true,
+        "requestId": "c1eb955b174b4f63be29e322d541b7b1"
+      },
+      {
+        "theme": "modern",
+        "label": "无线控制器",
+        "expected": "cisco19.rect--wireless_lan_controller",
+        "actual": "cisco19.rect--wireless_lan_controller",
+        "binding": "matched",
+        "correct": true,
+        "requestId": "c1eb955b174b4f63be29e322d541b7b1"
+      },
+      {
+        "theme": "modern",
+        "label": "负载均衡",
+        "expected": "cisco19.rect--load_balancer",
+        "actual": "cisco19.rect--load_balancer",
+        "binding": "matched",
+        "correct": true,
+        "requestId": "c1eb955b174b4f63be29e322d541b7b1"
+      },
+      {
+        "theme": "modern",
+        "label": "云变更集",
+        "expected": "aws4.change_set",
+        "actual": "aws4.change_set",
+        "binding": "selected",
+        "correct": true,
+        "requestId": "c1eb955b174b4f63be29e322d541b7b1"
+      },
+      {
+        "theme": "telecom",
+        "label": "光猫",
+        "expected": "networks.modem",
+        "actual": "networks.modem",
+        "binding": "matched",
+        "correct": true,
+        "requestId": "3524fd5b4f684817aaa8f72fb653d643"
+      },
+      {
+        "theme": "telecom",
+        "label": "光网络单元",
+        "expected": "networks.modem",
+        "actual": "networks.modem",
+        "binding": "matched",
+        "correct": true,
+        "requestId": "3524fd5b4f684817aaa8f72fb653d643"
+      },
+      {
+        "theme": "telecom",
+        "label": "FTTR 主网关",
+        "expected": "networks.wireless_modem",
+        "actual": "networks.wireless_modem",
+        "binding": "matched",
+        "correct": true,
+        "requestId": "3524fd5b4f684817aaa8f72fb653d643"
+      },
+      {
+        "theme": "telecom",
+        "label": "FTTR 从网关",
+        "expected": "networks.wireless_hub",
+        "actual": "networks.wireless_hub",
+        "binding": "matched",
+        "correct": true,
+        "requestId": "3524fd5b4f684817aaa8f72fb653d643"
+      },
+      {
+        "theme": "telecom",
+        "label": "配线架",
+        "expected": "networks.patch_panel",
+        "actual": "networks.patch_panel",
+        "binding": "matched",
+        "correct": true,
+        "requestId": "3524fd5b4f684817aaa8f72fb653d643"
+      },
+      {
+        "theme": "telecom",
+        "label": "智能配线架",
+        "expected": "networks.patch_panel",
+        "actual": "networks.patch_panel",
+        "binding": "matched",
+        "correct": true,
+        "requestId": "3524fd5b4f684817aaa8f72fb653d643"
+      },
+      {
+        "theme": "telecom",
+        "label": "防火墙",
+        "expected": "networks.firewall",
+        "actual": "networks.firewall",
+        "binding": "matched",
+        "correct": true,
+        "requestId": "3524fd5b4f684817aaa8f72fb653d643"
+      }
+    ],
+    "correct": 52,
+    "total": 52
+  }
+}

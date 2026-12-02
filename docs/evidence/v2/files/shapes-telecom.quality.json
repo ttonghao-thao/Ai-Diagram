@@ -1,0 +1,212 @@
+{
+  "ok": true,
+  "counts": {
+    "nodes": 7,
+    "groups": 0,
+    "edges": 0,
+    "matchedShapes": 7,
+    "warnings": 0,
+    "errors": 0
+  },
+  "issues": [],
+  "truncated": false,
+  "routing": {
+    "engine": "drawio-mcp/libavoid",
+    "attempted": 0,
+    "accepted": 0,
+    "fallback": 0
+  },
+  "routingQuality": {
+    "deviceOrLabelCollisions": 0,
+    "edgeLabelCollisions": null,
+    "crossings": 0
+  },
+  "visualMetrics": {
+    "nodeOverlaps": 0,
+    "nodeLabelOverlaps": 0,
+    "lineLabelOverlaps": 0,
+    "deviceCrossings": 0,
+    "edgeCrossings": 0,
+    "sharedSegments": 0,
+    "bendCount": 0,
+    "estimatedPathLength": 0.0,
+    "implicitPaths": 0,
+    "groupOverflow": 0,
+    "renderedLabelCollisions": null
+  },
+  "jobId": "3524fd5b4f684817aaa8f72fb653d643",
+  "upstreamCommit": "b7941af5541ba45edb72d6db164302294bf6cb40",
+  "plan": {
+    "operation": "CREATE",
+    "layoutMode": "PRECISE",
+    "direction": "DOWN",
+    "templateId": null,
+    "semanticRevision": "7621f140a0a3031d572b7ca13f8203bd9724ccde50b548d7f6d7f4481e3d475e",
+    "scope": "new_diagram",
+    "appearance": "telecom",
+    "constraints": []
+  },
+  "topologyDiff": [],
+  "hardConstraintViolations": [],
+  "shapeBindings": {
+    "shape_0": {
+      "status": "matched",
+      "query": "networks Modem",
+      "cached": true,
+      "candidates": [
+        "networks.modem",
+        "networks.wireless_modem",
+        "networks2.icon"
+      ],
+      "id": "networks.modem",
+      "title": "Modem",
+      "family": "networks",
+      "style": "fontColor=#0066CC;verticalAlign=top;verticalLabelPosition=bottom;labelPosition=center;align=center;html=1;outlineConnect=0;fillColor=#CCCCCC;strokeColor=#6881B3;gradientColor=none;gradientDirection=north;strokeWidth=2;shape=mxgraph.networks.modem;",
+      "w": 100,
+      "h": 30
+    },
+    "shape_1": {
+      "status": "matched",
+      "query": "networks Modem",
+      "cached": true,
+      "candidates": [
+        "networks.modem",
+        "networks.wireless_modem",
+        "networks2.icon"
+      ],
+      "id": "networks.modem",
+      "title": "Modem",
+      "family": "networks",
+      "style": "fontColor=#0066CC;verticalAlign=top;verticalLabelPosition=bottom;labelPosition=center;align=center;html=1;outlineConnect=0;fillColor=#CCCCCC;strokeColor=#6881B3;gradientColor=none;gradientDirection=north;strokeWidth=2;shape=mxgraph.networks.modem;",
+      "w": 100,
+      "h": 30
+    },
+    "shape_2": {
+      "status": "matched",
+      "query": "networks Wireless Modem",
+      "cached": true,
+      "candidates": [
+        "networks.wireless_modem"
+      ],
+      "id": "networks.wireless_modem",
+      "title": "Wireless Modem",
+      "family": "networks",
+      "style": "fontColor=#0066CC;verticalAlign=top;verticalLabelPosition=bottom;labelPosition=center;align=center;html=1;outlineConnect=0;fillColor=#CCCCCC;strokeColor=#6881B3;gradientColor=none;gradientDirection=north;strokeWidth=2;shape=mxgraph.networks.wireless_modem;",
+      "w": 100,
+      "h": 85
+    },
+    "shape_3": {
+      "status": "matched",
+      "query": "networks Wireless Hub",
+      "cached": false,
+      "candidates": [
+        "networks.wireless_hub",
+        "networks2.icon"
+      ],
+      "id": "networks.wireless_hub",
+      "title": "Wireless Hub",
+      "family": "networks",
+      "style": "fontColor=#0066CC;verticalAlign=top;verticalLabelPosition=bottom;labelPosition=center;align=center;html=1;outlineConnect=0;fillColor=#CCCCCC;strokeColor=#6881B3;gradientColor=none;gradientDirection=north;strokeWidth=2;shape=mxgraph.networks.wireless_hub;",
+      "w": 100,
+      "h": 85
+    },
+    "shape_4": {
+      "status": "matched",
+      "query": "networks Patch Panel",
+      "cached": true,
+      "candidates": [
+        "networks.patch_panel",
+        "networks2.icon"
+      ],
+      "id": "networks.patch_panel",
+      "title": "Patch Panel",
+      "family": "networks",
+      "style": "fontColor=#0066CC;verticalAlign=top;verticalLabelPosition=bottom;labelPosition=center;align=center;html=1;outlineConnect=0;fillColor=#CCCCCC;strokeColor=#6881B3;gradientColor=none;gradientDirection=north;strokeWidth=2;shape=mxgraph.networks.patch_panel;",
+      "w": 100,
+      "h": 35
+    },
+    "shape_5": {
+      "status": "matched",
+      "query": "networks Patch Panel",
+      "cached": true,
+      "candidates": [
+        "networks.patch_panel",
+        "networks2.icon"
+      ],
+      "id": "networks.patch_panel",
+      "title": "Patch Panel",
+      "family": "networks",
+      "style": "fontColor=#0066CC;verticalAlign=top;verticalLabelPosition=bottom;labelPosition=center;align=center;html=1;outlineConnect=0;fillColor=#CCCCCC;strokeColor=#6881B3;gradientColor=none;gradientDirection=north;strokeWidth=2;shape=mxgraph.networks.patch_panel;",
+      "w": 100,
+      "h": 35
+    },
+    "shape_6": {
+      "status": "matched",
+      "query": "networks Firewall",
+      "cached": true,
+      "candidates": [
+        "networks.firewall",
+        "citrix2.firewall",
+        "networks2.icon",
+        "aws4.resourceIcon--aws4.network_firewall"
+      ],
+      "id": "networks.firewall",
+      "title": "Firewall",
+      "family": "networks",
+      "style": "fontColor=#0066CC;verticalAlign=top;verticalLabelPosition=bottom;labelPosition=center;align=center;html=1;outlineConnect=0;fillColor=#CCCCCC;strokeColor=#6881B3;gradientColor=none;gradientDirection=north;strokeWidth=2;shape=mxgraph.networks.firewall;",
+      "w": 100,
+      "h": 100
+    }
+  },
+  "shapeSummary": {
+    "matched": 7
+  },
+  "firstVisualMetrics": {
+    "nodeOverlaps": 0,
+    "nodeLabelOverlaps": 0,
+    "lineLabelOverlaps": 0,
+    "deviceCrossings": 0,
+    "edgeCrossings": 0,
+    "sharedSegments": 0,
+    "bendCount": 0,
+    "estimatedPathLength": 0.0,
+    "implicitPaths": 0,
+    "groupOverflow": 0,
+    "renderedLabelCollisions": null
+  },
+  "repairHistory": [],
+  "decorations": [],
+  "status": "DELIVERED",
+  "stages": [
+    "PLAN_READY",
+    "MCP_RUNNING",
+    "VALIDATING",
+    "DELIVERED"
+  ],
+  "durationMs": 3,
+  "artifactHash": "2b5cae8a63b4832a6a913e18ca99041c3143c48f111e44d9b18525f31edacd2b",
+  "toolCalls": [
+    {
+      "server": "tool",
+      "version": "1.13.1",
+      "tool": "search_shapes",
+      "operation": "default",
+      "result": "ok",
+      "durationMs": 0,
+      "inputSha256": "fcd77f3ff2859b6adc738f3f3e9f621376f4472e37f21baafe95bb855f47076d",
+      "outputSha256": "9ba5100c4d95226440fa8657dfc685d386ade7f0774a1e50c88887881c627291",
+      "outputBytes": 901
+    },
+    {
+      "server": "tool",
+      "version": "1.13.1",
+      "tool": "open_drawio_xml",
+      "operation": "default",
+      "result": "ok",
+      "durationMs": 1,
+      "inputSha256": "d583256f299b597e60b2a1d500ef4e4e3585513ec0073cbe3242141e8bc48b71",
+      "outputSha256": "243a46b4cc3a025ebddaf91f964ae51edc289c4b71da96709e745b1d233b0fd4",
+      "outputBytes": 1680
+    }
+  ]
+}

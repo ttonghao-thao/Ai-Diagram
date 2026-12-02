@@ -1,0 +1,222 @@
+{
+  "ok": true,
+  "counts": {
+    "nodes": 6,
+    "groups": 0,
+    "edges": 5,
+    "matchedShapes": 6,
+    "warnings": 0,
+    "errors": 0
+  },
+  "issues": [],
+  "truncated": false,
+  "routing": {
+    "engine": "drawio-mcp/libavoid",
+    "attempted": 0,
+    "accepted": 0,
+    "fallback": 0
+  },
+  "routingQuality": {
+    "deviceOrLabelCollisions": 0,
+    "edgeLabelCollisions": null,
+    "crossings": 0
+  },
+  "visualMetrics": {
+    "nodeOverlaps": 0,
+    "nodeLabelOverlaps": 0,
+    "lineLabelOverlaps": 0,
+    "deviceCrossings": 0,
+    "edgeCrossings": 0,
+    "sharedSegments": 0,
+    "bendCount": 0,
+    "estimatedPathLength": 884.9,
+    "implicitPaths": 5,
+    "groupOverflow": 0,
+    "renderedLabelCollisions": null
+  },
+  "jobId": "e37a85920023484ab56d28ddf0644f82",
+  "upstreamCommit": "b7941af5541ba45edb72d6db164302294bf6cb40",
+  "plan": {
+    "operation": "CREATE",
+    "layoutMode": "PRECISE",
+    "direction": "DOWN",
+    "templateId": "iptv",
+    "semanticRevision": "45e111df8dac6de28bc23d5c931ef8660c41861a75771fd7722c9eaf60aae3a5",
+    "scope": "new_diagram",
+    "appearance": "telecom",
+    "constraints": []
+  },
+  "topologyDiff": [],
+  "hardConstraintViolations": [],
+  "shapeBindings": {
+    "source": {
+      "status": "standard",
+      "query": "Rounded Rectangle",
+      "cached": true,
+      "candidates": [
+        "basic.corner_round_rect",
+        "basic.diag_round_rect",
+        "drawio.c947c201075a2f84b48e",
+        "drawio.3b042b9bf6180b02c886",
+        "basic.three_corner_round_rect",
+        "basic.roundRectCallout"
+      ],
+      "id": "drawio.3b042b9bf6180b02c886",
+      "title": "Rounded Rectangle",
+      "family": "drawio",
+      "style": "rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;",
+      "w": 120,
+      "h": 60
+    },
+    "primary": {
+      "status": "standard",
+      "query": "Rounded Rectangle",
+      "cached": true,
+      "candidates": [
+        "basic.corner_round_rect",
+        "basic.diag_round_rect",
+        "drawio.c947c201075a2f84b48e",
+        "drawio.3b042b9bf6180b02c886",
+        "basic.three_corner_round_rect",
+        "basic.roundRectCallout"
+      ],
+      "id": "drawio.3b042b9bf6180b02c886",
+      "title": "Rounded Rectangle",
+      "family": "drawio",
+      "style": "rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;",
+      "w": 120,
+      "h": 60
+    },
+    "backup": {
+      "status": "standard",
+      "query": "Rounded Rectangle",
+      "cached": true,
+      "candidates": [
+        "basic.corner_round_rect",
+        "basic.diag_round_rect",
+        "drawio.c947c201075a2f84b48e",
+        "drawio.3b042b9bf6180b02c886",
+        "basic.three_corner_round_rect",
+        "basic.roundRectCallout"
+      ],
+      "id": "drawio.3b042b9bf6180b02c886",
+      "title": "Rounded Rectangle",
+      "family": "drawio",
+      "style": "rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;",
+      "w": 120,
+      "h": 60
+    },
+    "city_a": {
+      "status": "standard",
+      "query": "Rounded Rectangle",
+      "cached": true,
+      "candidates": [
+        "basic.corner_round_rect",
+        "basic.diag_round_rect",
+        "drawio.c947c201075a2f84b48e",
+        "drawio.3b042b9bf6180b02c886",
+        "basic.three_corner_round_rect",
+        "basic.roundRectCallout"
+      ],
+      "id": "drawio.3b042b9bf6180b02c886",
+      "title": "Rounded Rectangle",
+      "family": "drawio",
+      "style": "rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;",
+      "w": 120,
+      "h": 60
+    },
+    "city_b": {
+      "status": "standard",
+      "query": "Rounded Rectangle",
+      "cached": true,
+      "candidates": [
+        "basic.corner_round_rect",
+        "basic.diag_round_rect",
+        "drawio.c947c201075a2f84b48e",
+        "drawio.3b042b9bf6180b02c886",
+        "basic.three_corner_round_rect",
+        "basic.roundRectCallout"
+      ],
+      "id": "drawio.3b042b9bf6180b02c886",
+      "title": "Rounded Rectangle",
+      "family": "drawio",
+      "style": "rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;",
+      "w": 120,
+      "h": 60
+    },
+    "terminal": {
+      "status": "matched",
+      "query": "networks PC",
+      "cached": false,
+      "candidates": [
+        "networks.desktop_pc",
+        "networks.pc",
+        "networks.virtual_pc",
+        "networks2.icon"
+      ],
+      "id": "networks.pc",
+      "title": "PC",
+      "family": "networks",
+      "style": "fontColor=#0066CC;verticalAlign=top;verticalLabelPosition=bottom;labelPosition=center;align=center;html=1;outlineConnect=0;fillColor=#CCCCCC;strokeColor=#6881B3;gradientColor=none;gradientDirection=north;strokeWidth=2;shape=mxgraph.networks.pc;",
+      "w": 100,
+      "h": 70
+    }
+  },
+  "shapeSummary": {
+    "matched": 1,
+    "standard": 5
+  },
+  "firstVisualMetrics": {
+    "nodeOverlaps": 0,
+    "nodeLabelOverlaps": 0,
+    "lineLabelOverlaps": 0,
+    "deviceCrossings": 0,
+    "edgeCrossings": 0,
+    "sharedSegments": 0,
+    "bendCount": 0,
+    "estimatedPathLength": 884.9,
+    "implicitPaths": 5,
+    "groupOverflow": 0,
+    "renderedLabelCollisions": null
+  },
+  "repairHistory": [],
+  "decorations": [
+    {
+      "cellId": "studio-legend",
+      "role": "legend"
+    }
+  ],
+  "status": "DELIVERED",
+  "stages": [
+    "PLAN_READY",
+    "MCP_RUNNING",
+    "VALIDATING",
+    "DELIVERED"
+  ],
+  "durationMs": 4,
+  "artifactHash": "2545874c2de43ddfc22c01a71cc3562973233a87828fee423934f4e628c447e0",
+  "toolCalls": [
+    {
+      "server": "tool",
+      "version": "1.13.1",
+      "tool": "search_shapes",
+      "operation": "default",
+      "result": "ok",
+      "durationMs": 0,
+      "inputSha256": "fe0d031f39a1ad55de20a8e79a207b6a6c159e243850cb0367b83965b1397109",
+      "outputSha256": "92ce7adca25c541abf7daacb09929b50b5f6aadb04cc1c5d88ce03e3cecc735c",
+      "outputBytes": 1979
+    },
+    {
+      "server": "tool",
+      "version": "1.13.1",
+      "tool": "open_drawio_xml",
+      "operation": "default",
+      "result": "ok",
+      "durationMs": 1,
+      "inputSha256": "ec2250f9accebdfed5105c60ed89dbeca924586a45e79586d1ca6316da1ad9e5",
+      "outputSha256": "dfadac7dcee78bd2efdb4b76a4ab672dc4c5a1da9f29e56fafae047c736e9a89",
+      "outputBytes": 2162
+    }
+  ]
+}

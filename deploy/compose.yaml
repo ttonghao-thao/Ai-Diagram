@@ -4,10 +4,14 @@ services:
       context: ..
       dockerfile: deploy/Dockerfile
     image: ai-diagram-studio:latest
+    init: true
     ports:
-      - "8000:8000"
+      - "${STUDIO_PORT:-8000}:8000"
     env_file:
       - .env
+    environment:
+      # The Studio lifespan starts and supervises both required official stdio servers.
+      DRAWIO_MCP_ROOT: /opt/drawio-mcp
     volumes:
       - type: bind
         source: ${STUDIO_DATA_DIR:-/mnt/ai-diagram/data}
@@ -20,10 +24,3 @@ services:
         bind:
           create_host_path: true
     restart: unless-stopped
-    healthcheck:
-      # Mirrors the Dockerfile HEALTHCHECK (image-level check also applies).
-      test: ["CMD", "python3", "-c", "import urllib.request,sys;sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/health',timeout=3).status==200 else 1)"]
-      interval: 30s
-      timeout: 5s
-      start_period: 15s
-      retries: 3

@@ -1,4 +1,4 @@
-"""Safe draw.io XML parsing (docs/03 sections 5 and 7).
+"""Safe parsing of a draw.io page.
 
 Security:
   - hard size limit before any parsing;
@@ -16,24 +16,16 @@ import re
 import xml.etree.ElementTree as ET
 import zlib
 from dataclasses import dataclass, field
-from typing import Any, Dict, List, Optional, Tuple
-from urllib.parse import quote, unquote
+from typing import Dict, List, Optional, Tuple
+from urllib.parse import unquote
 
 from app.schemas.api import ApiException, ErrorCode
 
 _DOCTYPE_PATTERN = re.compile(rb"<!\s*(DOCTYPE|ENTITY)", re.I)
 
 
-def compress_diagram_content(xml: str) -> str:
-    """drawio-compatible page compression (Graph.compress, verified)."""
-    data = quote(xml, safe="!~*'()").encode("utf-8")  # encodeURIComponent form
-    compressor = zlib.compressobj(level=9, wbits=-15)  # raw DEFLATE
-    raw = compressor.compress(data) + compressor.flush()
-    return base64.b64encode(raw).decode("ascii")
-
-
 def decompress_diagram_content(content: str, max_decompressed_bytes: int = 6 * 1024 * 1024) -> str:
-    """Inverse of compress_diagram_content; supports the URL-encoded variant.
+    """Decode the bounded draw.io compression used by files and editor URLs.
 
     Decompression is capped (docs/04 section 6): a small compressed upload that
     expands beyond the limit is rejected instead of allocating unbounded memory
@@ -231,7 +223,10 @@ def normalize_to_uncompressed(data: bytes, max_cells: int = 5000, max_bytes: int
     return (f'<?xml version="1.0" encoding="UTF-8"?>\n{serialized}\n').encode("utf-8"), True
 
 
-def parse_drawio_bytes(data: bytes, max_cells: int = 5000, max_bytes: int = 10 * 1024 * 1024) -> ParsedDrawio:
+def parse_drawio_bytes(
+    data: bytes, max_cells: int = 5000, max_bytes: int = 10 * 1024 * 1024, *,
+    require_edge_terminals: bool = True,
+) -> ParsedDrawio:
     """Parse uncompressed or compressed single-page draw.io XML safely."""
     if len(data) > max_bytes:
         raise ApiException(
@@ -350,12 +345,12 @@ def parse_drawio_bytes(data: bytes, max_cells: int = 5000, max_bytes: int = 10 *
                 f"cell '{cell.id}' references unknown parent '{cell.parent}'",
             )
         if cell.edge:
-            if not cell.source or cell.source not in cell_by_id:
+            if (require_edge_terminals or cell.source) and cell.source not in cell_by_id:
                 raise ApiException(
                     ErrorCode.DRAWIO_PARSE_FAILED,
                     f"edge '{cell.id}' references unknown source '{cell.source or ''}'",
                 )
-            if not cell.target or cell.target not in cell_by_id:
+            if (require_edge_terminals or cell.target) and cell.target not in cell_by_id:
                 raise ApiException(
                     ErrorCode.DRAWIO_PARSE_FAILED,
                     f"edge '{cell.id}' references unknown target '{cell.target or ''}'",

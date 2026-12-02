@@ -1,0 +1,126 @@
+{
+  "ok": true,
+  "counts": {
+    "nodes": 2,
+    "groups": 0,
+    "edges": 2,
+    "matchedShapes": 2,
+    "warnings": 0,
+    "errors": 0
+  },
+  "issues": [],
+  "truncated": false,
+  "routing": {
+    "engine": "drawio-mcp/libavoid",
+    "attempted": 0,
+    "accepted": 0,
+    "fallback": 0
+  },
+  "routingQuality": {
+    "deviceOrLabelCollisions": 0,
+    "edgeLabelCollisions": null,
+    "crossings": 0
+  },
+  "visualMetrics": {
+    "nodeOverlaps": 0,
+    "nodeLabelOverlaps": 0,
+    "lineLabelOverlaps": 0,
+    "deviceCrossings": 0,
+    "edgeCrossings": 0,
+    "sharedSegments": 0,
+    "bendCount": 0,
+    "estimatedPathLength": 350.0,
+    "implicitPaths": 0,
+    "groupOverflow": 0,
+    "renderedLabelCollisions": null
+  },
+  "jobId": "dfb6150eec5b4457a6185555d70d1389",
+  "upstreamCommit": "b7941af5541ba45edb72d6db164302294bf6cb40",
+  "plan": {
+    "operation": "CREATE",
+    "layoutMode": "PRECISE",
+    "direction": "DOWN",
+    "templateId": null,
+    "semanticRevision": "3f25d6593261e849ba53cf11992de797f08f580ad7f454e89ce6264a3f7da9f4",
+    "scope": "new_diagram",
+    "appearance": "cisco",
+    "constraints": []
+  },
+  "topologyDiff": [],
+  "hardConstraintViolations": [],
+  "shapeBindings": {
+    "core": {
+      "status": "matched",
+      "query": "cisco Layer 3 Switch",
+      "cached": true,
+      "candidates": [
+        "cisco.switches.layer_2_remote_switch",
+        "cisco19.rect--layer3_nexus_5k_switch",
+        "cisco.switches.layer_3_switch",
+        "cisco.switches.virtual_layer_switch"
+      ],
+      "id": "cisco.switches.layer_3_switch",
+      "title": "Layer 3 Switch",
+      "family": "cisco",
+      "style": "strokeColor=#ffffff;sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.cisco.switches.layer_3_switch;",
+      "w": 64,
+      "h": 64
+    },
+    "server": {
+      "status": "matched",
+      "query": "cisco Fileserver",
+      "cached": true,
+      "candidates": [
+        "cisco.servers.fileserver",
+        "floorplan.couch",
+        "floorplan.sofa"
+      ],
+      "id": "cisco.servers.fileserver",
+      "title": "Fileserver",
+      "family": "cisco",
+      "style": "strokeColor=#ffffff;sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.cisco.servers.fileserver;",
+      "w": 43,
+      "h": 62
+    }
+  },
+  "shapeSummary": {
+    "matched": 2
+  },
+  "firstVisualMetrics": {
+    "nodeOverlaps": 0,
+    "nodeLabelOverlaps": 0,
+    "lineLabelOverlaps": 0,
+    "deviceCrossings": 0,
+    "edgeCrossings": 0,
+    "sharedSegments": 0,
+    "bendCount": 0,
+    "estimatedPathLength": 350.0,
+    "implicitPaths": 0,
+    "groupOverflow": 0,
+    "renderedLabelCollisions": null
+  },
+  "repairHistory": [],
+  "decorations": [],
+  "status": "DELIVERED",
+  "stages": [
+    "PLAN_READY",
+    "MCP_RUNNING",
+    "VALIDATING",
+    "DELIVERED"
+  ],
+  "durationMs": 2,
+  "artifactHash": "5b957fb6848abf7e6dc88ecf9dddc3889ae60a42dd38148e7ffc409b21190fdf",
+  "toolCalls": [
+    {
+      "server": "tool",
+      "version": "1.13.1",
+      "tool": "open_drawio_xml",
+      "operation": "default",
+      "result": "ok",
+      "durationMs": 1,
+      "inputSha256": "3adce48c6362c8de7808f59ab52276577940a81f67790e4200dcf4ccdbcc041e",
+      "outputSha256": "8485fb9f56d3cd80f4d4f2e9e953a12a4fb08ff4e584368470266505a6356d64",
+      "outputBytes": 1756
+    }
+  ]
+}

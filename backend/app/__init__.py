@@ -1,1 +1,1 @@
-"""AI Diagram Studio backend (Phase 0: graph model + semantic validation)."""
+"""Ai-Diagram Studio backend."""

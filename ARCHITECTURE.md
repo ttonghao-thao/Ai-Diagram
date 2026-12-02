@@ -1,32 +1,30 @@
-# 当前架构
+# 官方 drawio-mcp 架构
 
-本文件描述当前代码的组件和数据流。产品范围见 [项目上下文](PROJECT_CONTEXT.md)，需求约束见 [已确认决策](DECISIONS.md)。
+## 部署与模块
 
-## 部署和职责
+Compose 运行一个 Studio 服务。FastAPI 的生命周期托管两个必需的官方 Node.js 进程。上游 Tool Server 使用原生 stdio，App Server 使用 `--stdio`。两个进程在同一容器内管理，便于安全共享分页暂存文件，且无需发布 MCP 端口。
 
-Linux 宿主机用 Compose 运行一个 Studio 容器。FastAPI 提供 REST 和 React/Vite 静态资源，并按需启动 Node/TypeScript Renderer 子进程。SQLite 与版本文件都落在持久化路径上。Windows 浏览器通过文件上传下载与独立 Desktop 交换图纸。
-
-| 组件 | 职责与源码 |
+| 职责 | 实现 |
 |---|---|
-| React 工作台 | 图纸生成、文本/JSON 草稿、节点和同类批量选图、模板、导入、Patch、主题、素材库、质量和版本。[入口](frontend/src/App.tsx) · [REST 客户端](frontend/src/api.ts) |
-| FastAPI | 请求解析、错误封套、图纸和素材编排。端点模型由 Pydantic 管理。[启动](backend/app/main.py) · [接口分组](docs/04_API_AND_STORAGE.md#入口) |
-| 语义核心 | GraphDocument/Patch 类型、引用与约束、Patch 预演。LLM 提供候选，原文复核处理明确数量、连接和待确认关系。[图校验](backend/app/graph/validate.py) · [Patch](backend/app/graph/patch.py) · [模型适配](backend/app/llm/adapter.py) · [原文复核](backend/app/llm/draft_review.py) |
-| Renderer | 主题样式和素材解析、ELK 布局、局部安排、受控路由、原生 XML 生成和质量报告。Python 通过暂存文件及受限子进程调用。[子进程适配](backend/app/services/renderer.py) · [CLI](renderer/src/cli.ts) |
-| 导入与定向改写 | 安全解压和解析、语义映射、差异、视觉状态、目标页及 cell 更新。独立页面能力在 Python 中实现。[导入入口](backend/app/api/imports.py) · [改写编排](backend/app/services/diagram_changes.py) · [选页](backend/app/importer/pages.py) |
-| 状态和存储 | SQLite 管理图纸、版本、素材、偏好与 AI 任务元数据。文件快照保存语义、原生图形和检查结果。[SQLite](backend/app/storage/db.py) · [版本库](backend/app/storage/versions.py) |
+| HTTP、工作台、领域错误与健康 | [FastAPI](backend/app/main.py) · [React 工作台](frontend/src/App.tsx) |
+| MCP 初始化、工具发现、JSON Schema、心跳和重连 | [MCP 客户端](backend/app/services/mcp.py) |
+| 官方工具结果解码、格式转换、分页 | [drawio 工具适配](backend/app/services/drawio_tools.py) |
+| Graph 和 Patch 校验、原文核对与绘图计划 | [Graph 校验](backend/app/graph/validate.py) · [原文复核](backend/app/llm/draft_review.py) · [DrawingPlan](backend/app/services/drawing_plan.py) |
+| 官方工具编排、主题和最终质量 | [绘图任务](backend/app/services/diagram_changes.py) · [StyleProfile](backend/app/services/graph_presentation.py) · [质量检查](backend/app/services/drawing_checks.py) |
+| 素材、收藏、个性化设备偏好 | [素材服务](backend/app/services/materials.py) |
+| 安全解析、视觉来源、定向写入与历史 | [XML 解析](backend/app/importer/xml_parser.py) · [视觉状态](backend/app/importer/visual.py) · [局部编辑](backend/app/importer/xml_edit.py) · [版本库](backend/app/storage/versions.py) |
 
-上游 drawio-mcp 的部分算法以本地固定组件使用。MCP Tool Server、App Server 及项目的覆盖证据集中维护在 [MCP 能力核查](docs/MCP_CAPABILITY_AUDIT.md)。
+## 生成与回导
 
-## 数据流
+1. LLM 生成结构化草稿。先检查 Schema、引用、ID、分组与边方向，再核对原文。可完整识别的明确句式支持补漏、纠正错连和处理否定。含糊关系留给用户确认。Graph JSON 从结构和领域校验直接进入计划。
+2. DrawingPlan 记录语义摘要、约束、范围、主题与模板。StyleProfile 将官方绑定的尺寸、比例、字体、组框和边型写入 `mxGraphModel`。行业图标按语义及主题匹配真实官方候选，显式选图和个人素材优先。
+3. AUTO 使用 `open_drawio_xml` 的 ELK 方向选项。PRECISE 使用显式坐标或定版槽位，并以官方 XML 工具完成归一化。遇到可改善的视觉问题时，单独调用官方 libavoid，最多两轮且限定可修改线路。直线、固定几何与手工折点参与保护检查。
+4. 后端接受结构化 XML 或官方 `#R` 的有界解码结果，检查实际对象、端点、显示值、样式、容器和几何。质量报告保存计划、工具摘要、修正指标和文件 SHA-256。视觉问题可先下载候选文件，确认后将相同字节提交到版本库。
+5. 回导和 Patch 从目标页及当前版本出发，经官方 `list_pages`、`get_page` 读取暂存内容。定向修改核对未知对象、端点、位置、样式和折点。官方 `set_page` 写目标页，版本库按 `baseVersion` 发布并保留非目标页原字节。
 
-1. **首次生成**时，文本经 `parse` 产生带警告的草稿，显式 Graph JSON 直接校验。提交图纸后按设备类型、用户素材和主题解析样式，布局并生成原生 XML。程序回读对齐 Graph 和位置，经质量检查再写版本。
-2. **Desktop 回导**从文件和 `baseVersion` → 安全解析与差异 → 确认令牌 → 保存新版 Graph、视觉状态和 XML。首次多页回导以选定 `pageId` 建立语义映射，后续编辑仍以该页为目标。
-3. **增量修改**由 LLM 或客户端提交 GraphPatch → 语义验证、影响范围和布局 → Python 在当前 XML 修改相应 cell → 检查拓扑、未知对象、坐标和折点 → 确认写版本。回滚复制指定历史快照为新版本。
-4. **样式与质量检查**采用明确规则。显式素材、受保护样式、主题和通用图形经本地规则解析。局部路径候选可以使用 libavoid。质量报告区分可交付的视觉告警与阻断拓扑或保真错误。[绘图和 XML 适配](docs/03_DRAWIO_ADAPTER.md)
+## 转换与素材边界
 
-## 边界与依赖
-
-- Graph Schema 是列举与约束来源，Pydantic 和 TypeScript 镜像用于各自运行边界。行为和结构同步检查见 [后端模型测试](backend/tests/test_schema_models.py) 与 [Renderer 校验](renderer/src/validate.ts)。
-- 启动配置是环境变量。部署行为和默认值以 [启动配置源码](backend/app/config.py)、[Compose](deploy/compose.yaml) 及 [部署手册](docs/09_DEPLOYMENT.md) 为准。
-- 模型网络调用可独立关闭，绘图、素材检索与文件处理可以断网运行。可选 `SHAPE_SEARCH_ENGINE=official`、`ROUTING_ENGINE=libavoid|auto`、`LLM_RESPONSE_FORMAT=json_schema` 各自保留兼容路径。
-- 项目当前只有单实例工作台能力，项目表和任务表不等同于独立项目管理、鉴权或监控服务。[架构风险](CURRENT_STATUS.md#风险与建议)
+- Mermaid、CSV 工具的 `#create` fragment 装载源文本。Studio 本地取出源文本交给 App Server `create_diagram` 取得可编辑 XML。流程图 ELK 选项按 App Server 给出的方向转交 Tool Server 执行。PlantUML 经过 App Server 的 headless 转换。流程图和泳道图语义输入经过 `create_semantic_diagram`。
+- 对 Viewer 独有能力返回明确的格式错误，语法参考通过 `get_drawio_reference` 提供。源格式转换单独交付文件。可管理版本的网络和业务范围使用 Graph 与 Patch。
+- 官方安装目录中的同源元数据供空查询浏览及稳定 ID 精确查找。关键词检索使用 `search_shapes` 排名。个人素材保存在已有 SQLite 表，应用负责收藏筛选、偏好、导入和导出。
+- 工具日志关联 `request_id`、官方服务及版本、工具、结果、耗时和输入输出摘要。HTTP 503 表示官方服务未就绪，504 表示调用超时，502 表示官方输出失败，409 表示语义或布局冲突。验收中的 Chrome 官方 Viewer 直接读取保存文件并测量渲染坐标。[当前状态](CURRENT_STATUS.md)

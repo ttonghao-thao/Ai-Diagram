@@ -1,0 +1,285 @@
+{
+  "ok": true,
+  "counts": {
+    "nodes": 9,
+    "groups": 2,
+    "edges": 8,
+    "matchedShapes": 9,
+    "warnings": 0,
+    "errors": 0
+  },
+  "issues": [],
+  "truncated": false,
+  "routing": {
+    "engine": "drawio-mcp/libavoid",
+    "attempted": 1,
+    "accepted": 1,
+    "fallback": 0
+  },
+  "routingQuality": {
+    "deviceOrLabelCollisions": 0,
+    "edgeLabelCollisions": null,
+    "crossings": 0
+  },
+  "visualMetrics": {
+    "nodeOverlaps": 0,
+    "nodeLabelOverlaps": 0,
+    "lineLabelOverlaps": 0,
+    "deviceCrossings": 0,
+    "edgeCrossings": 0,
+    "sharedSegments": 0,
+    "bendCount": 2,
+    "estimatedPathLength": 2463.3,
+    "implicitPaths": 7,
+    "groupOverflow": 0,
+    "renderedLabelCollisions": null
+  },
+  "jobId": "daa8f9b8fcb14d8d943d14d778e51293",
+  "upstreamCommit": "b7941af5541ba45edb72d6db164302294bf6cb40",
+  "plan": {
+    "operation": "CREATE",
+    "layoutMode": "PRECISE",
+    "direction": "DOWN",
+    "templateId": "network-hierarchy",
+    "semanticRevision": "0aa7bd58378f4148ec55f392b70bc94fd88de00949a265e469034b7b7fb8fed3",
+    "scope": "new_diagram",
+    "appearance": "cisco",
+    "constraints": [
+      {
+        "nodes": [
+          "srv1",
+          "srv2",
+          "srv3"
+        ],
+        "type": "sameRank"
+      },
+      {
+        "nodes": [
+          "srv1",
+          "srv2",
+          "srv3"
+        ],
+        "type": "order",
+        "axis": "x"
+      }
+    ]
+  },
+  "topologyDiff": [],
+  "hardConstraintViolations": [],
+  "shapeBindings": {
+    "wan": {
+      "status": "matched",
+      "query": "cisco Cloud",
+      "cached": true,
+      "candidates": [
+        "cisco_safe.compositeIcon--cisco_safe.design.cisco_cloud_web_security",
+        "cisco.storage.cloud",
+        "cisco19.cloud",
+        "cisco19.cloud2",
+        "cisco_safe.security_icons.cloud_based"
+      ],
+      "id": "cisco.storage.cloud",
+      "title": "Cloud",
+      "family": "cisco",
+      "style": "strokeColor=#ffffff;sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.cisco.storage.cloud;",
+      "w": 186,
+      "h": 106
+    },
+    "perimeter": {
+      "status": "matched",
+      "query": "cisco iOS Firewall",
+      "cached": true,
+      "candidates": [
+        "cisco.security.ios_firewall"
+      ],
+      "id": "cisco.security.ios_firewall",
+      "title": "iOS Firewall",
+      "family": "cisco",
+      "style": "strokeColor=#ffffff;sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.cisco.security.ios_firewall;",
+      "w": 40,
+      "h": 66
+    },
+    "core": {
+      "status": "matched",
+      "query": "cisco Layer 3 Switch",
+      "cached": true,
+      "candidates": [
+        "cisco.switches.layer_2_remote_switch",
+        "cisco19.rect--layer3_nexus_5k_switch",
+        "cisco.switches.layer_3_switch",
+        "cisco.switches.virtual_layer_switch"
+      ],
+      "id": "cisco.switches.layer_3_switch",
+      "title": "Layer 3 Switch",
+      "family": "cisco",
+      "style": "strokeColor=#ffffff;sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.cisco.switches.layer_3_switch;",
+      "w": 64,
+      "h": 64
+    },
+    "aggregation": {
+      "status": "matched",
+      "query": "cisco Route Switch Processor",
+      "cached": true,
+      "candidates": [
+        "cisco.misc.route_switch_processor"
+      ],
+      "id": "cisco.misc.route_switch_processor",
+      "title": "Route Switch Processor",
+      "family": "cisco",
+      "style": "sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.cisco.misc.route_switch_processor;",
+      "w": 64,
+      "h": 86
+    },
+    "access": {
+      "status": "matched",
+      "query": "cisco Workgroup Switch",
+      "cached": true,
+      "candidates": [
+        "cisco.switches.workgroup_switch",
+        "cisco19.rect--workgroup_switch"
+      ],
+      "id": "cisco.switches.workgroup_switch",
+      "title": "Workgroup Switch",
+      "family": "cisco",
+      "style": "strokeColor=#ffffff;sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.cisco.switches.workgroup_switch;",
+      "w": 101,
+      "h": 50
+    },
+    "internal_fw": {
+      "status": "matched",
+      "query": "cisco iOS Firewall",
+      "cached": true,
+      "candidates": [
+        "cisco.security.ios_firewall"
+      ],
+      "id": "cisco.security.ios_firewall",
+      "title": "iOS Firewall",
+      "family": "cisco",
+      "style": "strokeColor=#ffffff;sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.cisco.security.ios_firewall;",
+      "w": 40,
+      "h": 66
+    },
+    "srv3": {
+      "status": "matched",
+      "query": "cisco Fileserver",
+      "cached": true,
+      "candidates": [
+        "cisco.servers.fileserver",
+        "floorplan.couch",
+        "floorplan.sofa"
+      ],
+      "id": "cisco.servers.fileserver",
+      "title": "Fileserver",
+      "family": "cisco",
+      "style": "strokeColor=#ffffff;sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.cisco.servers.fileserver;",
+      "w": 43,
+      "h": 62
+    },
+    "srv1": {
+      "status": "matched",
+      "query": "cisco Fileserver",
+      "cached": true,
+      "candidates": [
+        "cisco.servers.fileserver",
+        "floorplan.couch",
+        "floorplan.sofa"
+      ],
+      "id": "cisco.servers.fileserver",
+      "title": "Fileserver",
+      "family": "cisco",
+      "style": "strokeColor=#ffffff;sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.cisco.servers.fileserver;",
+      "w": 43,
+      "h": 62
+    },
+    "srv2": {
+      "status": "matched",
+      "query": "cisco Fileserver",
+      "cached": true,
+      "candidates": [
+        "cisco.servers.fileserver",
+        "floorplan.couch",
+        "floorplan.sofa"
+      ],
+      "id": "cisco.servers.fileserver",
+      "title": "Fileserver",
+      "family": "cisco",
+      "style": "strokeColor=#ffffff;sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.cisco.servers.fileserver;",
+      "w": 43,
+      "h": 62
+    }
+  },
+  "shapeSummary": {
+    "matched": 9
+  },
+  "firstVisualMetrics": {
+    "nodeOverlaps": 0,
+    "nodeLabelOverlaps": 0,
+    "lineLabelOverlaps": 2,
+    "deviceCrossings": 2,
+    "edgeCrossings": 0,
+    "sharedSegments": 2,
+    "bendCount": 0,
+    "estimatedPathLength": 2359.3,
+    "implicitPaths": 8,
+    "groupOverflow": 0,
+    "renderedLabelCollisions": null
+  },
+  "repairHistory": [
+    {
+      "tool": "open_drawio_xml",
+      "mode": "libavoid",
+      "edgeIds": [
+        "e_internal"
+      ],
+      "accepted": true,
+      "visualMetrics": {
+        "nodeOverlaps": 0,
+        "nodeLabelOverlaps": 0,
+        "lineLabelOverlaps": 0,
+        "deviceCrossings": 0,
+        "edgeCrossings": 0,
+        "sharedSegments": 0,
+        "bendCount": 2,
+        "estimatedPathLength": 2463.3,
+        "implicitPaths": 7,
+        "groupOverflow": 0,
+        "renderedLabelCollisions": null
+      }
+    }
+  ],
+  "decorations": [],
+  "status": "DELIVERED",
+  "stages": [
+    "PLAN_READY",
+    "MCP_RUNNING",
+    "VALIDATING",
+    "REPAIRING",
+    "DELIVERED"
+  ],
+  "durationMs": 10,
+  "artifactHash": "d8340dd87501847de8e2c640608bb99769fa1b1959865eaeba979a6a5bbea2a4",
+  "toolCalls": [
+    {
+      "server": "tool",
+      "version": "1.13.1",
+      "tool": "open_drawio_xml",
+      "operation": "default",
+      "result": "ok",
+      "durationMs": 1,
+      "inputSha256": "de7f84ce454d01d0e7ae28c8800495d66550c3789a30d2477be0381f90785364",
+      "outputSha256": "76339d022cc733befd3b7cfd414701c93dec96254febdd113cff0a49e44a1d3f",
+      "outputBytes": 2632
+    },
+    {
+      "server": "tool",
+      "version": "1.13.1",
+      "tool": "open_drawio_xml",
+      "operation": "libavoid",
+      "result": "ok",
+      "durationMs": 1,
+      "inputSha256": "5db10353790946d4f078da67cd489e729bf7753e5bd65c33e8744dec013acc35",
+      "outputSha256": "6db5c1cf27cdc451ee7d8555b5387b869cadab6180f275f7c3c669fa0e3753db",
+      "outputBytes": 2508
+    }
+  ]
+}

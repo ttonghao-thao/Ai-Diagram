@@ -1,0 +1,336 @@
+{
+  "ok": true,
+  "counts": {
+    "nodes": 11,
+    "groups": 0,
+    "edges": 2,
+    "matchedShapes": 11,
+    "warnings": 0,
+    "errors": 0
+  },
+  "issues": [],
+  "truncated": false,
+  "routing": {
+    "engine": "drawio-mcp/libavoid",
+    "attempted": 1,
+    "accepted": 1,
+    "fallback": 0
+  },
+  "routingQuality": {
+    "deviceOrLabelCollisions": 0,
+    "edgeLabelCollisions": null,
+    "crossings": 0
+  },
+  "visualMetrics": {
+    "nodeOverlaps": 0,
+    "nodeLabelOverlaps": 0,
+    "lineLabelOverlaps": 0,
+    "deviceCrossings": 0,
+    "edgeCrossings": 0,
+    "sharedSegments": 0,
+    "bendCount": 5,
+    "estimatedPathLength": 1010.1,
+    "implicitPaths": 0,
+    "groupOverflow": 0,
+    "renderedLabelCollisions": null
+  },
+  "jobId": "7dcc1cc2a98e415f94867e525f1dd837",
+  "upstreamCommit": "b7941af5541ba45edb72d6db164302294bf6cb40",
+  "plan": {
+    "operation": "CREATE",
+    "layoutMode": "PRECISE",
+    "direction": "RIGHT",
+    "templateId": null,
+    "semanticRevision": "b0c534611d545a08975aaae84de6fd636fce8863ddebe0881ba4df9ea57b9856",
+    "scope": "new_diagram",
+    "appearance": "business",
+    "constraints": []
+  },
+  "topologyDiff": [],
+  "hardConstraintViolations": [],
+  "shapeBindings": {
+    "start": {
+      "status": "standard",
+      "query": "Rounded Rectangle",
+      "cached": true,
+      "candidates": [
+        "basic.corner_round_rect",
+        "basic.diag_round_rect",
+        "drawio.c947c201075a2f84b48e",
+        "drawio.3b042b9bf6180b02c886",
+        "basic.three_corner_round_rect",
+        "basic.roundRectCallout"
+      ],
+      "id": "drawio.3b042b9bf6180b02c886",
+      "title": "Rounded Rectangle",
+      "family": "drawio",
+      "style": "rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;",
+      "w": 120,
+      "h": 60
+    },
+    "end": {
+      "status": "standard",
+      "query": "Rounded Rectangle",
+      "cached": true,
+      "candidates": [
+        "basic.corner_round_rect",
+        "basic.diag_round_rect",
+        "drawio.c947c201075a2f84b48e",
+        "drawio.3b042b9bf6180b02c886",
+        "basic.three_corner_round_rect",
+        "basic.roundRectCallout"
+      ],
+      "id": "drawio.3b042b9bf6180b02c886",
+      "title": "Rounded Rectangle",
+      "family": "drawio",
+      "style": "rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;",
+      "w": 120,
+      "h": 60
+    },
+    "left": {
+      "status": "standard",
+      "query": "Rounded Rectangle",
+      "cached": true,
+      "candidates": [
+        "basic.corner_round_rect",
+        "basic.diag_round_rect",
+        "drawio.c947c201075a2f84b48e",
+        "drawio.3b042b9bf6180b02c886",
+        "basic.three_corner_round_rect",
+        "basic.roundRectCallout"
+      ],
+      "id": "drawio.3b042b9bf6180b02c886",
+      "title": "Rounded Rectangle",
+      "family": "drawio",
+      "style": "rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;",
+      "w": 120,
+      "h": 60
+    },
+    "right": {
+      "status": "standard",
+      "query": "Rounded Rectangle",
+      "cached": true,
+      "candidates": [
+        "basic.corner_round_rect",
+        "basic.diag_round_rect",
+        "drawio.c947c201075a2f84b48e",
+        "drawio.3b042b9bf6180b02c886",
+        "basic.three_corner_round_rect",
+        "basic.roundRectCallout"
+      ],
+      "id": "drawio.3b042b9bf6180b02c886",
+      "title": "Rounded Rectangle",
+      "family": "drawio",
+      "style": "rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;",
+      "w": 120,
+      "h": 60
+    },
+    "top": {
+      "status": "standard",
+      "query": "Rounded Rectangle",
+      "cached": true,
+      "candidates": [
+        "basic.corner_round_rect",
+        "basic.diag_round_rect",
+        "drawio.c947c201075a2f84b48e",
+        "drawio.3b042b9bf6180b02c886",
+        "basic.three_corner_round_rect",
+        "basic.roundRectCallout"
+      ],
+      "id": "drawio.3b042b9bf6180b02c886",
+      "title": "Rounded Rectangle",
+      "family": "drawio",
+      "style": "rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;",
+      "w": 120,
+      "h": 60
+    },
+    "bottom": {
+      "status": "standard",
+      "query": "Rounded Rectangle",
+      "cached": true,
+      "candidates": [
+        "basic.corner_round_rect",
+        "basic.diag_round_rect",
+        "drawio.c947c201075a2f84b48e",
+        "drawio.3b042b9bf6180b02c886",
+        "basic.three_corner_round_rect",
+        "basic.roundRectCallout"
+      ],
+      "id": "drawio.3b042b9bf6180b02c886",
+      "title": "Rounded Rectangle",
+      "family": "drawio",
+      "style": "rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;",
+      "w": 120,
+      "h": 60
+    },
+    "diagonal": {
+      "status": "standard",
+      "query": "Rounded Rectangle",
+      "cached": true,
+      "candidates": [
+        "basic.corner_round_rect",
+        "basic.diag_round_rect",
+        "drawio.c947c201075a2f84b48e",
+        "drawio.3b042b9bf6180b02c886",
+        "basic.three_corner_round_rect",
+        "basic.roundRectCallout"
+      ],
+      "id": "drawio.3b042b9bf6180b02c886",
+      "title": "Rounded Rectangle",
+      "family": "drawio",
+      "style": "rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;",
+      "w": 120,
+      "h": 60
+    },
+    "extra0": {
+      "status": "standard",
+      "query": "Rounded Rectangle",
+      "cached": true,
+      "candidates": [
+        "basic.corner_round_rect",
+        "basic.diag_round_rect",
+        "drawio.c947c201075a2f84b48e",
+        "drawio.3b042b9bf6180b02c886",
+        "basic.three_corner_round_rect",
+        "basic.roundRectCallout"
+      ],
+      "id": "drawio.3b042b9bf6180b02c886",
+      "title": "Rounded Rectangle",
+      "family": "drawio",
+      "style": "rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;",
+      "w": 120,
+      "h": 60
+    },
+    "extra1": {
+      "status": "standard",
+      "query": "Rounded Rectangle",
+      "cached": true,
+      "candidates": [
+        "basic.corner_round_rect",
+        "basic.diag_round_rect",
+        "drawio.c947c201075a2f84b48e",
+        "drawio.3b042b9bf6180b02c886",
+        "basic.three_corner_round_rect",
+        "basic.roundRectCallout"
+      ],
+      "id": "drawio.3b042b9bf6180b02c886",
+      "title": "Rounded Rectangle",
+      "family": "drawio",
+      "style": "rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;",
+      "w": 120,
+      "h": 60
+    },
+    "extra2": {
+      "status": "standard",
+      "query": "Rounded Rectangle",
+      "cached": true,
+      "candidates": [
+        "basic.corner_round_rect",
+        "basic.diag_round_rect",
+        "drawio.c947c201075a2f84b48e",
+        "drawio.3b042b9bf6180b02c886",
+        "basic.three_corner_round_rect",
+        "basic.roundRectCallout"
+      ],
+      "id": "drawio.3b042b9bf6180b02c886",
+      "title": "Rounded Rectangle",
+      "family": "drawio",
+      "style": "rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;",
+      "w": 120,
+      "h": 60
+    },
+    "extra3": {
+      "status": "standard",
+      "query": "Rounded Rectangle",
+      "cached": true,
+      "candidates": [
+        "basic.corner_round_rect",
+        "basic.diag_round_rect",
+        "drawio.c947c201075a2f84b48e",
+        "drawio.3b042b9bf6180b02c886",
+        "basic.three_corner_round_rect",
+        "basic.roundRectCallout"
+      ],
+      "id": "drawio.3b042b9bf6180b02c886",
+      "title": "Rounded Rectangle",
+      "family": "drawio",
+      "style": "rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;",
+      "w": 120,
+      "h": 60
+    }
+  },
+  "shapeSummary": {
+    "standard": 11
+  },
+  "firstVisualMetrics": {
+    "nodeOverlaps": 0,
+    "nodeLabelOverlaps": 0,
+    "lineLabelOverlaps": 0,
+    "deviceCrossings": 1,
+    "edgeCrossings": 0,
+    "sharedSegments": 0,
+    "bendCount": 1,
+    "estimatedPathLength": 778.1,
+    "implicitPaths": 1,
+    "groupOverflow": 0,
+    "renderedLabelCollisions": null
+  },
+  "repairHistory": [
+    {
+      "tool": "open_drawio_xml",
+      "mode": "libavoid",
+      "edgeIds": [
+        "route"
+      ],
+      "accepted": true,
+      "visualMetrics": {
+        "nodeOverlaps": 0,
+        "nodeLabelOverlaps": 0,
+        "lineLabelOverlaps": 0,
+        "deviceCrossings": 0,
+        "edgeCrossings": 0,
+        "sharedSegments": 0,
+        "bendCount": 5,
+        "estimatedPathLength": 1010.1,
+        "implicitPaths": 0,
+        "groupOverflow": 0,
+        "renderedLabelCollisions": null
+      }
+    }
+  ],
+  "decorations": [],
+  "status": "DELIVERED",
+  "stages": [
+    "PLAN_READY",
+    "MCP_RUNNING",
+    "VALIDATING",
+    "REPAIRING",
+    "DELIVERED"
+  ],
+  "durationMs": 7,
+  "artifactHash": "21040970983b47a3d28df65a8074c3b52dd39e4327e8fd694fc9cc3cbc74200b",
+  "toolCalls": [
+    {
+      "server": "tool",
+      "version": "1.13.1",
+      "tool": "open_drawio_xml",
+      "operation": "default",
+      "result": "ok",
+      "durationMs": 1,
+      "inputSha256": "c8d2c7d76f9c05353ebfe378fe22ffb4e10ead3d1220d5dfd896881512287d95",
+      "outputSha256": "ed231822c49b28d47fa60398f754be90b73944942784a7cce070eff1fcfc1675",
+      "outputBytes": 1758
+    },
+    {
+      "server": "tool",
+      "version": "1.13.1",
+      "tool": "open_drawio_xml",
+      "operation": "libavoid",
+      "result": "ok",
+      "durationMs": 1,
+      "inputSha256": "da26aca7563a281bdd4a05ffdbc6c8e86251e1401fcdebc2fd181b33d87fa0a7",
+      "outputSha256": "3c14eacaa28f2428ff2d61b6474448b6ddd5385cba50fd5e68748c43285ac9e5",
+      "outputBytes": 1802
+    }
+  ]
+}

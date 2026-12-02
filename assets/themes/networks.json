@@ -1,0 +1,46 @@
+{
+  "id": "networks",
+  "name": "Networks 通用设备",
+  "version": "1.0",
+  "iconLibrary": "networks",
+  "baseTheme": "networks",
+  "devices": {
+    "switch": "networks.switch",
+    "router": "networks.router",
+    "firewall": "networks.firewall",
+    "cloud": "networks.cloud",
+    "server": "networks.server",
+    "database": "networks.storage",
+    "storage": "networks.storage",
+    "vm": "networks.virtual_server",
+    "client": "networks.pc",
+    "pc": "networks.desktop_pc",
+    "modem": "networks.modem",
+    "wireless_router": "networks.wireless_modem",
+    "access_point": "networks.wireless_hub",
+    "camera": "networks.security_camera",
+    "patch_panel": "networks.patch_panel",
+    "smart_patch_panel": "networks.patch_panel",
+    "load_balancer": "networks.load_balancer",
+    "proxy": "networks.proxy_server"
+  },
+  "node": {
+    "fontSize": 12,
+    "fontColor": "#24374D",
+    "labelSpacing": 8
+  },
+  "edge": {
+    "routing": "auto",
+    "labelPolicy": "explicit_only",
+    "arrowPolicy": "semantic",
+    "style": {}
+  },
+  "layout": {
+    "nodeSpacing": 48,
+    "layerSpacing": 80,
+    "groupPadding": 24
+  },
+  "group": {
+    "style": {}
+  }
+}

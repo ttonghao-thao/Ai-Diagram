@@ -2,9 +2,7 @@
 from __future__ import annotations
 
 import json
-from pathlib import Path
 
-import pytest
 
 from app.llm.adapter import MockLlmAdapter
 from app.schemas.api import ApiException, ErrorCode
@@ -99,7 +97,6 @@ def test_a03_mock_parse_ambiguous_relation_warns_without_fabricating_edges(app_c
         "text": "服务器连接到网络。", "diagramType": "network_topology",
     })
     assert resp.status_code == 200
-    data = resp.json()["data"]
     # The clause "服务器连接到网络" resolves "网络" to the cloud kind, so it is
     # a parseable edge; use a genuinely endpoint-less clause instead:
     resp2 = client.post("/api/v1/diagrams/parse", json={

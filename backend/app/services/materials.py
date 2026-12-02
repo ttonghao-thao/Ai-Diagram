@@ -4,21 +4,21 @@ from __future__ import annotations
 import base64
 import hashlib
 import json
-import logging
 import re
 import unicodedata
 import xml.etree.ElementTree as ET
+from collections import OrderedDict
 from functools import lru_cache
 from pathlib import Path
-from typing import Callable
 
 from app.config import REPO_ROOT
 from app.importer.model_map import parse_style
 from app.importer.xml_parser import decompress_diagram_content, guard_no_dtd, parse_drawio_bytes
 from app.schemas.api import ApiException, ErrorCode
 from app.schemas.graph import GraphDocument
+from app.services.mcp import REVISION, DrawioMcp, failed, text_blocks
 
-ASSETS = REPO_ROOT / "renderer" / "assets"
+ASSETS = REPO_ROOT / "assets"
 SVG_MAX_BYTES = 64 * 1024
 LIBRARY_MAX_BYTES = 2 * 1024 * 1024
 SVG_NS = "http://www.w3.org/2000/svg"
@@ -30,35 +30,80 @@ SVG_ELEMENTS = {
 BUILTIN_SHAPES = {"", "rectangle", "ellipse", "rhombus", "process", "cylinder3", "hexagon", "cloud", "swimlane", "image"}
 BAD_VALUE = re.compile(r"(?:https?:|data:|file:|javascript:|url\s*\((?!#[\w.-]+\s*\)))", re.I)
 NUMBER = re.compile(r"(?:\d+(?:\.\d+)?|\.\d+)(?:px)?\Z")
-logger = logging.getLogger(__name__)
 
 
 def _json(path: Path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-@lru_cache(maxsize=1)
-def bundled_shapes() -> dict:
-    catalog = ASSETS / "catalogs"
-    index = {shape["id"]: shape for shape in _json(catalog / "drawio-search-index.json")}
-    for item in _json(catalog / "network.json"):
-        index[item["id"]].update(item)
-    return index
+def _official_style(style: str) -> str:
+    return re.sub(r"(^|;)image=(?!https?:|data:)/?", r"\1image=https://app.diagrams.net/", style)
+
+
+def _native_shape(style: dict) -> str | None:
+    shape = style.get("shape", "")
+    if not shape.startswith("mxgraph."):
+        return None
+    name = shape.removeprefix("mxgraph.")
+    variant = style.get("prIcon") or style.get("resIcon")
+    return name + "--" + variant.removeprefix("mxgraph.") if variant else name
+
+
+def _official_material(row: dict) -> dict:
+    style = _official_style(row["style"])
+    parts = parse_style(style)
+    shape = _native_shape(parts)
+    library = shape.split(".")[0] if shape else "drawio"
+    id_ = shape or "drawio." + hashlib.sha256(style.encode()).hexdigest()[:20]
+    width, height = row["w"], row["h"]
+    if not all(isinstance(n, (int, float)) and 0 < n <= 10000 for n in (width, height)):
+        raise ValueError("invalid official shape dimensions")
+    if library.startswith(("cisco", "networks")):
+        category = "network"
+    elif library.startswith(("aws", "azure", "gcp", "kubernetes")):
+        category = "cloud"
+    else:
+        category = "rack" if library.startswith("rack") else library
+    return {"id": id_, "name": row["title"], "library": library, "category": category,
+            "assetType": "stencil", "source": "drawio_builtin", "style": style,
+            "nativeWidth": width, "nativeHeight": height, "defaultWidth": width, "defaultHeight": height,
+            "verified": True, "usable": True}
+
+
+@lru_cache(maxsize=2)
+def official_materials(root: Path) -> dict:
+    """Exact lookup and browse metadata from the same pinned server installation."""
+    try:
+        rows = _json(root / "shape-search/search-index.json")
+        result = {}
+        for row in rows:
+            if row.get("type") == "vertex":
+                try:
+                    item = _official_material(row)
+                except ValueError:
+                    continue
+                result.setdefault(item["id"], item)
+        return result
+    except FileNotFoundError as exc:
+        from app.services.mcp import unavailable
+
+        raise unavailable() from exc
 
 
 @lru_cache(maxsize=1)
 def theme_catalog() -> dict:
-    return {path.stem: _json(path) for path in sorted((ASSETS / "themes").glob("*.json"))}
+    return {path.stem: _json(path) for path in sorted((ASSETS / "themes").glob("*.json"))
+            if not path.name.startswith(".")}
 
 
 @lru_cache(maxsize=1)
 def device_aliases() -> dict:
-    return _json(ASSETS / "catalogs" / "device-aliases.json")
+    return _json(ASSETS / "device-aliases.json")
 
 
 @lru_cache(maxsize=1)
 def catalog_version() -> str:
-    return _json(ASSETS / "catalogs" / "manifest.json")["version"]
+    return "drawio-mcp@" + REVISION[:12]
 
 
 def _key(value: str) -> str:
@@ -156,14 +201,10 @@ def _svg_record(data: bytes, name: str) -> dict:
     return _record(data, name, width, height, "svg", svg=svg)
 
 
-def _safe_native_style(raw: str) -> None:
+def _safe_native_style(raw: str, catalog: dict) -> None:
     styles = parse_style(raw)
     shape = styles.get("shape", "")
-    base = shape.removeprefix("mxgraph.")
-    native = base in bundled_shapes() or any(
-        base + "--" + styles.get(key, "").removeprefix("mxgraph.") in bundled_shapes() for key in ("resIcon", "prIcon")
-    )
-    if shape not in BUILTIN_SHAPES and not native:
+    if shape not in BUILTIN_SHAPES and _native_shape(styles) not in catalog:
         _invalid("素材含有本地目录无法验证的 Shape")
     if any(BAD_VALUE.search(value) or "<" in value or ">" in value for value in styles.values()):
         _invalid("素材样式含有外部资源")
@@ -173,7 +214,7 @@ def _safe_native_style(raw: str) -> None:
         _invalid("素材 XML 含有活动内容，请单独导入 SVG")
 
 
-def _model_record(xml: str, name: str, *, selected: str = "") -> dict:
+def _model_record(xml: str, name: str, catalog: dict, *, selected: str = "") -> dict:
     data = xml.encode()
     root = _parse_xml(data, LIBRARY_MAX_BYTES)
     parsed = parse_drawio_bytes(data, max_cells=200, max_bytes=LIBRARY_MAX_BYTES)
@@ -187,7 +228,7 @@ def _model_record(xml: str, name: str, *, selected: str = "") -> dict:
     if len(cells) == 1 and cells[0].vertex:
         cell = cells[0]
         style = cell.style or ""
-        _safe_native_style(style)
+        _safe_native_style(style, catalog)
         # Names are plain text. Image/HTML/URL fields are deliberately omitted
         # when extracting a reusable vertex from an existing diagram.
         return _record((cell.id + name + style).encode(), name, cell.geometry.width or 100 if cell.geometry else 100,
@@ -203,7 +244,7 @@ def _model_record(xml: str, name: str, *, selected: str = "") -> dict:
             _invalid("组合素材含有不支持的属性")
         if "<" in item.get("value", "") or ">" in item.get("value", ""):
             _invalid("组合素材标签必须为纯文本")
-        _safe_native_style(item.get("style", ""))
+        _safe_native_style(item.get("style", ""), catalog)
         if any(child.tag not in {"mxGeometry", "Array", "mxPoint", "mxRectangle"} for child in item.iter() if child is not item):
             _invalid("组合素材含有不支持的几何内容")
     portable = ET.tostring(model, encoding="unicode")
@@ -226,9 +267,10 @@ def _decode_svg_uri(uri: str) -> bytes:
 
 
 class MaterialService:
-    def __init__(self, db, official_search: Callable[[str, list[str] | None], list[str]] | None = None) -> None:
+    def __init__(self, db, mcp: DrawioMcp) -> None:
         self.db = db
-        self.official_search = official_search
+        self.mcp = mcp
+        self._drawing_search: OrderedDict[tuple[str, int], list[dict]] = OrderedDict()
         with db.transaction() as conn:
             conn.execute("CREATE TABLE IF NOT EXISTS personal_materials (id TEXT PRIMARY KEY, material TEXT NOT NULL)")
             conn.execute("CREATE TABLE IF NOT EXISTS material_preferences (key TEXT PRIMARY KEY, value TEXT NOT NULL)")
@@ -242,50 +284,84 @@ class MaterialService:
             rows = conn.execute("SELECT key, value FROM material_preferences").fetchall()
         return {row["key"]: json.loads(row["value"]) for row in rows}
 
+    def _catalog(self) -> dict:
+        return official_materials(self.mcp.root)
+
     def get(self, id_: str) -> dict:
-        hit = bundled_shapes().get(id_) or self._personal().get(id_)
+        id_ = id_.removeprefix("mxgraph.")
+        hit = self._personal().get(id_) if id_.startswith("personal.") else self._catalog().get(id_)
         if hit is None:
             raise ApiException(ErrorCode.MATERIAL_NOT_FOUND, "素材不存在")
         return hit
 
-    def search(self, q: str, library: str, favorite: bool, offset: int, limit: int) -> dict:
+    def official_keyword(self, id_: str) -> str:
+        target = self.get(id_)
+        return f"{target['library']} {target['name']}"
+
+    async def official_search(self, query: str, limit: int = 50) -> list[dict]:
+        response = await self.mcp.call("tool", "search_shapes", {"query": query, "limit": limit})
+        text = text_blocks(response, "search_shapes")[0]
+        if text.startswith("No shapes found for query:"):
+            return []
+        try:
+            rows = json.loads(text)
+            catalog = self._catalog()
+            results = {}
+            for row in rows:
+                try:
+                    item = _official_material(row)
+                except ValueError:
+                    # Search includes connectors and other zero-size entries.
+                    continue
+                if item["id"] in catalog:
+                    results.setdefault(item["id"], item)
+            return list(results.values())
+        except (TypeError, ValueError, KeyError) as exc:
+            raise failed("search_shapes", "官方素材返回格式无效") from exc
+
+    async def drawing_shapes(self, query: str, limit: int = 8) -> tuple[list[dict], bool]:
+        # A service instance is tied to one pinned upstream installation.
+        key = query, limit
+        if key in self._drawing_search:
+            self._drawing_search.move_to_end(key)
+            return self._drawing_search[key], True
+        results = await self.official_search(query, limit=limit)
+        self._drawing_search[key] = results
+        if len(self._drawing_search) > 128:
+            self._drawing_search.popitem(last=False)
+        return results, False
+
+    async def search(self, q: str, library: str, favorite: bool, offset: int, limit: int) -> dict:
         favorites = set(self.preferences().get("favorites", []))
-        query = unicodedata.normalize("NFKC", q).lower().strip()
-        terms = query.split()
-        catalog = bundled_shapes()
-        eligible = [
-            item for item in [*self._personal().values(), *catalog.values()]
+        query = unicodedata.normalize("NFKC", q).strip()
+        personal = self._personal().values()
+        if query:
+            # Personal objects live in Studio; official search orders all built-in results.
+            device = alias_lookup().get(_key(query))
+            target = self._catalog().get(query.removeprefix("mxgraph."))
+            keyword = device.replace("_", " ") if device else query
+            if target:
+                keyword = self.official_keyword(target["id"])
+            elif device and library in {"", "network", "cisco"} and re.search(r"[\u3400-\u9fff]", query):
+                defaults = theme_catalog()["cisco"]["devices"]
+                hint = defaults.get(device) or defaults.get(device_aliases()[device]["kind"])
+                if hint:
+                    keyword = self.official_keyword(hint)
+            official = await self.official_search(keyword)
+            if target:
+                official = [item for item in official if item["id"] == target["id"]]
+            personal = [item for item in personal if query.casefold() in item["name"].casefold()
+                        or query.casefold() == item["id"].casefold()]
+        else:
+            official = self._catalog().values() if library != "personal" else ()
+        rows = [
+            {key: item[key] for key in ("id", "name", "category", "library", "assetType",
+             "defaultWidth", "defaultHeight", "verified", "nameZh") if key in item} |
+            {"favorite": item["id"] in favorites, "usable": item.get("usable", True)}
+            for item in [*personal, *official]
             if (not library or library in {item["library"], item["category"]})
             and (not favorite or item["id"] in favorites)
         ]
-        ranking = {}
-        if self.official_search and terms:
-            ids = [item["id"] for item in eligible if item["id"] in catalog]
-            if ids:
-                try:
-                    hits = self.official_search(q, None if len(ids) == len(catalog) else ids)
-                    ranking = {id_: index for index, id_ in enumerate(hits)}
-                except ApiException as exc:
-                    logger.warning("official shape search unavailable, serving local results (%s)", exc.code)
-        rows = []
-        relevance = {}
-        for item in eligible:
-            tags = [item["id"], item["name"], item.get("nameZh", ""), item.get("searchTags", ""),
-                    *item.get("aliases", []), *item.get("deviceTypes", [])]
-            for device in item.get("deviceTypes", []):
-                tags.extend(device_aliases().get(device, {}).get("aliases", []))
-            searchable = unicodedata.normalize("NFKC", " ".join(tags)).lower()
-            exact_terms = all(term in searchable for term in terms)
-            if exact_terms or item["id"] in ranking:
-                rows.append({key: item[key] for key in ("id", "name", "category", "library", "assetType",
-                            "defaultWidth", "defaultHeight", "verified", "nameZh") if key in item} | {
-                    "favorite": item["id"] in favorites, "usable": item.get("usable", True),
-                })
-                if ranking:
-                    exact_name = any(unicodedata.normalize("NFKC", tag).lower() == query for tag in tags[:3])
-                    relevance[item["id"]] = (not exact_name, not exact_terms, ranking.get(item["id"], len(ranking)))
-        rows.sort(key=lambda row: (not row["favorite"], row["library"] != "personal", row["verified"] is False,
-                                   relevance.get(row["id"], ()), row["id"]))
         return {"items": rows[offset:offset + limit], "total": len(rows), "catalogVersion": catalog_version()}
 
     def set_preferences(self, changes: dict) -> dict:
@@ -312,7 +388,7 @@ class MaterialService:
             from app.importer.xml_parser import normalize_to_uncompressed
 
             normalized, _ = normalize_to_uncompressed(data, max_cells=5000, max_bytes=LIBRARY_MAX_BYTES)
-            records = [_model_record(normalized.decode("utf-8"), name, selected=cell_id)]
+            records = [_model_record(normalized.decode("utf-8"), name, self._catalog(), selected=cell_id)]
         else:
             root = _parse_xml(data, LIBRARY_MAX_BYTES)
             if root.tag != "mxlibrary":
@@ -338,7 +414,7 @@ class MaterialService:
                     if not xml.lstrip().startswith("<"):
                         xml = decompress_diagram_content(xml, max_decompressed_bytes=LIBRARY_MAX_BYTES)
                     expanded += len(xml.encode())
-                    records.append(_model_record(xml, title))
+                    records.append(_model_record(xml, title, self._catalog()))
                 else:
                     _invalid("素材项需要内嵌 SVG 或 mxGraphModel")
                 if expanded > LIBRARY_MAX_BYTES:
@@ -352,11 +428,3 @@ class MaterialService:
                 conn.execute("INSERT OR IGNORE INTO personal_materials (id, material) VALUES (?, ?)",
                              (item["id"], json.dumps(item, ensure_ascii=False)))
         return records
-
-    def renderer_context(self, doc: GraphDocument) -> dict:
-        preferences = self.preferences().get("mappings", {})
-        personal_ids = {shape for shape in preferences.values() if shape.startswith("personal.")}
-        personal_ids.update(value for node in doc.nodes for value in (node.style.get("shapeId"),)
-                            if isinstance(value, str) and value.startswith("personal."))
-        personal = {id_: item for id_, item in self._personal().items() if id_ in personal_ids} if personal_ids else {}
-        return {"preferences": preferences, "personalShapes": personal}

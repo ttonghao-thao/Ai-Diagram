@@ -1,8 +1,8 @@
 """Pydantic v2 models for GraphDocument v1.
 
 The authoritative field contract is ``contracts/graph.schema.json``; these
-models mirror it (additionalProperties=forbid, same enums, same limits) so the
-future FastAPI layer and the TypeScript renderer stay in sync.
+models mirror it (additionalProperties=forbid, same enums, same limits) for
+FastAPI requests and stored Graph snapshots.
 """
 from __future__ import annotations
 
@@ -88,6 +88,7 @@ class GraphEdge(BaseModel):
     label: Optional[str] = Field(default=None, max_length=500)
     sourcePort: Optional[str] = Field(default=None, max_length=100)
     targetPort: Optional[str] = Field(default=None, max_length=100)
+    bandwidth: Optional[str] = Field(default=None, max_length=100)
     waypoints: Optional[List[Point]] = None
     style: StyleMap = Field(default_factory=dict)
 
@@ -155,6 +156,7 @@ class LayoutSpec(BaseModel):
     preserveManualPositions: bool
     constraints: Optional[List[LayoutConstraint]] = Field(default=None, max_length=100)
     centerNodeId: Optional[GraphId] = None
+    templateId: Optional[Literal["network-hierarchy", "fanout", "radial", "dual-core", "three-sites", "iptv"]] = None
 
 
 class Appearance(BaseModel):

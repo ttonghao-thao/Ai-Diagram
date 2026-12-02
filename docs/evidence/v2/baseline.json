@@ -1,0 +1,2103 @@
+{
+  "scope": "worktree with the official engine migration before V2.0 optimization",
+  "commit": "7446f5c3b12f9d1d7ac74ef54c0a4d9939302774",
+  "settings": {
+    "model": "qwen3.5:2b",
+    "ollamaModelId": "0689d44085e0",
+    "responseFormat": "json_schema",
+    "reasoningEffort": "none",
+    "temperature": 0,
+    "mcp": [
+      "1.13.1",
+      "1.11.0"
+    ],
+    "repetitionsPerBatch": 1
+  },
+  "inputHashes": {
+    "v1_2_natural_language.json": "562307e211ea0db5edca1209656e4d514869a48a6de59519e2224fc79b00afe7",
+    "v1_3_natural_language_complex.json": "bf7b712f17b9466ada10d816bb1c72095b922b531a46a596215a87c331d6dc60"
+  },
+  "original": {
+    "base": {
+      "model": "qwen3.5:2b",
+      "caseFile": "v1_2_natural_language.json",
+      "cases": [
+        {
+          "id": "L01",
+          "schemaValid": true,
+          "semanticValid": true,
+          "rendered": true,
+          "requiresConfirmation": false,
+          "drawRequestId": "a81d6886d5734b4d8271d5e686ff16ca",
+          "matchedShapes": 2,
+          "renderedNodes": 2,
+          "qualityWarnings": 0,
+          "nodes": [
+            2,
+            0,
+            1
+          ],
+          "edges": [
+            1,
+            0,
+            1
+          ],
+          "unrequestedPhysicalEdges": 0,
+          "durationMs": 7742
+        },
+        {
+          "id": "L02",
+          "schemaValid": true,
+          "semanticValid": true,
+          "rendered": false,
+          "requiresConfirmation": true,
+          "errors": [],
+          "nodes": [
+            1,
+            3,
+            3
+          ],
+          "edges": [
+            0,
+            5,
+            3
+          ],
+          "unrequestedPhysicalEdges": 5,
+          "durationMs": 29953
+        },
+        {
+          "id": "L03",
+          "schemaValid": true,
+          "semanticValid": true,
+          "rendered": false,
+          "requiresConfirmation": true,
+          "errors": [],
+          "nodes": [
+            0,
+            3,
+            4
+          ],
+          "edges": [
+            1,
+            1,
+            2
+          ],
+          "unrequestedPhysicalEdges": 1,
+          "durationMs": 14755
+        },
+        {
+          "id": "L04",
+          "schemaValid": true,
+          "semanticValid": true,
+          "rendered": true,
+          "requiresConfirmation": false,
+          "drawRequestId": "282e810dc14e4aaab755c04350d23aed",
+          "matchedShapes": 3,
+          "renderedNodes": 3,
+          "qualityWarnings": 0,
+          "nodes": [
+            3,
+            0,
+            0
+          ],
+          "edges": [
+            2,
+            0,
+            0
+          ],
+          "unrequestedPhysicalEdges": 0,
+          "durationMs": 19413
+        },
+        {
+          "id": "L05",
+          "schemaValid": true,
+          "semanticValid": true,
+          "rendered": true,
+          "requiresConfirmation": false,
+          "drawRequestId": "8db5bd83f9624f47af7736d9b17ee889",
+          "matchedShapes": 4,
+          "renderedNodes": 4,
+          "qualityWarnings": 0,
+          "nodes": [
+            4,
+            0,
+            0
+          ],
+          "edges": [
+            3,
+            0,
+            0
+          ],
+          "unrequestedPhysicalEdges": 0,
+          "durationMs": 20614
+        },
+        {
+          "id": "L06",
+          "schemaValid": true,
+          "semanticValid": true,
+          "rendered": true,
+          "requiresConfirmation": false,
+          "drawRequestId": "94ed6eed01244e2b9e91ec5f89ed3135",
+          "matchedShapes": 3,
+          "renderedNodes": 3,
+          "qualityWarnings": 0,
+          "nodes": [
+            3,
+            0,
+            0
+          ],
+          "edges": [
+            2,
+            0,
+            0
+          ],
+          "unrequestedPhysicalEdges": 0,
+          "durationMs": 16695
+        },
+        {
+          "id": "L07",
+          "schemaValid": true,
+          "semanticValid": true,
+          "rendered": false,
+          "requiresConfirmation": true,
+          "errors": [],
+          "nodes": [
+            3,
+            0,
+            0
+          ],
+          "edges": [
+            2,
+            0,
+            0
+          ],
+          "unrequestedPhysicalEdges": 0,
+          "durationMs": 17611
+        },
+        {
+          "id": "L08",
+          "schemaValid": true,
+          "semanticValid": true,
+          "rendered": true,
+          "requiresConfirmation": false,
+          "drawRequestId": "4b23f403119640789c4529a4a50a7208",
+          "matchedShapes": 0,
+          "renderedNodes": 3,
+          "qualityWarnings": 3,
+          "nodes": [
+            3,
+            0,
+            0
+          ],
+          "edges": [
+            2,
+            0,
+            0
+          ],
+          "unrequestedPhysicalEdges": 0,
+          "durationMs": 11255
+        },
+        {
+          "id": "L09",
+          "schemaValid": true,
+          "semanticValid": true,
+          "rendered": false,
+          "requiresConfirmation": true,
+          "errors": [],
+          "nodes": [
+            2,
+            2,
+            2
+          ],
+          "edges": [
+            2,
+            0,
+            0
+          ],
+          "unrequestedPhysicalEdges": 0,
+          "durationMs": 14092
+        },
+        {
+          "id": "L10",
+          "schemaValid": false,
+          "semanticValid": false,
+          "rendered": false,
+          "error": "LLM_UNAVAILABLE",
+          "nodes": [
+            0,
+            0,
+            2
+          ],
+          "edges": [
+            0,
+            0,
+            1
+          ],
+          "unrequestedPhysicalEdges": 0,
+          "durationMs": 60016
+        },
+        {
+          "id": "L11",
+          "schemaValid": true,
+          "semanticValid": true,
+          "rendered": true,
+          "requiresConfirmation": false,
+          "drawRequestId": "740440505e2a4d6bb4f4e81a023dc743",
+          "matchedShapes": 3,
+          "renderedNodes": 3,
+          "qualityWarnings": 0,
+          "nodes": [
+            3,
+            0,
+            0
+          ],
+          "edges": [
+            2,
+            0,
+            0
+          ],
+          "unrequestedPhysicalEdges": 0,
+          "durationMs": 18775
+        },
+        {
+          "id": "L12",
+          "schemaValid": true,
+          "semanticValid": true,
+          "rendered": true,
+          "requiresConfirmation": false,
+          "drawRequestId": "acafe659ac3e462ab9bf7cf04b8bd09f",
+          "matchedShapes": 3,
+          "renderedNodes": 3,
+          "qualityWarnings": 0,
+          "nodes": [
+            1,
+            2,
+            2
+          ],
+          "edges": [
+            2,
+            0,
+            0
+          ],
+          "unrequestedPhysicalEdges": 0,
+          "durationMs": 14291
+        },
+        {
+          "id": "L13",
+          "schemaValid": true,
+          "semanticValid": true,
+          "rendered": true,
+          "requiresConfirmation": false,
+          "drawRequestId": "bf0197c40b6441b6ac97259f1c0b830c",
+          "matchedShapes": 3,
+          "renderedNodes": 3,
+          "qualityWarnings": 0,
+          "nodes": [
+            2,
+            1,
+            1
+          ],
+          "edges": [
+            2,
+            0,
+            0
+          ],
+          "unrequestedPhysicalEdges": 0,
+          "durationMs": 19302
+        },
+        {
+          "id": "L14",
+          "schemaValid": true,
+          "semanticValid": true,
+          "rendered": true,
+          "requiresConfirmation": false,
+          "drawRequestId": "c150be80516849eba894a39177fb8a2b",
+          "matchedShapes": 3,
+          "renderedNodes": 3,
+          "qualityWarnings": 0,
+          "nodes": [
+            3,
+            0,
+            0
+          ],
+          "edges": [
+            0,
+            2,
+            0
+          ],
+          "unrequestedPhysicalEdges": 0,
+          "durationMs": 18023
+        },
+        {
+          "id": "L15",
+          "schemaValid": true,
+          "semanticValid": true,
+          "rendered": false,
+          "requiresConfirmation": true,
+          "errors": [],
+          "nodes": [
+            2,
+            0,
+            0
+          ],
+          "edges": [
+            1,
+            0,
+            0
+          ],
+          "unrequestedPhysicalEdges": 0,
+          "durationMs": 13743
+        },
+        {
+          "id": "L16",
+          "schemaValid": true,
+          "semanticValid": true,
+          "rendered": false,
+          "requiresConfirmation": true,
+          "errors": [],
+          "nodes": [
+            1,
+            2,
+            2
+          ],
+          "edges": [
+            0,
+            2,
+            2
+          ],
+          "unrequestedPhysicalEdges": 2,
+          "durationMs": 18799
+        },
+        {
+          "id": "L17",
+          "schemaValid": true,
+          "semanticValid": true,
+          "rendered": false,
+          "requiresConfirmation": true,
+          "errors": [],
+          "nodes": [
+            2,
+            1,
+            1
+          ],
+          "edges": [
+            0,
+            3,
+            1
+          ],
+          "unrequestedPhysicalEdges": 2,
+          "durationMs": 20610
+        },
+        {
+          "id": "L18",
+          "schemaValid": true,
+          "semanticValid": true,
+          "rendered": true,
+          "requiresConfirmation": false,
+          "drawRequestId": "60a42f3716db4fb7b9806904b80e5b8c",
+          "matchedShapes": 2,
+          "renderedNodes": 2,
+          "qualityWarnings": 0,
+          "nodes": [
+            2,
+            0,
+            0
+          ],
+          "edges": [
+            1,
+            0,
+            0
+          ],
+          "unrequestedPhysicalEdges": 0,
+          "durationMs": 13263
+        },
+        {
+          "id": "L19",
+          "schemaValid": true,
+          "semanticValid": true,
+          "rendered": false,
+          "requiresConfirmation": true,
+          "errors": [],
+          "nodes": [
+            2,
+            3,
+            1
+          ],
+          "edges": [
+            1,
+            6,
+            1
+          ],
+          "unrequestedPhysicalEdges": 3,
+          "durationMs": 32426
+        },
+        {
+          "id": "L20",
+          "schemaValid": true,
+          "semanticValid": true,
+          "rendered": false,
+          "requiresConfirmation": true,
+          "errors": [],
+          "nodes": [
+            3,
+            0,
+            0
+          ],
+          "edges": [
+            2,
+            0,
+            0
+          ],
+          "unrequestedPhysicalEdges": 0,
+          "durationMs": 18026
+        },
+        {
+          "id": "L21",
+          "schemaValid": true,
+          "semanticValid": true,
+          "rendered": false,
+          "requiresConfirmation": true,
+          "errors": [],
+          "nodes": [
+            0,
+            2,
+            2
+          ],
+          "edges": [
+            0,
+            1,
+            1
+          ],
+          "unrequestedPhysicalEdges": 1,
+          "durationMs": 10771
+        },
+        {
+          "id": "L22",
+          "schemaValid": true,
+          "semanticValid": true,
+          "rendered": true,
+          "requiresConfirmation": false,
+          "drawRequestId": "c1c70c373ea241e69e4aa96969cf014a",
+          "matchedShapes": 3,
+          "renderedNodes": 3,
+          "qualityWarnings": 0,
+          "nodes": [
+            3,
+            0,
+            0
+          ],
+          "edges": [
+            0,
+            2,
+            2
+          ],
+          "unrequestedPhysicalEdges": 0,
+          "durationMs": 9394
+        },
+        {
+          "id": "L23",
+          "schemaValid": true,
+          "semanticValid": true,
+          "rendered": true,
+          "requiresConfirmation": false,
+          "drawRequestId": "a990adf4e4614a68b78b97f912b76b32",
+          "matchedShapes": 3,
+          "renderedNodes": 3,
+          "qualityWarnings": 0,
+          "nodes": [
+            3,
+            0,
+            0
+          ],
+          "edges": [
+            1,
+            1,
+            1
+          ],
+          "unrequestedPhysicalEdges": 0,
+          "durationMs": 10103
+        },
+        {
+          "id": "L24",
+          "schemaValid": true,
+          "semanticValid": true,
+          "rendered": true,
+          "requiresConfirmation": false,
+          "drawRequestId": "7bb0c1b2532c42a2ada8cd766ed9588e",
+          "matchedShapes": 4,
+          "renderedNodes": 4,
+          "qualityWarnings": 0,
+          "nodes": [
+            3,
+            1,
+            0
+          ],
+          "edges": [
+            0,
+            3,
+            2
+          ],
+          "unrequestedPhysicalEdges": 0,
+          "durationMs": 18533
+        },
+        {
+          "id": "L25",
+          "schemaValid": true,
+          "semanticValid": true,
+          "rendered": true,
+          "requiresConfirmation": false,
+          "drawRequestId": "7705cca078dc49e4aae857eef15915df",
+          "matchedShapes": 3,
+          "renderedNodes": 3,
+          "qualityWarnings": 0,
+          "nodes": [
+            2,
+            1,
+            1
+          ],
+          "edges": [
+            2,
+            0,
+            0
+          ],
+          "unrequestedPhysicalEdges": 0,
+          "durationMs": 10729
+        },
+        {
+          "id": "L26",
+          "schemaValid": true,
+          "semanticValid": true,
+          "rendered": true,
+          "requiresConfirmation": false,
+          "drawRequestId": "fd37ff2c8bfd4c0088ad490316d42186",
+          "matchedShapes": 2,
+          "renderedNodes": 2,
+          "qualityWarnings": 0,
+          "nodes": [
+            2,
+            0,
+            0
+          ],
+          "edges": [
+            1,
+            0,
+            0
+          ],
+          "unrequestedPhysicalEdges": 0,
+          "durationMs": 7713
+        },
+        {
+          "id": "L27",
+          "schemaValid": true,
+          "semanticValid": true,
+          "rendered": true,
+          "requiresConfirmation": false,
+          "drawRequestId": "50997955f07b40bda9507f02571f87bb",
+          "matchedShapes": 2,
+          "renderedNodes": 2,
+          "qualityWarnings": 0,
+          "nodes": [
+            0,
+            2,
+            2
+          ],
+          "edges": [
+            1,
+            0,
+            0
+          ],
+          "unrequestedPhysicalEdges": 0,
+          "durationMs": 41162
+        },
+        {
+          "id": "L28",
+          "schemaValid": true,
+          "semanticValid": true,
+          "rendered": false,
+          "requiresConfirmation": true,
+          "errors": [],
+          "nodes": [
+            2,
+            0,
+            0
+          ],
+          "edges": [
+            0,
+            1,
+            0
+          ],
+          "unrequestedPhysicalEdges": 0,
+          "durationMs": 23975
+        },
+        {
+          "id": "L29",
+          "schemaValid": true,
+          "semanticValid": true,
+          "rendered": true,
+          "requiresConfirmation": false,
+          "drawRequestId": "44f813a0e62a4ad783d1bf5224a8b63f",
+          "matchedShapes": 3,
+          "renderedNodes": 3,
+          "qualityWarnings": 0,
+          "nodes": [
+            0,
+            3,
+            4
+          ],
+          "edges": [
+            1,
+            1,
+            2
+          ],
+          "unrequestedPhysicalEdges": 0,
+          "durationMs": 45673
+        },
+        {
+          "id": "L30",
+          "schemaValid": true,
+          "semanticValid": true,
+          "rendered": true,
+          "requiresConfirmation": false,
+          "drawRequestId": "7541b3fad4ed4bd194b468551019a772",
+          "matchedShapes": 3,
+          "renderedNodes": 3,
+          "qualityWarnings": 0,
+          "nodes": [
+            2,
+            1,
+            1
+          ],
+          "edges": [
+            1,
+            1,
+            1
+          ],
+          "unrequestedPhysicalEdges": 0,
+          "durationMs": 8923
+        }
+      ],
+      "total": 30,
+      "schemaValid": 29,
+      "semanticValid": 29,
+      "rendered": 18,
+      "nodes": {
+        "precision": 0.686046511627907,
+        "recall": 0.6704545454545454,
+        "f1": 0.6781609195402298,
+        "correct": 59,
+        "extra": 27,
+        "missing": 29
+      },
+      "edges": {
+        "precision": 0.532258064516129,
+        "recall": 0.6226415094339622,
+        "f1": 0.5739130434782609,
+        "correct": 33,
+        "extra": 29,
+        "missing": 20
+      },
+      "unrequestedPhysicalEdges": 14,
+      "matchedShapes": 49,
+      "renderedNodes": 52,
+      "patches": [
+        {
+          "id": "M01",
+          "pass": true,
+          "patchRequestId": "e7bffe13baff4e3aad5448e1c0f9c81d",
+          "saved": true,
+          "durationMs": 2531
+        },
+        {
+          "id": "M02",
+          "pass": true,
+          "patchRequestId": "d119bfe58cdd4be9a612342a36355918",
+          "saved": true,
+          "durationMs": 5659
+        },
+        {
+          "id": "M03",
+          "pass": false,
+          "patchRequestId": "91c3f191f1d445f3b8d061bb8e795879",
+          "error": "SCHEMA_INVALID",
+          "durationMs": 4762
+        }
+      ]
+    },
+    "complex": {
+      "model": "qwen3.5:2b",
+      "caseFile": "v1_3_natural_language_complex.json",
+      "cases": [
+        {
+          "id": "V13-L01",
+          "schemaValid": true,
+          "semanticValid": true,
+          "rendered": false,
+          "requiresConfirmation": true,
+          "errors": [],
+          "nodes": [
+            5,
+            0,
+            3
+          ],
+          "edges": [
+            4,
+            0,
+            4
+          ],
+          "unrequestedPhysicalEdges": 0,
+          "durationMs": 60269
+        },
+        {
+          "id": "V13-L02",
+          "schemaValid": true,
+          "semanticValid": true,
+          "rendered": false,
+          "requiresConfirmation": true,
+          "errors": [],
+          "nodes": [
+            1,
+            4,
+            4
+          ],
+          "edges": [
+            2,
+            2,
+            0
+          ],
+          "unrequestedPhysicalEdges": 0,
+          "durationMs": 36129
+        }
+      ],
+      "total": 2,
+      "schemaValid": 2,
+      "semanticValid": 2,
+      "rendered": 0,
+      "nodes": {
+        "precision": 0.6,
+        "recall": 0.46153846153846156,
+        "f1": 0.5217391304347826,
+        "correct": 6,
+        "extra": 4,
+        "missing": 7
+      },
+      "edges": {
+        "precision": 0.75,
+        "recall": 0.6,
+        "f1": 0.6666666666666666,
+        "correct": 6,
+        "extra": 2,
+        "missing": 4
+      },
+      "unrequestedPhysicalEdges": 0,
+      "matchedShapes": 0,
+      "renderedNodes": 0,
+      "patches": []
+    }
+  },
+  "replay": {
+    "base": {
+      "model": "qwen3.5:2b",
+      "caseFile": "v1_2_natural_language.json",
+      "cases": [
+        {
+          "id": "L01",
+          "schemaValid": true,
+          "semanticValid": true,
+          "rendered": true,
+          "requiresConfirmation": false,
+          "drawRequestId": "b419d594b4f847dba4066a324e82a81d",
+          "matchedShapes": 2,
+          "renderedNodes": 2,
+          "qualityWarnings": 0,
+          "nodes": [
+            2,
+            0,
+            1
+          ],
+          "edges": [
+            1,
+            0,
+            1
+          ],
+          "unrequestedPhysicalEdges": 0,
+          "durationMs": 10435
+        },
+        {
+          "id": "L02",
+          "schemaValid": true,
+          "semanticValid": true,
+          "rendered": false,
+          "requiresConfirmation": true,
+          "errors": [],
+          "nodes": [
+            1,
+            3,
+            3
+          ],
+          "edges": [
+            0,
+            3,
+            3
+          ],
+          "unrequestedPhysicalEdges": 3,
+          "durationMs": 21063
+        },
+        {
+          "id": "L03",
+          "schemaValid": true,
+          "semanticValid": true,
+          "rendered": false,
+          "requiresConfirmation": true,
+          "errors": [],
+          "nodes": [
+            0,
+            3,
+            4
+          ],
+          "edges": [
+            1,
+            1,
+            2
+          ],
+          "unrequestedPhysicalEdges": 1,
+          "durationMs": 13850
+        },
+        {
+          "id": "L04",
+          "schemaValid": true,
+          "semanticValid": true,
+          "rendered": true,
+          "requiresConfirmation": false,
+          "drawRequestId": "93cc7a838a2d47afa751341675225546",
+          "matchedShapes": 3,
+          "renderedNodes": 3,
+          "qualityWarnings": 0,
+          "nodes": [
+            3,
+            0,
+            0
+          ],
+          "edges": [
+            2,
+            0,
+            0
+          ],
+          "unrequestedPhysicalEdges": 0,
+          "durationMs": 15432
+        },
+        {
+          "id": "L05",
+          "schemaValid": true,
+          "semanticValid": true,
+          "rendered": true,
+          "requiresConfirmation": false,
+          "drawRequestId": "e31d5081671949bf96ac4f2b26eb90ba",
+          "matchedShapes": 4,
+          "renderedNodes": 4,
+          "qualityWarnings": 0,
+          "nodes": [
+            4,
+            0,
+            0
+          ],
+          "edges": [
+            3,
+            0,
+            0
+          ],
+          "unrequestedPhysicalEdges": 0,
+          "durationMs": 19189
+        },
+        {
+          "id": "L06",
+          "schemaValid": true,
+          "semanticValid": true,
+          "rendered": true,
+          "requiresConfirmation": false,
+          "drawRequestId": "58d23c33cedc4c4cac68dc085b542505",
+          "matchedShapes": 3,
+          "renderedNodes": 3,
+          "qualityWarnings": 0,
+          "nodes": [
+            3,
+            0,
+            0
+          ],
+          "edges": [
+            2,
+            0,
+            0
+          ],
+          "unrequestedPhysicalEdges": 0,
+          "durationMs": 14550
+        },
+        {
+          "id": "L07",
+          "schemaValid": true,
+          "semanticValid": true,
+          "rendered": true,
+          "requiresConfirmation": false,
+          "drawRequestId": "206903873e1f47e192acddb3a07a76a2",
+          "matchedShapes": 3,
+          "renderedNodes": 3,
+          "qualityWarnings": 0,
+          "nodes": [
+            3,
+            0,
+            0
+          ],
+          "edges": [
+            2,
+            0,
+            0
+          ],
+          "unrequestedPhysicalEdges": 0,
+          "durationMs": 14851
+        },
+        {
+          "id": "L08",
+          "schemaValid": true,
+          "semanticValid": true,
+          "rendered": true,
+          "requiresConfirmation": false,
+          "drawRequestId": "3d5bb86c77a64743b1b7d188e2fe26fe",
+          "matchedShapes": 0,
+          "renderedNodes": 3,
+          "qualityWarnings": 3,
+          "nodes": [
+            3,
+            0,
+            0
+          ],
+          "edges": [
+            2,
+            0,
+            0
+          ],
+          "unrequestedPhysicalEdges": 0,
+          "durationMs": 11013
+        },
+        {
+          "id": "L09",
+          "schemaValid": true,
+          "semanticValid": true,
+          "rendered": true,
+          "requiresConfirmation": false,
+          "drawRequestId": "6dc2f9d959994b06a571d1fa9cc31b62",
+          "matchedShapes": 3,
+          "renderedNodes": 4,
+          "qualityWarnings": 0,
+          "nodes": [
+            2,
+            2,
+            2
+          ],
+          "edges": [
+            2,
+            0,
+            0
+          ],
+          "unrequestedPhysicalEdges": 0,
+          "durationMs": 11283
+        },
+        {
+          "id": "L10",
+          "schemaValid": true,
+          "semanticValid": true,
+          "rendered": true,
+          "requiresConfirmation": false,
+          "drawRequestId": "29acd12188bb40ac95e2b10957e85346",
+          "matchedShapes": 2,
+          "renderedNodes": 2,
+          "qualityWarnings": 0,
+          "nodes": [
+            2,
+            0,
+            0
+          ],
+          "edges": [
+            1,
+            0,
+            0
+          ],
+          "unrequestedPhysicalEdges": 0,
+          "durationMs": 7284
+        },
+        {
+          "id": "L11",
+          "schemaValid": true,
+          "semanticValid": true,
+          "rendered": true,
+          "requiresConfirmation": false,
+          "drawRequestId": "9441ced0240a4526b9fe95768f8168ba",
+          "matchedShapes": 3,
+          "renderedNodes": 3,
+          "qualityWarnings": 0,
+          "nodes": [
+            3,
+            0,
+            0
+          ],
+          "edges": [
+            2,
+            0,
+            0
+          ],
+          "unrequestedPhysicalEdges": 0,
+          "durationMs": 15560
+        },
+        {
+          "id": "L12",
+          "schemaValid": true,
+          "semanticValid": true,
+          "rendered": true,
+          "requiresConfirmation": false,
+          "drawRequestId": "282caa714eb24da7884c89db748c1b29",
+          "matchedShapes": 3,
+          "renderedNodes": 3,
+          "qualityWarnings": 0,
+          "nodes": [
+            1,
+            2,
+            2
+          ],
+          "edges": [
+            2,
+            0,
+            0
+          ],
+          "unrequestedPhysicalEdges": 0,
+          "durationMs": 14648
+        },
+        {
+          "id": "L13",
+          "schemaValid": true,
+          "semanticValid": true,
+          "rendered": true,
+          "requiresConfirmation": false,
+          "drawRequestId": "5499eaaaf1674f409a6dde25b23788bc",
+          "matchedShapes": 3,
+          "renderedNodes": 3,
+          "qualityWarnings": 0,
+          "nodes": [
+            2,
+            1,
+            1
+          ],
+          "edges": [
+            2,
+            0,
+            0
+          ],
+          "unrequestedPhysicalEdges": 0,
+          "durationMs": 15354
+        },
+        {
+          "id": "L14",
+          "schemaValid": true,
+          "semanticValid": true,
+          "rendered": true,
+          "requiresConfirmation": false,
+          "drawRequestId": "52da25265afc41acbb6ac10a23f5d758",
+          "matchedShapes": 3,
+          "renderedNodes": 3,
+          "qualityWarnings": 0,
+          "nodes": [
+            3,
+            0,
+            0
+          ],
+          "edges": [
+            0,
+            2,
+            0
+          ],
+          "unrequestedPhysicalEdges": 0,
+          "durationMs": 16620
+        },
+        {
+          "id": "L15",
+          "schemaValid": true,
+          "semanticValid": true,
+          "rendered": false,
+          "requiresConfirmation": true,
+          "errors": [],
+          "nodes": [
+            1,
+            1,
+            1
+          ],
+          "edges": [
+            1,
+            0,
+            0
+          ],
+          "unrequestedPhysicalEdges": 0,
+          "durationMs": 13979
+        },
+        {
+          "id": "L16",
+          "schemaValid": true,
+          "semanticValid": true,
+          "rendered": true,
+          "requiresConfirmation": false,
+          "drawRequestId": "ac8606e280da48a582ba9465fc519fa4",
+          "matchedShapes": 3,
+          "renderedNodes": 3,
+          "qualityWarnings": 0,
+          "nodes": [
+            3,
+            0,
+            0
+          ],
+          "edges": [
+            2,
+            0,
+            0
+          ],
+          "unrequestedPhysicalEdges": 0,
+          "durationMs": 17340
+        },
+        {
+          "id": "L17",
+          "schemaValid": true,
+          "semanticValid": true,
+          "rendered": false,
+          "requiresConfirmation": true,
+          "errors": [],
+          "nodes": [
+            2,
+            1,
+            1
+          ],
+          "edges": [
+            0,
+            3,
+            1
+          ],
+          "unrequestedPhysicalEdges": 2,
+          "durationMs": 31145
+        },
+        {
+          "id": "L18",
+          "schemaValid": true,
+          "semanticValid": true,
+          "rendered": true,
+          "requiresConfirmation": false,
+          "drawRequestId": "8d5895d69cec440aab118b2d09940891",
+          "matchedShapes": 2,
+          "renderedNodes": 2,
+          "qualityWarnings": 0,
+          "nodes": [
+            2,
+            0,
+            0
+          ],
+          "edges": [
+            1,
+            0,
+            0
+          ],
+          "unrequestedPhysicalEdges": 0,
+          "durationMs": 10871
+        },
+        {
+          "id": "L19",
+          "schemaValid": true,
+          "semanticValid": true,
+          "rendered": false,
+          "requiresConfirmation": true,
+          "errors": [],
+          "nodes": [
+            0,
+            5,
+            3
+          ],
+          "edges": [
+            1,
+            3,
+            1
+          ],
+          "unrequestedPhysicalEdges": 3,
+          "durationMs": 21126
+        },
+        {
+          "id": "L20",
+          "schemaValid": true,
+          "semanticValid": true,
+          "rendered": false,
+          "requiresConfirmation": true,
+          "errors": [],
+          "nodes": [
+            3,
+            0,
+            0
+          ],
+          "edges": [
+            2,
+            0,
+            0
+          ],
+          "unrequestedPhysicalEdges": 0,
+          "durationMs": 15069
+        },
+        {
+          "id": "L21",
+          "schemaValid": true,
+          "semanticValid": true,
+          "rendered": false,
+          "requiresConfirmation": true,
+          "errors": [],
+          "nodes": [
+            0,
+            2,
+            2
+          ],
+          "edges": [
+            0,
+            1,
+            1
+          ],
+          "unrequestedPhysicalEdges": 1,
+          "durationMs": 10573
+        },
+        {
+          "id": "L22",
+          "schemaValid": true,
+          "semanticValid": true,
+          "rendered": true,
+          "requiresConfirmation": false,
+          "drawRequestId": "f1ec64d3172e4e8bada2992873f8d61f",
+          "matchedShapes": 3,
+          "renderedNodes": 3,
+          "qualityWarnings": 0,
+          "nodes": [
+            3,
+            0,
+            0
+          ],
+          "edges": [
+            0,
+            2,
+            2
+          ],
+          "unrequestedPhysicalEdges": 0,
+          "durationMs": 8911
+        },
+        {
+          "id": "L23",
+          "schemaValid": true,
+          "semanticValid": true,
+          "rendered": true,
+          "requiresConfirmation": false,
+          "drawRequestId": "71a6eced22fb4347b644cf58efb7f45e",
+          "matchedShapes": 3,
+          "renderedNodes": 3,
+          "qualityWarnings": 0,
+          "nodes": [
+            3,
+            0,
+            0
+          ],
+          "edges": [
+            1,
+            1,
+            1
+          ],
+          "unrequestedPhysicalEdges": 0,
+          "durationMs": 9800
+        },
+        {
+          "id": "L24",
+          "schemaValid": true,
+          "semanticValid": true,
+          "rendered": true,
+          "requiresConfirmation": false,
+          "drawRequestId": "39dcf553c7f6419188c42d5045ed2e4d",
+          "matchedShapes": 3,
+          "renderedNodes": 3,
+          "qualityWarnings": 0,
+          "nodes": [
+            0,
+            3,
+            3
+          ],
+          "edges": [
+            0,
+            2,
+            2
+          ],
+          "unrequestedPhysicalEdges": 0,
+          "durationMs": 34194
+        },
+        {
+          "id": "L25",
+          "schemaValid": true,
+          "semanticValid": true,
+          "rendered": true,
+          "requiresConfirmation": false,
+          "drawRequestId": "86e37d95a5ad4757869ad73b5b1e4a7d",
+          "matchedShapes": 3,
+          "renderedNodes": 3,
+          "qualityWarnings": 0,
+          "nodes": [
+            0,
+            3,
+            3
+          ],
+          "edges": [
+            2,
+            0,
+            0
+          ],
+          "unrequestedPhysicalEdges": 0,
+          "durationMs": 10929
+        },
+        {
+          "id": "L26",
+          "schemaValid": true,
+          "semanticValid": true,
+          "rendered": true,
+          "requiresConfirmation": false,
+          "drawRequestId": "1806091d76e84e3ebdec18cded4c7e89",
+          "matchedShapes": 2,
+          "renderedNodes": 2,
+          "qualityWarnings": 0,
+          "nodes": [
+            2,
+            0,
+            0
+          ],
+          "edges": [
+            0,
+            1,
+            1
+          ],
+          "unrequestedPhysicalEdges": 0,
+          "durationMs": 7046
+        },
+        {
+          "id": "L27",
+          "schemaValid": true,
+          "semanticValid": true,
+          "rendered": true,
+          "requiresConfirmation": false,
+          "drawRequestId": "b9214e2fda1845a9930ebecd2cdc1185",
+          "matchedShapes": 2,
+          "renderedNodes": 2,
+          "qualityWarnings": 0,
+          "nodes": [
+            0,
+            2,
+            2
+          ],
+          "edges": [
+            1,
+            0,
+            0
+          ],
+          "unrequestedPhysicalEdges": 0,
+          "durationMs": 7694
+        },
+        {
+          "id": "L28",
+          "schemaValid": true,
+          "semanticValid": true,
+          "rendered": false,
+          "requiresConfirmation": true,
+          "errors": [],
+          "nodes": [
+            2,
+            0,
+            0
+          ],
+          "edges": [
+            0,
+            1,
+            0
+          ],
+          "unrequestedPhysicalEdges": 0,
+          "durationMs": 8592
+        },
+        {
+          "id": "L29",
+          "schemaValid": true,
+          "semanticValid": true,
+          "rendered": true,
+          "requiresConfirmation": false,
+          "drawRequestId": "010f648fa1db480d9264a51d58b877a0",
+          "matchedShapes": 3,
+          "renderedNodes": 3,
+          "qualityWarnings": 0,
+          "nodes": [
+            0,
+            3,
+            4
+          ],
+          "edges": [
+            1,
+            1,
+            2
+          ],
+          "unrequestedPhysicalEdges": 0,
+          "durationMs": 16641
+        },
+        {
+          "id": "L30",
+          "schemaValid": true,
+          "semanticValid": true,
+          "rendered": true,
+          "requiresConfirmation": false,
+          "drawRequestId": "6faab243dc29400db9baaf78332fd6d4",
+          "matchedShapes": 3,
+          "renderedNodes": 3,
+          "qualityWarnings": 0,
+          "nodes": [
+            2,
+            1,
+            1
+          ],
+          "edges": [
+            1,
+            1,
+            1
+          ],
+          "unrequestedPhysicalEdges": 0,
+          "durationMs": 8826
+        }
+      ],
+      "total": 30,
+      "schemaValid": 30,
+      "semanticValid": 30,
+      "rendered": 22,
+      "nodes": {
+        "precision": 0.632183908045977,
+        "recall": 0.625,
+        "f1": 0.6285714285714286,
+        "correct": 55,
+        "extra": 32,
+        "missing": 33
+      },
+      "edges": {
+        "precision": 0.6140350877192983,
+        "recall": 0.660377358490566,
+        "f1": 0.6363636363636364,
+        "correct": 35,
+        "extra": 22,
+        "missing": 18
+      },
+      "unrequestedPhysicalEdges": 10,
+      "matchedShapes": 59,
+      "renderedNodes": 63,
+      "patches": [
+        {
+          "id": "M01",
+          "pass": true,
+          "patchRequestId": "9d0483271e0346d5bce7c47337c5381e",
+          "saved": true,
+          "durationMs": 2498
+        },
+        {
+          "id": "M02",
+          "pass": true,
+          "patchRequestId": "1fd54fc53ee244cdb0c7fdb89f20b2c5",
+          "saved": true,
+          "durationMs": 5576
+        },
+        {
+          "id": "M03",
+          "pass": true,
+          "patchRequestId": "612a77aabbd44291b0fa265ce3f8b4c7",
+          "saved": true,
+          "durationMs": 2976
+        }
+      ]
+    },
+    "complex": {
+      "model": "qwen3.5:2b",
+      "caseFile": "v1_3_natural_language_complex.json",
+      "cases": [
+        {
+          "id": "V13-L01",
+          "schemaValid": true,
+          "semanticValid": true,
+          "rendered": false,
+          "requiresConfirmation": true,
+          "errors": [],
+          "nodes": [
+            5,
+            0,
+            3
+          ],
+          "edges": [
+            4,
+            0,
+            4
+          ],
+          "unrequestedPhysicalEdges": 0,
+          "durationMs": 45322
+        },
+        {
+          "id": "V13-L02",
+          "schemaValid": true,
+          "semanticValid": true,
+          "rendered": false,
+          "requiresConfirmation": true,
+          "errors": [],
+          "nodes": [
+            1,
+            4,
+            4
+          ],
+          "edges": [
+            2,
+            2,
+            0
+          ],
+          "unrequestedPhysicalEdges": 0,
+          "durationMs": 26630
+        }
+      ],
+      "total": 2,
+      "schemaValid": 2,
+      "semanticValid": 2,
+      "rendered": 0,
+      "nodes": {
+        "precision": 0.6,
+        "recall": 0.46153846153846156,
+        "f1": 0.5217391304347826,
+        "correct": 6,
+        "extra": 4,
+        "missing": 7
+      },
+      "edges": {
+        "precision": 0.75,
+        "recall": 0.6,
+        "f1": 0.6666666666666666,
+        "correct": 6,
+        "extra": 2,
+        "missing": 4
+      },
+      "unrequestedPhysicalEdges": 0,
+      "matchedShapes": 0,
+      "renderedNodes": 0,
+      "patches": []
+    },
+    "graphControls": {
+      "health": {
+        "status": "ok",
+        "rendererAvailable": true,
+        "drawioMcp": {
+          "tool": {
+            "ready": true,
+            "version": "1.13.1",
+            "transport": "stdio"
+          },
+          "app": {
+            "ready": true,
+            "version": "1.11.0",
+            "transport": "stdio"
+          }
+        },
+        "llm": {
+          "enabled": true,
+          "provider": "openai"
+        },
+        "time": "2026-12-02T05:37:19+00:00"
+      },
+      "confirmedCorpus": [
+        {
+          "name": "truth-L01",
+          "requestId": "4172447983d14d3386b41977d17a5ea8",
+          "statusCode": 200,
+          "delivered": true,
+          "sha256": "3df7863dd7eaf110912774c5874c03e4a1c7902d1f932b5eb4eae1ddfdbdfc49",
+          "metrics": null,
+          "toolCalls": null,
+          "durationMs": 23
+        },
+        {
+          "name": "truth-L02",
+          "requestId": "03460311c6044f178efcccc6b045be02",
+          "statusCode": 200,
+          "delivered": true,
+          "sha256": "eb870f6de3deca030f466f1b46dd16845d9608bd936f0c843a86fd90bc03e31a",
+          "metrics": null,
+          "toolCalls": null,
+          "durationMs": 13
+        },
+        {
+          "name": "truth-L03",
+          "requestId": "52a3ca12728847a0bef2001eecbe5cdd",
+          "statusCode": 200,
+          "delivered": true,
+          "sha256": "d672cbe06a2086a7c1201b0c78ffcc3e343008141ec0d2413230756283a1c324",
+          "metrics": null,
+          "toolCalls": null,
+          "durationMs": 19
+        },
+        {
+          "name": "truth-L04",
+          "requestId": "96149675e143404eadd6777a4661dc63",
+          "statusCode": 200,
+          "delivered": true,
+          "sha256": "ad5be55afa68ca831ee35b446749891adec8ce53493a43953cba14136500eaf8",
+          "metrics": null,
+          "toolCalls": null,
+          "durationMs": 15
+        },
+        {
+          "name": "truth-L05",
+          "requestId": "b95aaf78c3c6441b87b4d8423743e0e7",
+          "statusCode": 200,
+          "delivered": true,
+          "sha256": "c10377a3a994d26bf8fda09b2ed2f804b8c62457846c08b21fb02c9010b25a5d",
+          "metrics": null,
+          "toolCalls": null,
+          "durationMs": 19
+        },
+        {
+          "name": "truth-L06",
+          "requestId": "e83dd4e8db41421b8c0b775277f5cdca",
+          "statusCode": 200,
+          "delivered": true,
+          "sha256": "2c6004cd74f6c7ca7da62ae863475f17fa4efa11f329b5ca9006c2e854bfd2b2",
+          "metrics": null,
+          "toolCalls": null,
+          "durationMs": 24
+        },
+        {
+          "name": "truth-L07",
+          "requestId": "c84b7a36eb9d41d493d46ec190a7b4e7",
+          "statusCode": 200,
+          "delivered": true,
+          "sha256": "f31434d362339be10744154723a992e33e11a8df6ae5a6393a5458a93d89da63",
+          "metrics": null,
+          "toolCalls": null,
+          "durationMs": 18
+        },
+        {
+          "name": "truth-L08",
+          "requestId": "c5a616bbd42f4c1d835fc1b802a77db6",
+          "statusCode": 200,
+          "delivered": true,
+          "sha256": "a9fc40b672a2c5d13c86246f14e1794243290c2ff940b0747a0f85bc79a05a30",
+          "metrics": null,
+          "toolCalls": null,
+          "durationMs": 15
+        },
+        {
+          "name": "truth-L09",
+          "requestId": "d3db6ec086f14ad2b75cedad960b5f7a",
+          "statusCode": 200,
+          "delivered": true,
+          "sha256": "9b7b37cf93f9a24fb562f9410de75a0f30df109acd219876df7afda56484ef81",
+          "metrics": null,
+          "toolCalls": null,
+          "durationMs": 16
+        },
+        {
+          "name": "truth-L10",
+          "requestId": "844a956c83f54df4919457a1663b9912",
+          "statusCode": 200,
+          "delivered": true,
+          "sha256": "55adfb77e817d577b72bf2b6d64fc09f8427482c8f64c98ab65263301525c1bc",
+          "metrics": null,
+          "toolCalls": null,
+          "durationMs": 14
+        },
+        {
+          "name": "truth-L11",
+          "requestId": "b5d62d864eb346839f327a728c99054c",
+          "statusCode": 200,
+          "delivered": true,
+          "sha256": "e174fd544def3b35ccf11c1aabd66b9961e4156286ded56be0d7455a8a0b9bbb",
+          "metrics": null,
+          "toolCalls": null,
+          "durationMs": 18
+        },
+        {
+          "name": "truth-L12",
+          "requestId": "1c930c011bd041f7a540deef5a4a6010",
+          "statusCode": 200,
+          "delivered": true,
+          "sha256": "eb355fbba0f97d9df62e39efac023b2586089eea853579c9860a2180b1777cb1",
+          "metrics": null,
+          "toolCalls": null,
+          "durationMs": 16
+        },
+        {
+          "name": "truth-L13",
+          "requestId": "29dbbe99ad074a67b6c279feb857a4fa",
+          "statusCode": 200,
+          "delivered": true,
+          "sha256": "f97af11e465adb394c576bd46dc8702bd95117e9cb73e5b7bea1c13ee92ce92b",
+          "metrics": null,
+          "toolCalls": null,
+          "durationMs": 15
+        },
+        {
+          "name": "truth-L14",
+          "requestId": "e0c99d095ea14fb39d33f98b29b71d7c",
+          "statusCode": 200,
+          "delivered": true,
+          "sha256": "03974e84e74d2bd926cffc1e441b83df567a32682c95a1ab504991aa5a9b92b2",
+          "metrics": null,
+          "toolCalls": null,
+          "durationMs": 15
+        },
+        {
+          "name": "truth-L15",
+          "requestId": "59dc1aa517a34cd59eed7372b93e65ad",
+          "statusCode": 200,
+          "delivered": true,
+          "sha256": "da6a1a65ec6095c781b6fc018790d33bb9b4f8fff4daa3ef706c9f5f223a959a",
+          "metrics": null,
+          "toolCalls": null,
+          "durationMs": 13
+        },
+        {
+          "name": "truth-L16",
+          "requestId": "4529c90b3e174cb6bf74584607827dd9",
+          "statusCode": 200,
+          "delivered": true,
+          "sha256": "9e35c6262791722f59b79bad1b376a157f3952a2f0e29b1b62320617603369e5",
+          "metrics": null,
+          "toolCalls": null,
+          "durationMs": 18
+        },
+        {
+          "name": "truth-L17",
+          "requestId": "a2e4501cc56e4620ac175770b026faf1",
+          "statusCode": 200,
+          "delivered": true,
+          "sha256": "2d297d94ad9f81e5ccaf15c65857172f6d53845006de08c337cd3e817ccd593d",
+          "metrics": null,
+          "toolCalls": null,
+          "durationMs": 23
+        },
+        {
+          "name": "truth-L18",
+          "requestId": "0bb9c4c99bbf477d913e4e45db219b3b",
+          "statusCode": 200,
+          "delivered": true,
+          "sha256": "25bd4df1a36905de3c71918ad35983aaf6d269c8ee09a30cdd87005fadfd8c93",
+          "metrics": null,
+          "toolCalls": null,
+          "durationMs": 14
+        },
+        {
+          "name": "truth-L19",
+          "requestId": "734edfc230644ee189c10a6fc0726464",
+          "statusCode": 200,
+          "delivered": true,
+          "sha256": "d7cdb5ac991ac2d119c3c5f0e054b603da97832bc174f42028b48e4c552d11be",
+          "metrics": null,
+          "toolCalls": null,
+          "durationMs": 17
+        },
+        {
+          "name": "truth-L20",
+          "requestId": "92d5dd0f8e374bab8769c858f007ed4d",
+          "statusCode": 200,
+          "delivered": true,
+          "sha256": "c79c96ee59fa152c9fd6f16098059a319fcb42303d214eb42409d846346627cd",
+          "metrics": null,
+          "toolCalls": null,
+          "durationMs": 16
+        },
+        {
+          "name": "truth-L21",
+          "requestId": "04724792d52f4c839d3ce3413ad29e83",
+          "statusCode": 200,
+          "delivered": true,
+          "sha256": "f877685099ff2ba0fd253415139fc73d6f6df5bc2d9ca14e43b8a5675b15a9c4",
+          "metrics": null,
+          "toolCalls": null,
+          "durationMs": 13
+        },
+        {
+          "name": "truth-L22",
+          "requestId": "1604409715da489e823b025937fc45ab",
+          "statusCode": 200,
+          "delivered": true,
+          "sha256": "361aa38227fffacbd4060414b3f964be535490a102e243202115dd41bc4dd152",
+          "metrics": null,
+          "toolCalls": null,
+          "durationMs": 17
+        },
+        {
+          "name": "truth-L23",
+          "requestId": "2259ec6c54bb4568954abfea07e60bad",
+          "statusCode": 200,
+          "delivered": true,
+          "sha256": "a335fa8e64d712caade278810a7f4d6880bfbb20d7ff5e888fd6d0e96ac11427",
+          "metrics": null,
+          "toolCalls": null,
+          "durationMs": 16
+        },
+        {
+          "name": "truth-L24",
+          "requestId": "14132643344444eeb05103d86afe7f25",
+          "statusCode": 200,
+          "delivered": true,
+          "sha256": "81a41a2b678350b2b00a6229b5b1a98620e98d9eaff1df89c76555327267f222",
+          "metrics": null,
+          "toolCalls": null,
+          "durationMs": 14
+        },
+        {
+          "name": "truth-L25",
+          "requestId": "4f1fb49691e34a0d8c876d8914d6e587",
+          "statusCode": 200,
+          "delivered": true,
+          "sha256": "ae7b53e7c9ab2bcd2c711df2af6a64cfd30e7fc2176c2005b9578f9e0d168e44",
+          "metrics": null,
+          "toolCalls": null,
+          "durationMs": 17
+        },
+        {
+          "name": "truth-L26",
+          "requestId": "eaf781eff93c49749399b7f83e99e747",
+          "statusCode": 200,
+          "delivered": true,
+          "sha256": "ba99676310dc520367cdf1832b91011620f14737c079dc63a0fd0cddd15038af",
+          "metrics": null,
+          "toolCalls": null,
+          "durationMs": 11
+        },
+        {
+          "name": "truth-L27",
+          "requestId": "f9cb64558ee848898dcdcaa09268bedb",
+          "statusCode": 200,
+          "delivered": true,
+          "sha256": "0cb70b606b5ff289fd415731a33403e03c5768ab1c4efa3160c2b91efb59be9f",
+          "metrics": null,
+          "toolCalls": null,
+          "durationMs": 13
+        },
+        {
+          "name": "truth-L28",
+          "requestId": "13d28c35fc2240e383c0c4a617d8f455",
+          "statusCode": 200,
+          "delivered": true,
+          "sha256": "a9de1f3141d15321968d9a5ac91bb281641c23f30b1f8dfdb65156b48641946c",
+          "metrics": null,
+          "toolCalls": null,
+          "durationMs": 11
+        },
+        {
+          "name": "truth-L29",
+          "requestId": "eb54b92c8b4d4c7db615c292ae549994",
+          "statusCode": 200,
+          "delivered": true,
+          "sha256": "9e8d0a16a43fce86e1efb3fd48253c712f78f1fe72ca6b3c617636c253a8cf85",
+          "metrics": null,
+          "toolCalls": null,
+          "durationMs": 13
+        },
+        {
+          "name": "truth-L30",
+          "requestId": "409515e9029745589746b866143eccb6",
+          "statusCode": 200,
+          "delivered": true,
+          "sha256": "a46e6018da46dceebb03bd829491925b2048db37435873d071c0dadb6dc6c0a6",
+          "metrics": null,
+          "toolCalls": null,
+          "durationMs": 13
+        },
+        {
+          "name": "truth-V13-L01",
+          "requestId": "e2e161c1acfb458bbde6a91809911e5c",
+          "statusCode": 200,
+          "delivered": true,
+          "sha256": "e0493a6da9a77e1f260057fa169fa67ef521ca5cea9dd35ebdad55265501ccf3",
+          "metrics": null,
+          "toolCalls": null,
+          "durationMs": 47
+        },
+        {
+          "name": "truth-V13-L02",
+          "requestId": "a73bd2eab6ce415799c1728e7d08ad00",
+          "statusCode": 200,
+          "delivered": true,
+          "sha256": "76d0e201c593e466e432cc4e4727fcb693102f885a1307690af5ea9873bf4a7d",
+          "metrics": null,
+          "toolCalls": null,
+          "durationMs": 15
+        }
+      ],
+      "representatives": [
+        {
+          "name": "network",
+          "requestId": "3dbfe6bae89d4cada9b35f0c65c55113",
+          "statusCode": 200,
+          "delivered": true,
+          "sha256": "5f516abb9854e4810791e5a393bd7e72edd3a71059e1c541946ed8839c650636",
+          "metrics": null,
+          "toolCalls": null,
+          "durationMs": 20
+        },
+        {
+          "name": "business",
+          "requestId": "2327c55ffa9644578fd267b2af3ba41b",
+          "statusCode": 200,
+          "delivered": true,
+          "sha256": "e6f44378d149f235a7c8b3cb8ebd6fc7d3dfba4598b65d4324f7438784fa6c2e",
+          "metrics": null,
+          "toolCalls": null,
+          "durationMs": 20
+        },
+        {
+          "name": "enterprise",
+          "requestId": "2656ec72fabb4f8c8a7a079db7c6ab54",
+          "statusCode": 200,
+          "delivered": true,
+          "sha256": "5924fd5b4cb31f774e93ead42bcb6b50a6ed7c67932e7caec5c41ec3983790a9",
+          "metrics": null,
+          "toolCalls": null,
+          "durationMs": 40
+        },
+        {
+          "name": "three-sites",
+          "requestId": "36cb942e8fb049bb8dcfc21f7ff9167c",
+          "statusCode": 409,
+          "error": "LAYOUT_CONFLICT",
+          "quality": null,
+          "toolCalls": null,
+          "details": {
+            "constraint": "rank",
+            "relatedIds": [
+              "backbone_a",
+              "backbone_b",
+              "management",
+              "provider_a",
+              "provider_b",
+              "provider_c"
+            ]
+          }
+        },
+        {
+          "name": "ordered-servers",
+          "requestId": "606c778ed9644c52bbd1f0e729735d2a",
+          "statusCode": 409,
+          "error": "LAYOUT_CONFLICT",
+          "quality": null,
+          "toolCalls": null,
+          "details": {
+            "constraint": "order",
+            "relatedIds": [
+              "srv1",
+              "srv2",
+              "srv3"
+            ]
+          }
+        },
+        {
+          "name": "obstacles",
+          "requestId": "9a7ba25bcc5c4b2297140d497516a21e",
+          "statusCode": 200,
+          "delivered": true,
+          "sha256": "9e714e5ee184ebf66803418ec5a0fe99289af0467bc44ced94e6232032196c54",
+          "metrics": null,
+          "toolCalls": null,
+          "durationMs": 16
+        },
+        {
+          "name": "radial",
+          "requestId": "a945442048c847bfbd64c36931529664",
+          "statusCode": 400,
+          "error": "SCHEMA_INVALID",
+          "quality": null,
+          "toolCalls": null,
+          "details": {
+            "errors": [
+              "layout.templateId: Extra inputs are not permitted"
+            ]
+          }
+        },
+        {
+          "name": "fanout",
+          "requestId": "da7613a034764bbdaffad6bc3d6b52de",
+          "statusCode": 400,
+          "error": "SCHEMA_INVALID",
+          "quality": null,
+          "toolCalls": null,
+          "details": {
+            "errors": [
+              "layout.templateId: Extra inputs are not permitted"
+            ]
+          }
+        },
+        {
+          "name": "dual-core",
+          "requestId": "93917103e5a749b0963181140ea5ebbc",
+          "statusCode": 400,
+          "error": "SCHEMA_INVALID",
+          "quality": null,
+          "toolCalls": null,
+          "details": {
+            "errors": [
+              "layout.templateId: Extra inputs are not permitted"
+            ]
+          }
+        },
+        {
+          "name": "iptv",
+          "requestId": "a97b4d82f9f4450cb3382c9373f12beb",
+          "statusCode": 400,
+          "error": "SCHEMA_INVALID",
+          "quality": null,
+          "toolCalls": null,
+          "details": {
+            "errors": [
+              "layout.templateId: Extra inputs are not permitted"
+            ]
+          }
+        },
+        {
+          "name": "parallel",
+          "requestId": "ed46641fd3a74b6785e4515d53c35e60",
+          "statusCode": 400,
+          "error": "SCHEMA_INVALID",
+          "quality": null,
+          "toolCalls": null,
+          "details": {
+            "errors": [
+              "edges.0.bandwidth: Extra inputs are not permitted",
+              "edges.1.bandwidth: Extra inputs are not permitted"
+            ]
+          }
+        }
+      ],
+      "native": [
+        {
+          "name": "native-flowchart",
+          "requestId": "3bb1807012344c2fa6162e0ef56ad9a6",
+          "sha256": "4b598f1e96b18ae3dbab9a10a7e1d1c09c217ed3269be89db24fc568b654c53b"
+        },
+        {
+          "name": "native-swimlane",
+          "requestId": "158d1743577f4a55b82e9cf6611176b6",
+          "sha256": "a6300f7488186cb67789693715363d5a454c74a47ba50baf8600d2491cf84551"
+        },
+        {
+          "name": "native-er",
+          "requestId": "29795413be7c4d768deffaba5ecda591",
+          "sha256": "d7f8be6d4d175c521e308c15887aa6a3c3aa23aee62335704976bd03dcdd574d"
+        },
+        {
+          "name": "native-mermaid_sequence",
+          "requestId": "d3ada43be119475d8b0e3f04270aac49",
+          "sha256": "6646a12378448028f29488f909220e8a48a9ac7e4abfaf5d523a614ce9071e34"
+        },
+        {
+          "name": "native-plantuml_sequence",
+          "requestId": "78036bf79fd04fa3babec9d1c67e6585",
+          "sha256": "7793a8d574343782b02bc15ed5dd7bde78ab892a6f6f53eb5d848eb4e8695b5d"
+        }
+      ],
+      "negative": []
+    }
+  }
+}

@@ -1,28 +1,25 @@
-"""FastAPI application factory (Phase 1).
-
-Wires: API routes, request-id envelope, domain error mapping, SQLite + file
-version store, renderer subprocess bridge, LLM adapter factory, and the
-static frontend (Phase 1 minimal admin console, no canvas).
-"""
+"""FastAPI application, official MCP lifecycle and static workbench."""
 from __future__ import annotations
 
+from contextlib import asynccontextmanager
 from pathlib import Path
-from typing import Any, Dict
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from app.api import diagrams as diagrams_api
 from app.api import imports as imports_api
 from app.api import patches as patches_api
 from app.api import materials as materials_api
+from app.api import native as native_api
 from app.config import get_settings
 from app.llm.adapter import build_adapter
 from app.schemas.api import ApiException, ApiError, ApiErrorBody, ErrorCode, new_request_id
-from app.services.renderer import RendererService
+from app.services.drawio_tools import DrawioTools
 from app.services.materials import MaterialService
+from app.services.mcp import DrawioMcp, request_id, tool_calls
 from app.storage.db import Database
 from app.storage.versions import VersionStore
 
@@ -31,36 +28,52 @@ def create_app(settings=None) -> FastAPI:
     settings = settings or get_settings()
     settings.ensure_dirs()
 
-    app = FastAPI(title="AI Diagram Studio", version="1.2.0", docs_url="/api/docs", openapi_url="/api/openapi.json")
+    mcp = DrawioMcp(settings.drawio_mcp_root, settings.mcp_timeout_seconds, settings.max_drawio_upload_bytes)
+
+    @asynccontextmanager
+    async def lifespan(app):
+        try:
+            await mcp.start()
+            yield
+        finally:
+            await mcp.close()
+
+    app = FastAPI(title="AI Diagram Studio", version="1.2.0", docs_url="/api/docs",
+                  openapi_url="/api/openapi.json", lifespan=lifespan)
     app.state.settings = settings
     app.state.db = Database(settings.database_path)
     app.state.version_store = VersionStore(settings.storage_root, app.state.db)
-    app.state.renderer = RendererService(
-        cli_path=settings.renderer_cli,
-        icons_dir=settings.icons_dir if settings.icons_dir.is_dir() else None,
-        timeout_seconds=settings.renderer_timeout_seconds,
-        output_limit_bytes=settings.renderer_output_limit_bytes,
-        routing_engine=settings.routing_engine,
-    )
-    official_search = app.state.renderer.search_shapes if settings.shape_search_engine == "official" else None
-    app.state.materials = MaterialService(app.state.db, official_search=official_search)
+    app.state.mcp = mcp
+    app.state.drawing = DrawioTools(mcp, settings.max_xml_cells)
+    app.state.materials = MaterialService(app.state.db, mcp)
+    app.state.drawing_tokens = imports_api.PreviewTokenStore()
     app.state.llm_adapter_factory = build_adapter
 
     @app.middleware("http")
     async def envelope_middleware(request: Request, call_next):
         request.state.requestId = new_request_id()
-        response = await call_next(request)
+        trace = request_id.set(request.state.requestId)
+        calls = tool_calls.set([])
+        try:
+            response = await call_next(request)
+        finally:
+            tool_calls.reset(calls)
+            request_id.reset(trace)
         response.headers["X-Request-Id"] = request.state.requestId
         return response
 
-    def _envelope(request: Request, data: Dict[str, Any]) -> Dict[str, Any]:
-        return {"requestId": getattr(request.state, "requestId", new_request_id()), "data": data}
-
     @app.exception_handler(ApiException)
     async def domain_error_handler(request: Request, exc: ApiException) -> JSONResponse:
+        details = exc.details.copy()
+        if calls := tool_calls.get():
+            details.setdefault("toolCalls", calls)
+        confirmation = exc.code in {ErrorCode.AMBIGUOUS_RELATION, ErrorCode.SHAPE_CONFIRMATION_REQUIRED,
+                                    ErrorCode.VISUAL_CONFIRMATION_REQUIRED}
+        if calls or confirmation or exc.code == ErrorCode.LAYOUT_CONFLICT:
+            details.setdefault("status", "NEEDS_CONFIRMATION" if confirmation else "FAILED")
         body = ApiError(
             requestId=getattr(request.state, "requestId", new_request_id()),
-            error=ApiErrorBody(code=exc.code, message=exc.message, details=exc.details or None),
+            error=ApiErrorBody(code=exc.code, message=exc.message, details=details or None),
         )
         return JSONResponse(status_code=exc.status_code, content=body.model_dump())
 
@@ -85,13 +98,16 @@ def create_app(settings=None) -> FastAPI:
         return JSONResponse(status_code=500, content=body.model_dump())
 
     @app.get("/health")
-    async def root_health(request: Request) -> Dict[str, Any]:
-        return {"status": "ok", "rendererAvailable": app.state.renderer.available()}
+    async def root_health() -> JSONResponse:
+        ready = mcp.ready
+        return JSONResponse({"status": "ok" if ready else "unavailable", "rendererAvailable": ready,
+                             "drawioMcp": mcp.health()}, status_code=200 if ready else 503)
 
     app.include_router(diagrams_api.router)
     app.include_router(imports_api.router)
     app.include_router(patches_api.router)
     app.include_router(materials_api.router)
+    app.include_router(native_api.router)
 
     # Static frontend (built React admin console) — mounted last so /api and
     # /health take precedence. Missing dist simply omits the UI.

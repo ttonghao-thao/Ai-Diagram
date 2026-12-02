@@ -1,35 +1,61 @@
-# V1.3 实施与上下文治理报告
+# V2.0 专业图纸生成实施与验收
 
-2026-12-02，基于 V1.2 的 `df9a3f89ed615dc48c27ec90c8d840abbbc362b8`。V1.3 实现记录在 `7f8aee08c1f81dd176f4dc06c3fdf568e039a220`，包含固定官方搜索、离线路由、XML 修复 CLI、多页选页续编、任务范围、可选模型响应格式、质量指标和原生素材内联预览。后续治理只整理知识、证据与历史交付工具。服务和业务逻辑沿用该提交。
+## 基线与实施顺序
 
-## 文档变化
+2026-12-02 开工时，本地、tracking 和实际远端 `main` 均指向 `7446f5c3b12f9d1d7ac74ef54c0a4d9939302774`。工作树已有未提交的官方引擎替换。本轮从该工作树建立隔离基线并复跑，最终提交一并包含引擎替换和 V2.0 优化。
 
-统计按仓库 Markdown 的 UTF-8 原始字节，涵盖模块和上游说明。有效体积排除 `docs/archive/`，证据 JSON 不计入。最小启动阅读量由旧 AGENTS 规定的 Markdown 清单与新入口两份 Markdown 比较，Schema 和 fixtures 的按需读取未计入。
+固定上游提交 `b7941af5541ba45edb72d6db164302294bf6cb40`，Tool Server `1.13.1` 与 App Server `1.11.0`。ELK bundle SHA-256 为 `95856210cd397f3dc0bdabbf697a86e79ac7e116ee29c0e0a8606f540950e522`。启动中的两个官方 stdio 进程实际返回工具清单并完成健康探测。[安装](deploy/install-drawio-mcp.sh) · [官方固定源码](https://github.com/jgraph/drawio-mcp/tree/b7941af5541ba45edb72d6db164302294bf6cb40)
 
-| 指标 | 治理前 | 治理后 |
-|---|---:|---:|
-| Markdown 总数 | 23 | 31 |
-| 有效 Markdown 数 | 23 | 19 |
-| 有效 Markdown 字节 | 188,539 | 62,583 |
-| Markdown 总字节（含历史） | 188,539 | 202,961 |
-| 最小启动阅读字节 | 51,168 | 4,570 |
+| 顺序 | 实施与验证 |
+|---|---|
+| 1 | 固定当前工作树、原始模型结果、30+2 条输入和真值，运行同配置基线 |
+| 2 | 扩展原文核对、设备和物理多边语义、确认状态及 DrawingPlan |
+| 3 | 验证官方候选绑定、主题尺寸、中文标签、端口、带宽和线型 |
+| 4 | 验证 AUTO 和 PRECISE、显式坐标、规定槽位与原三机房约束 |
+| 5 | 按最终 XML 验证语义和硬约束，检查视觉、有限修正与版本保护 |
+| 6 | 跑真实模型、直接 Graph、官方 Viewer、Chrome 工作台和隔离 Compose |
+| 7 | 统一现行文档，保留合成证据和代码提交。Windows 与目标服务器状态独立登记 |
 
-有效体积减少 **66.8%**，最小启动阅读量减少 **91.1%**。总量因完整保留历史和新增专题证据索引而增加。
+## 原先 12 个未交付样例
 
-- 新增 [项目上下文](PROJECT_CONTEXT.md)、[当前架构](ARCHITECTURE.md)、[已确认技术决策](DECISIONS.md)、[历史错误与纠偏](LESSONS_LEARNED.md)、[当前状态](CURRENT_STATUS.md)、[官方 MCP 核查](docs/MCP_CAPABILITY_AUDIT.md) 和 [归档索引](docs/archive/README.md)。
-- 合并旧架构、风险和状态信息，由上述文档分别承接。整理 [AGENTS](AGENTS.md)、[README](README.md)、图契约、XML、API、部署和验证共五份专题手册，以及 [前端](frontend/README.md)、[部署目录](deploy/README.md)、[SVG 图标](renderer/assets/icons/README.md)三份入口说明。本报告接替旧根报告。
-- 归档 11 份 Markdown，即旧起步说明、旧长报告及原 `docs/00,01,05,06,07,08,11,12,13`。同归档初始交付包清单与校验器及 5 份旧模型证据。V1.3 附件原文与归档逐字节一致。[归档清单](docs/archive/README.md)
+下表依据原始首轮报告和逐例 JSON。形如“1/3/3”的数字依次为正确、多出、缺少。11 例停于草稿确认，其中 3 例的节点和边均符合真值。 `L10` 停于模型请求。首轮逐例记录包含计分和停止点，触发细节依据隔离复跑保存的草稿。MCP、图标、布局和质量另由已确认 Graph 核对。
 
-## 核查结果
+| 用例 | 主因 | 原始观测与对应处理 |
+|---|---|---|
+| L02 | SEMANTIC | 边 0/5/3。恢复明确的三条边，应用横向编号顺序与同一水平线 |
+| L03 | SEMANTIC | 节点 0/3/4，边 1/1/2。按原名恢复逐段明示的公网链路 |
+| L07 | CONFIRMATION | 节点和边与真值一致，仍要求确认。按明确中心关系选择放射槽位 |
+| L09 | SEMANTIC | 两条边均正确，两类节点与真值不匹配。按 VPN 网关、摄像头别名识别，并保留其余关系未指定 |
+| L10 | PARSE | 60,016 ms 后 `LLM_UNAVAILABLE`。同配置复跑成功，新增完整明示句式的受限草稿恢复 |
+| L15 | CONFIRMATION | 节点和边与真值一致。复跑出现无线接入点识别偏差，后续回归复现模型重复节点。按原文将区域成员和连接分别核对 |
+| L16 | SEMANTIC | 边 0/2/2。明确生成到两台服务器的边，再检查底部同排和隐藏标签 |
+| L17 | SEMANTIC | 边 0/3/1。绝对上下关系与“仅连接”分别处理 |
+| L19 | SEMANTIC | 3 条额外物理边。按英文源句固定节点名称和两条真实边 |
+| L20 | CONFIRMATION | 3 节点、2 边正确，隔离复跑仍触发确认。复核英文被动关系和明确的单一代词指代 |
+| L21 | SEMANTIC | 2 个设备和 1 条边均未命中。确认英文无线接入点别名；后续真实绘图验证改进外置标签留白 |
+| L28 | SEMANTIC | 节点正确，多出 1 条业务边。明确否定调用或数据关系，交付 0 条边 |
 
-- 继续使用 GraphDocument/GraphPatch、ELK、原生 `.drawio`、独立 Windows Desktop 和 SQLite/文件快照。LLM 仅产出语义。固定组件在既有绘图、导入与版本边界内复用。未知 cell、手工位置和未确认物理关系有保真或确认约束。[技术决策](DECISIONS.md)
-- 整理 12 条有证据的纠偏，涉及 V1.3 实施范围、容器缺包及路径覆盖、模型提示与字段、设备计数、回存与边样式、图标和预览、模型格式及嵌套组排序。早期对话不全，Portal 配置回退的原因待核实。[纠偏台账](LESSONS_LEARNED.md)
-- 官方 Tool/App 独立 stdio 实测 8/8 和 4/4 工具，产品无 MCP 协议连接。官方托管端点在本次环境返回 403，Viewer 实际交互未验。产品复用固定算法，并自行处理文件与版本。[MCP 审计](docs/MCP_CAPABILITY_AUDIT.md)
-- 远程 qwen3.7-flash 跑完 30 条生成、3 条 Patch 和 2 条独立复杂样例，基础组虽均可渲染，节点/边 F1 与 Patch 仍有差距。短 Schema、GraphDocument 回退和真实原生 GraphPatch 分别做了请求验证。[模型结果](CURRENT_STATUS.md#真实模型验收)
-- 交付验证使用 `npm --prefix renderer test`（72 通过）、`.venv/bin/python -m pytest backend/tests -o addopts='' -q`（133 通过、1 条弃用提示）、`npm --prefix frontend run build`、`scripts/validate_fixtures.py`、固定文件摘要校验、断网路由/XSD 对照与临时 Uvicorn 生成下载。通过其余命令和环境说明可复验。[验证手册](docs/10_VERIFICATION_MANUAL.md)
+复杂用例 V13-L01 的已知冗余连接可核实。V13-L02 明确说明配对和链路尚未确定，属于合理确认。确认流程验证只保存原文已明确的两条边。[原始与复跑数据](docs/evidence/v2/baseline.json) · [复杂确认轨迹](docs/evidence/v2/natural-confirmation.json)
 
-## 持续维护和后续事项
+## 固定语料对照
 
-从 AGENTS 和项目上下文起步，按任务读取对应权威章节与源码。Git 记录、归档和 JSON 证据用于专项追溯。需求、决策、纠偏和验证各更新对应文档，失效内容移入归档。阶段交付时核对状态和链接，定期检查规模和重复。
+各批次使用同一输入及真值、Ollama `qwen3.5:2b`、`json_schema`、推理参数 `none`、温度 0。每批完整执行一次。设备按名称与类型、边按名称映射后的端点与类型计分。物理端点无向，重边按多重集合统计。文件交付要求实际 REST 保存和导出原生文件。正式指标包括全部输入，待确认留在原分母。
 
-优先补 Windows Desktop 多页回导闭环、目标部署和恢复验证。再复核模型连线差异、主题 Patch 失败和图标准确率。发布范围已冻结在当前架构内。预览状态、无鉴权、版本崩溃恢复、监控、依赖以及两轮修复与 XSD 的实施差异均有证据及建议，按状态台账排期。[架构风险](CURRENT_STATUS.md#风险与建议) · [冲突及缺证据](CURRENT_STATUS.md#冲突与待核实)
+| 批次 | 基础交付 | 节点 F1 | 边 F1 | 复杂交付 | Patch 保存 |
+|---|---:|---:|---:|---:|---:|
+| 原工作树首次记录 | 18/30 | 67.8% | 57.4% | 0/2 | 2/3 |
+| 开工隔离复跑 | 22/30 | 62.9% | 63.6% | 0/2 | 3/3 |
+| V2.0 真实模型与官方 MCP | 30/30 | 100% | 100% | 1/2，另 1 例按要求待确认 | 3/3 |
+
+V2.0 两条复杂草稿对已知节点和边均达到 100% F1。单独确认 V13-L02 后保存成功，自动交付仍计为 1/2。基础集端到端 p50/p95 从隔离基线的 13.98/31.15 s 变为 14.13/20.26 s。V2.0 模型总 token p50/p95 为 1,483/1,741，命中进程素材缓存后的每例 MCP 调用数 p50/p95 为 1/1。基线的 token 与逐例工具数未测量。相同模型的首轮与隔离复跑有波动，表内保留两次基线。[基础模型报告](docs/evidence/v2/model-base.json) · [复杂模型报告](docs/evidence/v2/model-complex.json)
+
+通过真值直接提交 Graph 的 32 例全部导出并逐节点、分组和端点核对。固定图标人工真值 52/52 命中，覆盖 Cisco 经典、Networks、Modern、Telecom 和显式选图。三机房的直播矩阵、基础集的光线路终端与分光器等缺少适配候选，相关图纸报告保留通用图形告警。[确认 Graph、真值和代表样例报告](docs/evidence/v2/graphs.json)
+
+## 实际渲染与部署
+
+- Chrome 使用官方 draw.io Viewer 渲染 20 个原生文件，记录有效 stencil、标签边界和线路路径。三机房原约束覆盖 28 个节点、5 个容器、48 条边，设备重叠、标签重叠和穿越非关联设备均为 0，仍有 97 处边间交叉和 41 处共享线段。[原生三机房图](docs/evidence/v2/files/three-sites.drawio) · [实际截图](docs/evidence/v2/files/three-sites.png) · [渲染报告](docs/evidence/v2/browser-rendering.json)
+- 企业网络、水平排序与放射、双核心、IPTV 主备、平行直线带宽、障碍路由，以及流程、泳道、时序、ER 均有原生和渲染文件。障碍样例保留固定坐标和锚点，官方 libavoid 修正后设备穿越为 0。[逐例文件、质量与脱敏 MCP 日志](docs/evidence/v2/case-evidence.zip)
+- Chrome 工作台通过真实模型生成并下载 v1，模拟移动后回导 v2，应用 Patch 到 v3，核对 v1 原字节、v3 手工坐标、素材内联图与时序转换。后端回归覆盖压缩页、未知图元、手工折点、并发版本、候选确认以及暂停 MCP 后的 504、不可用 503 与重连。[工作台记录](docs/evidence/v2/workbench.json)
+- 隔离 Linux arm64 Compose v5.8.1 构建、自动启动、生成、历史图纸续编和重建通过。重建后 v1 与三机房文件 SHA-256 相同。相同镜像以 `--network none` 启动后在容器内绘制网络并转换时序。[部署记录](docs/evidence/v2/deployment.json)
+
+后端 145 项测试通过，有一条 Starlette/AnyIO 弃用提示。前端生产构建、Graph/XML fixtures、Ruff 未使用引用检查、Python 编译和 Git diff 校验通过。Windows Desktop 实机与目标服务器升级均为 **BLOCKED**。待实测步骤见 [验证手册](docs/10_VERIFICATION_MANUAL.md)。

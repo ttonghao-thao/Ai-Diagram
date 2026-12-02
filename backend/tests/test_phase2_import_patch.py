@@ -5,13 +5,10 @@ unknown-cell preservation.
 """
 from __future__ import annotations
 
-import re
 import xml.etree.ElementTree as ET
-from pathlib import Path
 
-import pytest
 
-from app.importer.xml_parser import compress_diagram_content
+from conftest import compressed_page
 from app.llm.adapter import MockLlmAdapter
 from app.schemas.api import ErrorCode
 from tests.conftest import load_fixture
@@ -44,7 +41,7 @@ def _wrap_page(inner_xml: str, compressed: bool = False) -> bytes:
     if compressed:
         # drawio compresses the mxGraphModel element, not the whole mxfile.
         model = "<mxGraphModel" + inner_xml.split("<mxGraphModel", 1)[1].rsplit("</mxGraphModel>", 1)[0] + "</mxGraphModel>"
-        content = compress_diagram_content(model)
+        content = compressed_page(model)
         doc = f'<diagram id="page-1" name="compressed">{content}</diagram>'
     else:
         model = inner_xml.split("<mxGraphModel", 1)[1].rsplit("</mxGraphModel>", 1)[0]
@@ -266,7 +263,7 @@ def test_i05_compressed_bomb_rejected(app_client) -> None:
     filler = "A" * 1000
     cells = "".join(f"<mxCell id='pad_{i}' value='{filler}'/>" for i in range(8000))
     bomb_xml = f"<mxGraphModel><root><mxCell id='0'/><mxCell id='1' parent='0'/>{cells}</root></mxGraphModel>"
-    content = compress_diagram_content(bomb_xml)
+    content = compressed_page(bomb_xml)
     data = (
         f'<?xml version="1.0"?><mxfile><diagram id="p" name="b">{content}</diagram></mxfile>'.encode("utf-8")
     )
@@ -361,9 +358,9 @@ def test_p01_patch_adds_nodes_and_edges_preserving_layout(app_client) -> None:
     assert cells["e_link_new_1"].get("target") == "n_srv_new_1"
     assert "shape=mxgraph.cisco.servers.fileserver;" in cells["n_srv_new_1"].get("style")
     assert "aiKind=server" in cells["n_srv_new_1"].get("style")
-    # new edge follows the cisco theme: straight black line, no routing
+    # New edge retains the Cisco theme and uses official orthogonal routing.
     assert "strokeColor=#000000" in cells["e_link_new_1"].get("style")
-    assert "edgeStyle=orthogonalEdgeStyle" not in cells["e_link_new_1"].get("style")
+    assert "libavoidRouting=1" in cells["e_link_new_1"].get("style")
 
     # Applying the same token twice fails (one-time consumption).
     again = client.post("/api/v1/diagrams/sample_network/patch/apply", json={
@@ -428,7 +425,7 @@ def test_p03_edge_reconnection_requires_confirmation(app_client) -> None:
     assert "endArrow=block" in style and "startArrow=none" in style
     assert "strokeColor=#000000" in style
     assert "aiKind=dataflow;aiDirection=forward" in style
-    assert "edgeStyle=orthogonalEdgeStyle" not in style
+    assert "libavoidRouting=1" in style
 
 
 def test_p03_endpoint_only_change_refreshes_anchors_keeps_style(app_client) -> None:
@@ -531,7 +528,7 @@ def test_p04_layout_conflict_locked_group_full(app_client) -> None:
     resp = client.post("/api/v1/diagrams/sample_network/patch/preview", json={"patch": patch})
     assert resp.status_code == 409
     assert resp.json()["error"]["code"] == ErrorCode.LAYOUT_CONFLICT
-    assert "manualLocked" in resp.json()["error"]["message"]
+    assert resp.json()["error"]["details"]["relatedIds"] == ["crowded", "server_zone"]
 
 
 def test_p04_unlocked_group_grows_downward(app_client) -> None:
@@ -555,8 +552,9 @@ def test_p04_unlocked_group_grows_downward(app_client) -> None:
     data = preview.json()["data"]
     added = data["layoutPlan"]["addedNodes"][0]
     # The node lands inside (below) the group's box.
-    assert added["geometry"]["y"] >= 260
-    assert added["geometry"]["x"] >= 50
+    group = client.get("/api/v1/diagrams/sample_network").json()["data"]["graph"]["groups"][0]["geometry"]
+    assert added["geometry"]["y"] >= group["y"]
+    assert added["geometry"]["x"] >= group["x"]
     apply = client.post("/api/v1/diagrams/sample_network/patch/apply", json={
         "confirmationToken": data["confirmationToken"], "baseVersion": 1,
     })

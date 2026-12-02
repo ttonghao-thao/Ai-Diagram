@@ -1,22 +1,14 @@
 # 图模型、语义与 Patch
 
-字段以 [GraphDocument Schema](../contracts/graph.schema.json) 和 [GraphPatch Schema](../contracts/patch.schema.json) 为准。Python 模型和 [Renderer 校验](../renderer/src/validate.ts) 维护各自的运行边界。修改契约时同步检查 Python、TypeScript 与 fixtures。
+[GraphDocument Schema](../contracts/graph.schema.json) 与 [GraphPatch Schema](../contracts/patch.schema.json) 定义结构。Graph 1.0 与 1.1 均可输入，新增快照保存 1.1。可管理版本的图类为 `network_topology` 和 `business_architecture`。
 
-## 图模型
+- 节点、组、边使用全局唯一 ID。包含关系由 `groupId` / `parentId` 表达。物理边使用 `undirected`，同一设备对可有多个独立的边 ID。外部依赖、调用、数据和控制流各有语义类型。
+- `sourcePort`、`targetPort`、`bandwidth` 可写入 Graph 和 Patch，原生 XML 保留对应语义标记。业务端口文本与 `exitX`、`exitY`、`entryX`、`entryY` 等几何锚点独立。
+- Graph `geometry` 和 `waypoints` 使用画布绝对坐标。Studio 将 draw.io 子 cell 与折点按父坐标系换算。明确固定的位置和原始折点以保存图纸为准。
+- 同一水平基线用 `align`、`axis=y`、`mode=center`。 `sameRank` 随绘图方向，`order` 的 `axis=x` 始终从左到右。 `relativePosition` 的上下左右是绝对方向。位置比较容差为 1 px，精确坐标比对容差为 0.01 px。
+- `layout.templateId` 可选 `network-hierarchy`、`fanout`、`radial`、`dual-core`、`three-sites`、`iptv`。星形可提供 `centerNodeId`。原三机房模板使用既有 28 个设备和 5 个分区的 ID 槽位。模板或坐标不能满足硬约束时返回 `LAYOUT_CONFLICT`。[模板范围](../CURRENT_STATUS.md)
+- `parse` 返回 Graph 草稿、核对状态和布局计划。明确数量通常逐台表示。明确要求聚合时可保留 `properties.quantity` 与 `displayMode=aggregate`。未确定的配对、关系或约束通过警告交给用户。 `LLM_DRAFT_RECOVERED` 表示根据可验证原文恢复草稿。
+- `style.shapeId` 指定官方或个人素材，`style.iconHint` 请求核对官方图标标题。每条直线可指定 `style.edgeStyle=none`，并保留 Graph 的关系类型与方向。标题由原生页名管理，Telecom 业务图同时存在数据与控制流时显示图例。
+- `GraphPatch` 允许节点、边、组三类增删改，以及 `update_layout`、`update_theme`。图纸级操作以当前 `diagramId` 为 ID。先预演所有操作并核查连通、业务边方向、锁定位置与授权范围。危险的删除和重接线按确认合同处理。
 
-- 输入兼容 1.0 和 1.1，新快照使用 1.1。当前图类型为 `network_topology` 与 `business_architecture`。实际输入示例见 [网络](../fixtures/network.graph.json) 和 [业务](../fixtures/business.graph.json)。
-- 节点、组、边的 ID 全局唯一。边连接存在的节点。组引用明确且无环，包含关系通过 `groupId` / `parentId` 表达。重命名仅改标签。
-- `physical` 描述物理连接，方向为 `undirected`。依赖、调用、数据流和控制流使用对应关系，主题只改变呈现层。网络层级和 ELK 排版不能用来推断物理事实。
-- 节点可保存子类型、角色、样式素材、绝对几何和锁定状态。布局算法、方向和结构化约束的枚举以 Schema 为准，冲突返回 `LAYOUT_CONFLICT`。[几何与图形映射](03_DRAWIO_ADAPTER.md)
-
-## LLM 与原文复核
-
-`parse_graph` 返回草稿，不创建版本。`propose_patch` 以当前 Graph 和版本为基线，返回增量操作。两条路径都有限次校验、修复与拒绝。供应商拒绝结构化响应格式时走兼容请求，后端继续做结构与语义校验。
-
-已明示的设备数量可以展开。关系或配对缺乏依据时标记待确认，前端文本生成路径检查相关警告。显式 Graph JSON 入口允许提交调用者已确认的图。远程适配器只对能复核的明确计数拓扑启用规则恢复，返回 `LLM_DRAFT_RECOVERED` 供核对。涉及真实内部数据按 [数据决策](../DECISIONS.md#数据与部署) 执行。[适配器](../backend/app/llm/adapter.py) · [原文复核](../backend/app/llm/draft_review.py) · [回归](../backend/tests/test_counted_topology.py)
-
-## Patch 事务
-
-节点、边、组三类各可增、改、删。加上 `update_layout` 和 `update_theme` 共 11 个操作。两个图纸级操作以当前 `diagramId` 为操作 ID。后端按操作目标验证 `value` 和 `changes`，在内存副本统一校验，预览影响范围后确认提交。
-
-删除关联对象和重接线遵守破坏性操作确认规则。样式与布局各有可选的任务范围约束。布局范围保留手工锁定。REST 的 `intent`、确认令牌及版本细节见 [API 与存储](04_API_AND_STORAGE.md)。[实现](../backend/app/graph/patch.py) · [Patch 入口](../backend/app/api/patches.py)
+[网络示例](../fixtures/network.graph.json) · [业务示例](../fixtures/business.graph.json) · [API 与版本](04_API_AND_STORAGE.md)

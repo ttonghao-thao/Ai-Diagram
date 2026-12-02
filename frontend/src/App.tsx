@@ -1,16 +1,10 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { api, ApiError, type PatchIntent, type Quality, type Theme } from './api';
+import { api, ApiError, type Health, type NativeFormat, type PatchIntent, type Quality, type Theme } from './api';
 import { DraftIcons, editableIconGraph } from './components/DraftIcons';
 import { Materials, Themes } from './components/Materials';
 import { QualityPanel } from './components/QualityPanel';
 import { SAMPLE_ENTERPRISE_NETWORK } from './samples/enterpriseNetwork';
 import MULTI_SITE_NETWORK from '../../fixtures/templates/multi_site_network.graph.json';
-
-/**
- * Phase 1 minimal admin console (docs/01 section 6): generate / parse /
- * validate / versions + download. No drawing canvas — editing happens in
- * Windows draw.io Desktop.
- */
 
 const SAMPLE_NETWORK = {
   schemaVersion: '1.0',
@@ -75,13 +69,13 @@ function ErrorBox({ err }: { err: ApiError | null }) {
 interface DiagramInfo { id: string; name: string; diagramType: string; currentVersion: number; updatedAt: string }
 
 export default function App() {
-  const [tab, setTab] = useState<'generate' | 'parse' | 'validate' | 'versions' | 'import' | 'patch' | 'materials' | 'themes'>('generate');
-  const [health, setHealth] = useState<{ rendererAvailable: boolean; llm: { enabled: boolean; provider: string | null } } | null>(null);
+  const [tab, setTab] = useState<'generate' | 'native' | 'parse' | 'validate' | 'versions' | 'import' | 'patch' | 'materials' | 'themes'>('generate');
+  const [health, setHealth] = useState<Health | null>(null);
 
   const [themes, setThemes] = useState<Theme[]>([]);
   useEffect(() => { api.themes().then(({ data }) => setThemes(data.themes)).catch(() => setThemes([])); }, []);
   const refreshHealth = useCallback(() => {
-    api.health().then(({ data }) => setHealth(data as never)).catch(() => setHealth(null));
+    api.health().then(({ data }) => setHealth(data)).catch(() => setHealth(null));
   }, []);
   useEffect(refreshHealth, [refreshHealth]);
 
@@ -91,13 +85,13 @@ export default function App() {
         <h1>AI 图纸工作台</h1>
         <span className="health">
           {health
-            ? `渲染器：${health.rendererAvailable ? '可用' : '未构建'} · LLM：${health.llm.enabled ? `启用（${health.llm.provider}）` : '关闭（JSON 生成可用）'}`
+            ? `drawio-mcp ${health.rendererAvailable ? '可用' : '不可用'} · LLM ${health.llm.enabled ? `启用（${health.llm.provider}）` : '关闭'}`
             : '服务端未连接'}
           <button className="ghost" onClick={refreshHealth}>刷新</button>
         </span>
       </header>
       <nav>
-        {([['generate', '生成图纸'], ['parse', '文本解析'], ['validate', '校验 Graph'], ['versions', '图纸与版本'],
+        {([['generate', '生成图纸'], ['native', '源格式转换'], ['parse', '文本解析'], ['validate', '校验 Graph'], ['versions', '图纸与版本'],
           ['import', '导入回导'], ['patch', 'AI 修改'], ['themes', '主题'], ['materials', '素材']] as const).map(
           ([key, label]) => (
             <button key={key} aria-current={tab === key ? "page" : undefined} className={tab === key ? 'active' : ''} onClick={() => setTab(key)}>
@@ -108,6 +102,7 @@ export default function App() {
       </nav>
       <main>
         {tab === 'generate' && <GenerateTab themes={themes} llmEnabled={!!health?.llm.enabled} />}
+        {tab === 'native' && <NativeTab />}
         {tab === 'parse' && <ParseTab />}
         {tab === 'validate' && <ValidateTab />}
         {tab === 'versions' && <VersionsTab />}
@@ -122,7 +117,7 @@ export default function App() {
 }
 
 const DRAWING_OPTIONS = [
-  ['algorithm', '布局方式', [['layered', '层级布局'], ['star', '中心辐射'], ['grouped', '分区布局']]],
+  ['algorithm', '布局方式', [['layered', '层级布局'], ['grouped', '分区布局'], ['star', '中心放射']]],
   ['direction', '布局方向', [['DOWN', '从上到下'], ['RIGHT', '从左到右'], ['UP', '从下到上'], ['LEFT', '从右到左']]],
   ['edgeRouting', '连线方式', [['auto', '自动避障'], ['straight', '直线'], ['orthogonal', '正交线']]],
   ['edgeLabelPolicy', '连线标签', [['hidden', '隐藏'], ['explicit_only', '仅显式标签'], ['all', '显示全部']]],
@@ -137,15 +132,18 @@ function newDraftGraph<T extends { diagramId: string }>(graph: T): T {
 
 function GenerateTab({ themes, llmEnabled }: { themes: Theme[]; llmEnabled: boolean }) {
   const [mode, setMode] = useState<'text' | 'json'>('text');
-  const [text, setText] = useState(() => JSON.stringify(newDraftGraph(MULTI_SITE_NETWORK), null, 2));
+  const [text, setText] = useState(() => JSON.stringify(newDraftGraph(SAMPLE_NETWORK), null, 2));
   const [description, setDescription] = useState('');
-  const [diagramType, setDiagramType] = useState('network_topology');
+  const [diagramType, setDiagramType] = useState('auto');
   const [options, setOptions] = useState<Record<string, string>>({});
   const [showGroups, setShowGroups] = useState(true);
   const [draft, setDraft] = useState<Record<string, any> | null>(null);
   const [err, setErr] = useState<ApiError | null>(null);
   const [result, setResult] = useState<Record<string, any> | null>(null);
   const [busy, setBusy] = useState(false);
+  const candidate = err?.code === 'VISUAL_CONFIRMATION_REQUIRED'
+    ? err.details as { diagramId: string; confirmationToken: string; quality: Quality } | undefined
+    : undefined;
   const usingText = mode === 'text' && llmEnabled;
   const iconGraph = useMemo(() => editableIconGraph(usingText ? (draft?.schemaValid ? draft.graph : null) : text),
     [draft, text, usingText]);
@@ -157,7 +155,7 @@ function GenerateTab({ themes, llmEnabled }: { themes: Theme[]; llmEnabled: bool
     setOptions((current) => ({ ...current, [key]: value })); setDraft(null);
   };
 
-  const submit = async (previewOnly: boolean) => {
+  const submit = async (previewOnly: boolean, confirmDraft = false) => {
     setErr(null); setResult(null); setBusy(true);
     try {
       let graph;
@@ -173,16 +171,39 @@ function GenerateTab({ themes, llmEnabled }: { themes: Theme[]; llmEnabled: bool
           parsed = { ...data, graph: newDraftGraph(data.graph) };
           setDraft(parsed);
         }
-        if (!parsed || previewOnly || !parsed.schemaValid || (parsed.documentWarnings ?? parsed.graph.warnings ?? [])
-          .some((warning: Issue) => warning.requiresConfirmation)) return;
+        if (!parsed || previewOnly || !parsed.schemaValid || (!confirmDraft &&
+          (parsed.documentWarnings ?? parsed.graph.warnings ?? []).some((warning: Issue) => warning.requiresConfirmation))) return;
         graph = parsed.graph;
       } else {
         try { graph = JSON.parse(text); } catch (error) {
           throw new ApiError('LOCAL_JSON', `JSON 解析失败：${String(error)}`);
         }
       }
-      const { data } = await api.createDiagram(graph);
+      const { data } = await api.createDiagram(graph, confirmDraft);
       setResult(data);
+    } catch (error) {
+      setErr(error as ApiError);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const acceptDrawing = async (save: boolean) => {
+    if (!candidate?.confirmationToken) return;
+    setBusy(true);
+    try {
+      if (save) {
+        const { data } = await api.confirmDrawing(candidate.diagramId, candidate.confirmationToken);
+        setResult(data); setErr(null);
+      } else {
+        const preview = await api.previewDrawing(candidate.diagramId, candidate.confirmationToken);
+        const url = URL.createObjectURL(preview);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'drawing-preview.drawio';
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(url), 60_000);
+      }
     } catch (error) {
       setErr(error as ApiError);
     } finally {
@@ -199,7 +220,10 @@ function GenerateTab({ themes, llmEnabled }: { themes: Theme[]; llmEnabled: bool
         <button onClick={() => chooseSample(SAMPLE_NETWORK)}>网络示例</button>
         <button onClick={() => chooseSample(SAMPLE_BUSINESS)}>业务示例</button>
         <button onClick={() => chooseSample(SAMPLE_ENTERPRISE_NETWORK)}>组网图模板</button>
-        <button disabled={busy} onClick={() => chooseSample(newDraftGraph(MULTI_SITE_NETWORK))}>三机房组网模板</button>
+        <button disabled={busy} onClick={() => chooseSample(newDraftGraph(MULTI_SITE_NETWORK))}>三机房精确布局模板</button>
+        <button disabled={busy} onClick={() => chooseSample(newDraftGraph({
+          ...MULTI_SITE_NETWORK, layout: { ...MULTI_SITE_NETWORK.layout, constraints: [] },
+        }))}>三机房自动布局模板</button>
       </div>
       {usingText ? (
         <>
@@ -209,7 +233,8 @@ function GenerateTab({ themes, llmEnabled }: { themes: Theme[]; llmEnabled: bool
             onChange={(e) => { setDescription(e.target.value); setDraft(null); }} />
           <div className="option-grid">
             <label>图纸类型 <select value={diagramType} onChange={(e) => { setDiagramType(e.target.value); setDraft(null); }}>
-              <option value="network_topology">网络拓扑</option><option value="business_architecture">业务架构</option>
+              <option value="auto">自动识别</option><option value="network_topology">网络拓扑</option>
+              <option value="business_architecture">业务架构</option>
             </select></label>
             <label>绘图主题 <select value={options.themeId ?? ''} onChange={(e) => changeOption('themeId', e.target.value)}>
               <option value="">按需求选择</option>{themes.map(({ id, name }) => <option key={id} value={id}>{name}</option>)}
@@ -224,7 +249,8 @@ function GenerateTab({ themes, llmEnabled }: { themes: Theme[]; llmEnabled: bool
           </div>
         </>
       ) : (
-        <textarea aria-label="Graph JSON" rows={14} value={text} onChange={(e) => setText(e.target.value)} spellCheck={false} />
+        <textarea aria-label="Graph JSON" rows={14} value={text}
+          onChange={(e) => { setText(e.target.value); setErr(null); }} spellCheck={false} />
       )}
       {iconGraph && <DraftIcons key={iconGraph.diagramId} graph={iconGraph} disabled={busy} onChange={(graph) => {
         if (usingText) setDraft((current) => current && { ...current, graph });
@@ -241,11 +267,21 @@ function GenerateTab({ themes, llmEnabled }: { themes: Theme[]; llmEnabled: bool
       {draft && usingText && (
         <details open={!draft.schemaValid || !result}>
           <summary>解析结果</summary>
+          {draft.layoutPlan && <p>布局模式 {draft.layoutPlan.layoutMode}{draft.layoutPlan.templateId && ` · ${draft.layoutPlan.templateId}`}</p>}
           <IssueList issues={[...(draft.semanticErrors ?? []), ...(draft.semanticWarnings ?? []),
             ...(draft.documentWarnings ?? draft.graph.warnings ?? [])]} />
           <button onClick={() => chooseSample(draft.graph)}>编辑 Graph JSON</button>
+          {draft.schemaValid && draft.status === 'NEEDS_CONFIRMATION' && (
+            <button disabled={busy} onClick={() => submit(false, true)}>确认所列关系并生成</button>
+          )}
           <pre>{JSON.stringify(draft.graph, null, 2)}</pre>
         </details>
+      )}
+      {candidate?.confirmationToken && (
+        <div className="toolbar">
+          <button disabled={busy} onClick={() => acceptDrawing(false)}>下载候选图</button>
+          <button disabled={busy} onClick={() => acceptDrawing(true)}>接受视觉提示并保存</button>
+        </div>
       )}
       {result && (
         <div className="ok" role="status">
@@ -254,7 +290,70 @@ function GenerateTab({ themes, llmEnabled }: { themes: Theme[]; llmEnabled: bool
           <IssueList issues={result.warnings ?? []} />
         </div>
       )}
-      <QualityPanel quality={result?.quality} />
+      <QualityPanel quality={result?.quality ?? candidate?.quality} />
+    </section>
+  );
+}
+
+function NativeTab() {
+  const [format, setFormat] = useState<NativeFormat>('mermaid');
+  const [source, setSource] = useState('');
+  const [layout, setLayout] = useState(false);
+  const [reference, setReference] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState('');
+  const [err, setErr] = useState<ApiError | null>(null);
+  const canLayout = format === 'xml' || format === 'mermaid';
+
+  async function convert() {
+    setBusy(true); setErr(null); setMessage('');
+    try {
+      let input: string | object = source;
+      if (format === 'semantic') {
+        try { input = JSON.parse(source); }
+        catch { throw new ApiError('LOCAL_JSON', '语义描述需要有效的 JSON'); }
+      }
+      const { file, warnings } = await api.convertDrawio(format, input, canLayout && layout);
+      const url = URL.createObjectURL(file);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'diagram.drawio';
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      setMessage(warnings ? '已下载 .drawio。官方转换返回了内容提示，请核对图纸。' : '已下载 .drawio');
+    } catch (error) {
+      setErr(error as ApiError);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <section>
+      <h2>源格式转换</h2>
+      <p className="hint">转换为可在 draw.io Desktop 编辑的文件。使用 Graph JSON 创建可管理版本的图纸。</p>
+      <div className="toolbar">
+        <label>源格式 <select value={format} onChange={(event) => {
+          setFormat(event.target.value as NativeFormat); setReference(''); setMessage(''); setErr(null);
+        }}>
+          <option value="mermaid">Mermaid</option><option value="semantic">流程图 / 泳道语义 JSON</option>
+          <option value="plantuml">PlantUML</option><option value="csv">draw.io CSV</option><option value="xml">draw.io XML</option>
+        </select></label>
+        {canLayout && <label className="check"><input type="checkbox" checked={layout}
+          onChange={(event) => setLayout(event.target.checked)} /> ELK 布局</label>}
+        {canLayout && <button onClick={() => {
+          void api.reference(format as 'xml' | 'mermaid').then(({ data }) => setReference(data.reference))
+            .catch((error) => setErr(error));
+        }}>官方格式说明</button>}
+      </div>
+      <textarea aria-label="绘图源内容" rows={12} spellCheck={false} value={source}
+        onChange={(event) => setSource(event.target.value)} />
+      <button className="primary" disabled={busy || !source.trim()} onClick={convert}>
+        {busy ? '转换中…' : '转换并下载 .drawio'}
+      </button>
+      <ErrorBox err={err} />
+      {message && <p className="ok" role="status">{message}</p>}
+      {reference && <details open><summary>官方格式说明</summary><pre>{reference}</pre></details>}
     </section>
   );
 }

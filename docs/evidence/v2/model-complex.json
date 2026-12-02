@@ -1,0 +1,121 @@
+{
+  "model": "qwen3.5:2b",
+  "inputSha256": "bf7b712f17b9466ada10d816bb1c72095b922b531a46a596215a87c331d6dc60",
+  "repetitions": 1,
+  "durationMs": {
+    "p50": 26265,
+    "p95": 27244
+  },
+  "caseFile": "v1_3_natural_language_complex.json",
+  "cases": [
+    {
+      "id": "V13-L01",
+      "schemaValid": true,
+      "semanticValid": true,
+      "rendered": true,
+      "parseRequestId": "f20e0cc474a6437a96e1a27df6231a40",
+      "parseMs": 27225,
+      "confirmationQuestions": [],
+      "requiresConfirmation": false,
+      "sourceReview": "explicit_clauses",
+      "tokenUsage": {
+        "prompt_tokens": 993,
+        "completion_tokens": 1126,
+        "total_tokens": 2119
+      },
+      "drawRequestId": "71a4880b5d8248c4acc9946ec90f8125",
+      "toolCalls": [
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "open_drawio_xml",
+          "operation": "elk",
+          "result": "ok",
+          "durationMs": 5,
+          "inputSha256": "601d92fbd2f3f9edbf785def5675365fe35ad7cc25f9959b1379f1bd173e5daa",
+          "outputSha256": "18716baac02d5fc92eca9c773b3e607a00dd4aee8da9e53892f4c20c5a1f7cc1",
+          "outputBytes": 2476
+        }
+      ],
+      "status": "DELIVERED",
+      "artifactHash": "f0c8be3dd43048207e3911e77e514e8896d8ebc786dfeef49a6b933a84c1c4eb",
+      "matchedShapes": 8,
+      "renderedNodes": 8,
+      "qualityWarnings": 0,
+      "nodes": [
+        8,
+        0,
+        0
+      ],
+      "edges": [
+        8,
+        0,
+        0
+      ],
+      "unrequestedPhysicalEdges": 0,
+      "stage": "DELIVERED",
+      "durationMs": 27244
+    },
+    {
+      "id": "V13-L02",
+      "schemaValid": true,
+      "semanticValid": true,
+      "rendered": false,
+      "parseRequestId": "97275d56dfe54a5a9c5ce19e9fb42dee",
+      "parseMs": 26264,
+      "confirmationQuestions": [
+        {
+          "code": "AMBIGUOUS_RELATION",
+          "message": "连线两端均有多个设备，请明确配对。",
+          "relatedIds": [],
+          "requiresConfirmation": true
+        }
+      ],
+      "requiresConfirmation": true,
+      "sourceReview": "explicit_clauses",
+      "tokenUsage": {
+        "prompt_tokens": 962,
+        "completion_tokens": 1089,
+        "total_tokens": 2051
+      },
+      "errors": [],
+      "nodes": [
+        5,
+        0,
+        0
+      ],
+      "edges": [
+        2,
+        0,
+        0
+      ],
+      "unrequestedPhysicalEdges": 0,
+      "stage": "CONFIRMATION",
+      "durationMs": 26265
+    }
+  ],
+  "total": 2,
+  "schemaValid": 2,
+  "semanticValid": 2,
+  "rendered": 1,
+  "nodes": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "correct": 13,
+    "extra": 0,
+    "missing": 0
+  },
+  "edges": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "correct": 10,
+    "extra": 0,
+    "missing": 0
+  },
+  "unrequestedPhysicalEdges": 0,
+  "matchedShapes": 8,
+  "renderedNodes": 8,
+  "patches": []
+}

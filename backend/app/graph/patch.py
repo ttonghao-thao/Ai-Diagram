@@ -15,7 +15,7 @@ from __future__ import annotations
 import json
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List
 
 import jsonschema
 from pydantic import ValidationError
@@ -29,7 +29,7 @@ _PATCH_VALIDATOR = jsonschema.Draft202012Validator(_PATCH_SCHEMA)
 
 UPDATABLE_NODE_KEYS = {"label", "style", "geometry", "manualLocked", "properties", "groupId"}
 UPDATABLE_GROUP_KEYS = {"label", "style", "geometry", "manualLocked", "parentId"}
-UPDATABLE_EDGE_KEYS = {"label", "sourcePort", "targetPort", "waypoints", "style"}
+UPDATABLE_EDGE_KEYS = {"label", "sourcePort", "targetPort", "bandwidth", "waypoints", "style"}
 EDGE_ENDPOINT_KEYS = {"source", "target", "kind", "direction"}  # reconnect class
 
 
@@ -235,6 +235,9 @@ def preview_patch(doc: GraphDocument, patch: Dict[str, Any]) -> PatchPreview:
                     edge.direction = changes["direction"]
                 if "label" in changes:
                     edge.label = changes["label"]
+                for field in ("sourcePort", "targetPort", "bandwidth"):
+                    if field in changes:
+                        setattr(edge, field, changes[field])
                 if "waypoints" in changes:
                     edge.waypoints = _validated_waypoints(changes["waypoints"])
                 if "style" in changes:

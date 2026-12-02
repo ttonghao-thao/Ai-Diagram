@@ -13,6 +13,8 @@
 # so at worst they add harmless build-context weight.
 .git
 .gitignore
+.drawio-mcp
+**/.venv
 **/node_modules
 **/dist
 **/__pycache__
@@ -21,3 +23,5 @@
 .env
 *.local
 .DS_Store
+**/._*
+**/out

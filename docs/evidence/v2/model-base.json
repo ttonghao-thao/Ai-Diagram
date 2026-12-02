@@ -1,0 +1,1520 @@
+{
+  "model": "qwen3.5:2b",
+  "inputSha256": "562307e211ea0db5edca1209656e4d514869a48a6de59519e2224fc79b00afe7",
+  "repetitions": 1,
+  "durationMs": {
+    "p50": 14133,
+    "p95": 20259
+  },
+  "caseFile": "v1_2_natural_language.json",
+  "cases": [
+    {
+      "id": "L01",
+      "schemaValid": true,
+      "semanticValid": true,
+      "rendered": true,
+      "parseRequestId": "99cf5c7b43af4fadb001ae0138fd337d",
+      "parseMs": 10252,
+      "confirmationQuestions": [],
+      "requiresConfirmation": false,
+      "sourceReview": "explicit_clauses",
+      "tokenUsage": {
+        "prompt_tokens": 908,
+        "completion_tokens": 396,
+        "total_tokens": 1304
+      },
+      "drawRequestId": "c1518e6e8147425d8ec7be9f14424743",
+      "toolCalls": [
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "open_drawio_xml",
+          "operation": "elk",
+          "result": "ok",
+          "durationMs": 4,
+          "inputSha256": "c776faf1b675d1b27327d9140b84516efba5dbaf44bf555f3284aa18af3fb059",
+          "outputSha256": "cc73a31ac2f6594f080ed1d7259b1b31e537dc2244036b7e5ec8c5c6b7e3e8f6",
+          "outputBytes": 1770
+        }
+      ],
+      "status": "DELIVERED",
+      "artifactHash": "a0597ce20b8e42b72b913ae5c1e782ad172f8ebb0577d314699d8dcbb53d07d4",
+      "matchedShapes": 3,
+      "renderedNodes": 3,
+      "qualityWarnings": 0,
+      "nodes": [
+        3,
+        0,
+        0
+      ],
+      "edges": [
+        2,
+        0,
+        0
+      ],
+      "unrequestedPhysicalEdges": 0,
+      "stage": "DELIVERED",
+      "durationMs": 10265
+    },
+    {
+      "id": "L02",
+      "schemaValid": true,
+      "semanticValid": true,
+      "rendered": true,
+      "parseRequestId": "3d6e72278adf4a23a5531420f0806960",
+      "parseMs": 20248,
+      "confirmationQuestions": [],
+      "requiresConfirmation": false,
+      "sourceReview": "explicit_clauses",
+      "tokenUsage": {
+        "prompt_tokens": 926,
+        "completion_tokens": 815,
+        "total_tokens": 1741
+      },
+      "drawRequestId": "faad48aa10484de8a6e7e6e47d5e1521",
+      "toolCalls": [
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "open_drawio_xml",
+          "operation": "default",
+          "result": "ok",
+          "durationMs": 2,
+          "inputSha256": "8ee422411679934ff5ec0490bb917d98bb4d0324cb2a96f90301f3c12410e7c2",
+          "outputSha256": "43f1331fb42765419b7e63cc1a8724fabe2746965042edb54d102d678c680388",
+          "outputBytes": 1690
+        }
+      ],
+      "status": "DELIVERED",
+      "artifactHash": "bbba1fb08af94d8f2c97d205f5db032ec00c9fca3b36afa6f7be8e3703470b6c",
+      "matchedShapes": 4,
+      "renderedNodes": 4,
+      "qualityWarnings": 0,
+      "nodes": [
+        4,
+        0,
+        0
+      ],
+      "edges": [
+        3,
+        0,
+        0
+      ],
+      "unrequestedPhysicalEdges": 0,
+      "stage": "DELIVERED",
+      "durationMs": 20259
+    },
+    {
+      "id": "L03",
+      "schemaValid": true,
+      "semanticValid": true,
+      "rendered": true,
+      "parseRequestId": "d1506cb2a8384a6a97d45f96208455c2",
+      "parseMs": 13834,
+      "confirmationQuestions": [],
+      "requiresConfirmation": false,
+      "sourceReview": "explicit_clauses",
+      "tokenUsage": {
+        "prompt_tokens": 921,
+        "completion_tokens": 551,
+        "total_tokens": 1472
+      },
+      "drawRequestId": "56f84592db914a8fb940069b7011898a",
+      "toolCalls": [
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "open_drawio_xml",
+          "operation": "elk",
+          "result": "ok",
+          "durationMs": 3,
+          "inputSha256": "c7b52a586f7a284408bd3fdc71998f6da702789cee23a9b28735acf836edba3c",
+          "outputSha256": "458e7bfa1cac00262c1eb7abf147597064d9f9eb7a2f78bf6cc3d7805a23af8d",
+          "outputBytes": 1918
+        }
+      ],
+      "status": "DELIVERED",
+      "artifactHash": "bdbcb5d134630333c01793f6cf3c430f03ce1039763823d0bb25f34f2925b9a1",
+      "matchedShapes": 4,
+      "renderedNodes": 4,
+      "qualityWarnings": 0,
+      "nodes": [
+        4,
+        0,
+        0
+      ],
+      "edges": [
+        3,
+        0,
+        0
+      ],
+      "unrequestedPhysicalEdges": 0,
+      "stage": "DELIVERED",
+      "durationMs": 13847
+    },
+    {
+      "id": "L04",
+      "schemaValid": true,
+      "semanticValid": true,
+      "rendered": true,
+      "parseRequestId": "6fbf3a158d7b4382bc9dbd96c7111582",
+      "parseMs": 14978,
+      "confirmationQuestions": [],
+      "requiresConfirmation": false,
+      "sourceReview": "explicit_clauses",
+      "tokenUsage": {
+        "prompt_tokens": 916,
+        "completion_tokens": 618,
+        "total_tokens": 1534
+      },
+      "drawRequestId": "2c4727d44d204b7d9e51eced889887b0",
+      "toolCalls": [
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "open_drawio_xml",
+          "operation": "elk",
+          "result": "ok",
+          "durationMs": 3,
+          "inputSha256": "bed893ae7d08402ca1e444f66f37b1a3b774f0dd8d9c228eb71a68c4489fb59c",
+          "outputSha256": "48cea84a5f7d9aa5a8da871a7a10fcda01bbab7395534390c728fecdb220ad48",
+          "outputBytes": 1708
+        }
+      ],
+      "status": "DELIVERED",
+      "artifactHash": "2d539b8743ad9c42e611c597ce43d45ccc7143ea0bc3d0220dea375bc63b6bf9",
+      "matchedShapes": 3,
+      "renderedNodes": 3,
+      "qualityWarnings": 0,
+      "nodes": [
+        3,
+        0,
+        0
+      ],
+      "edges": [
+        2,
+        0,
+        0
+      ],
+      "unrequestedPhysicalEdges": 0,
+      "stage": "DELIVERED",
+      "durationMs": 14990
+    },
+    {
+      "id": "L05",
+      "schemaValid": true,
+      "semanticValid": true,
+      "rendered": true,
+      "parseRequestId": "00b0e07c0a5b40b8a10552b16c9cae20",
+      "parseMs": 18753,
+      "confirmationQuestions": [],
+      "requiresConfirmation": false,
+      "sourceReview": "explicit_clauses",
+      "tokenUsage": {
+        "prompt_tokens": 925,
+        "completion_tokens": 777,
+        "total_tokens": 1702
+      },
+      "drawRequestId": "2b69ca310c594b49961b98c231a6c639",
+      "toolCalls": [
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "open_drawio_xml",
+          "operation": "elk",
+          "result": "ok",
+          "durationMs": 3,
+          "inputSha256": "80c871a11d93821c9d467aeee385b94bb74fe7d412ba8fffd8dcee5e904a0952",
+          "outputSha256": "4f9d163ccb7a7119dfb616412058dc56fa4d3055fe7a4650fa0c8ee390922896",
+          "outputBytes": 1914
+        }
+      ],
+      "status": "DELIVERED",
+      "artifactHash": "952591e84d2702489d15e92c6be4d01f9a2e89f4d9b04731b9bf132b6e93b8b3",
+      "matchedShapes": 4,
+      "renderedNodes": 4,
+      "qualityWarnings": 0,
+      "nodes": [
+        4,
+        0,
+        0
+      ],
+      "edges": [
+        3,
+        0,
+        0
+      ],
+      "unrequestedPhysicalEdges": 0,
+      "stage": "DELIVERED",
+      "durationMs": 18765
+    },
+    {
+      "id": "L06",
+      "schemaValid": true,
+      "semanticValid": true,
+      "rendered": true,
+      "parseRequestId": "bdb08a9c6b974d6ca570d011516ffd5a",
+      "parseMs": 14136,
+      "confirmationQuestions": [],
+      "requiresConfirmation": false,
+      "sourceReview": "explicit_clauses",
+      "tokenUsage": {
+        "prompt_tokens": 921,
+        "completion_tokens": 584,
+        "total_tokens": 1505
+      },
+      "drawRequestId": "f801fd242ef946efa52faf2cc7affd08",
+      "toolCalls": [
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "search_shapes",
+          "operation": "default",
+          "result": "ok",
+          "durationMs": 1,
+          "inputSha256": "84ac0ffa88713d5daa49022d369436d42af72d3091dc57adb108266dc1d52aab",
+          "outputSha256": "d5fe553932758b0f9e3cd99c89b73a9b47f707873a5a5b9288dc6ce66cf88678",
+          "outputBytes": 2686
+        },
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "search_shapes",
+          "operation": "default",
+          "result": "ok",
+          "durationMs": 1,
+          "inputSha256": "e57c017da2d705f5498eb086c7fe50082285f78d604de4eb4692747e3af224dd",
+          "outputSha256": "b2cb5076b4014c838ed3ed77592a1a41aac63058901d756a85696174f246105d",
+          "outputBytes": 2540
+        },
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "open_drawio_xml",
+          "operation": "elk",
+          "result": "ok",
+          "durationMs": 3,
+          "inputSha256": "79e9c808707e360b77958229b39dc4aabf4dfe8660fe0377d40938d9a5b42b4f",
+          "outputSha256": "f4e32fe9d0925a59aa92fd0c877f0aad1926be2854553eeeda8444e3ff9b0f73",
+          "outputBytes": 1736
+        }
+      ],
+      "status": "DELIVERED_WITH_WARNINGS",
+      "artifactHash": "871f19eb9e436d201415de56dc5f5b4b04a70c57d847336cf489382c77422794",
+      "matchedShapes": 1,
+      "renderedNodes": 3,
+      "qualityWarnings": 2,
+      "nodes": [
+        3,
+        0,
+        0
+      ],
+      "edges": [
+        2,
+        0,
+        0
+      ],
+      "unrequestedPhysicalEdges": 0,
+      "stage": "DELIVERED",
+      "durationMs": 14150
+    },
+    {
+      "id": "L07",
+      "schemaValid": true,
+      "semanticValid": true,
+      "rendered": true,
+      "parseRequestId": "cb5e3e029a8c4ea18f80367bdc3a54b7",
+      "parseMs": 14908,
+      "confirmationQuestions": [],
+      "requiresConfirmation": false,
+      "sourceReview": "explicit_clauses",
+      "tokenUsage": {
+        "prompt_tokens": 924,
+        "completion_tokens": 613,
+        "total_tokens": 1537
+      },
+      "drawRequestId": "6e6bc124312e46bc841002c4a46cfde9",
+      "toolCalls": [
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "open_drawio_xml",
+          "operation": "default",
+          "result": "ok",
+          "durationMs": 1,
+          "inputSha256": "e86d2dce582311912479199b242f5cec3b44eb0d21675855330cb1ac97a60165",
+          "outputSha256": "4df71d498c1741ffe0fdd9360087b0bcac973a4a6fce64d766fbfd32d8b6345d",
+          "outputBytes": 1384
+        }
+      ],
+      "status": "DELIVERED_WITH_WARNINGS",
+      "artifactHash": "09782984c6a7e013e939294c11d6765738d759386126ef0c257a6661301b03b8",
+      "matchedShapes": 0,
+      "renderedNodes": 3,
+      "qualityWarnings": 3,
+      "nodes": [
+        3,
+        0,
+        0
+      ],
+      "edges": [
+        2,
+        0,
+        0
+      ],
+      "unrequestedPhysicalEdges": 0,
+      "stage": "DELIVERED",
+      "durationMs": 14918
+    },
+    {
+      "id": "L08",
+      "schemaValid": true,
+      "semanticValid": true,
+      "rendered": true,
+      "parseRequestId": "ab2d4f44077f440bbfaafea3dd7ba587",
+      "parseMs": 10950,
+      "confirmationQuestions": [],
+      "requiresConfirmation": false,
+      "sourceReview": "explicit_clauses",
+      "tokenUsage": {
+        "prompt_tokens": 912,
+        "completion_tokens": 433,
+        "total_tokens": 1345
+      },
+      "drawRequestId": "75bbd46f9ae5434fa2de77ac51662d82",
+      "toolCalls": [
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "open_drawio_xml",
+          "operation": "elk",
+          "result": "ok",
+          "durationMs": 3,
+          "inputSha256": "9dfcb611e414d4b13683469acd6a79557db0ef61fc944990a64a4ddb36719913",
+          "outputSha256": "f68a984f9d953da1f27d33259b42c59a5e4d6ac01d6d9252a86000a00093aaf1",
+          "outputBytes": 1740
+        }
+      ],
+      "status": "DELIVERED",
+      "artifactHash": "2a843023c1269e375273f24a62dc0e4280356a70bddffdc1b3af58ac4d310d41",
+      "matchedShapes": 3,
+      "renderedNodes": 3,
+      "qualityWarnings": 0,
+      "nodes": [
+        3,
+        0,
+        0
+      ],
+      "edges": [
+        2,
+        0,
+        0
+      ],
+      "unrequestedPhysicalEdges": 0,
+      "stage": "DELIVERED",
+      "durationMs": 10962
+    },
+    {
+      "id": "L09",
+      "schemaValid": true,
+      "semanticValid": true,
+      "rendered": true,
+      "parseRequestId": "327a819fd2b7412b86b5c5c1dc835bea",
+      "parseMs": 14121,
+      "confirmationQuestions": [],
+      "requiresConfirmation": false,
+      "sourceReview": "explicit_clauses",
+      "tokenUsage": {
+        "prompt_tokens": 919,
+        "completion_tokens": 566,
+        "total_tokens": 1485
+      },
+      "drawRequestId": "1fa324ac527147f0a5e7f43fd1501244",
+      "toolCalls": [
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "open_drawio_xml",
+          "operation": "elk",
+          "result": "ok",
+          "durationMs": 3,
+          "inputSha256": "35cf60853646f9c9ffbc258b67b7d21f889b29434a9a6fb57fdba6250c83579c",
+          "outputSha256": "3246f855065b65c75bfb6964005b30dfcf9e7869f8132ce32db3499aceace299",
+          "outputBytes": 1886
+        }
+      ],
+      "status": "DELIVERED",
+      "artifactHash": "527781fa3c0b3bfe1ead022239a66cf84bb15a287c9d79a4414d07dc7aa1f607",
+      "matchedShapes": 4,
+      "renderedNodes": 4,
+      "qualityWarnings": 0,
+      "nodes": [
+        4,
+        0,
+        0
+      ],
+      "edges": [
+        2,
+        0,
+        0
+      ],
+      "unrequestedPhysicalEdges": 0,
+      "stage": "DELIVERED",
+      "durationMs": 14133
+    },
+    {
+      "id": "L10",
+      "schemaValid": true,
+      "semanticValid": true,
+      "rendered": true,
+      "parseRequestId": "e61bf482c6164bc8b3f3b985d5365b23",
+      "parseMs": 7859,
+      "confirmationQuestions": [],
+      "requiresConfirmation": false,
+      "sourceReview": "explicit_clauses",
+      "tokenUsage": {
+        "prompt_tokens": 913,
+        "completion_tokens": 304,
+        "total_tokens": 1217
+      },
+      "drawRequestId": "367062e137ad45938cb5a531f4971a2f",
+      "toolCalls": [
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "open_drawio_xml",
+          "operation": "elk",
+          "result": "ok",
+          "durationMs": 3,
+          "inputSha256": "c72d8099cd34af1c60c3db46b06fe88b28aa76a76ab95ab082d15a45f5dc2e4e",
+          "outputSha256": "c9aa207754f2d5cae4006e4a0d66dada54b4a62c1bd51cb96f5217a7d640a148",
+          "outputBytes": 1602
+        }
+      ],
+      "status": "DELIVERED",
+      "artifactHash": "b62e56a5190e8ef28da650cae75890765263562f971a0b79b9e462e86ade2687",
+      "matchedShapes": 2,
+      "renderedNodes": 2,
+      "qualityWarnings": 0,
+      "nodes": [
+        2,
+        0,
+        0
+      ],
+      "edges": [
+        1,
+        0,
+        0
+      ],
+      "unrequestedPhysicalEdges": 0,
+      "stage": "DELIVERED",
+      "durationMs": 7871
+    },
+    {
+      "id": "L11",
+      "schemaValid": true,
+      "semanticValid": true,
+      "rendered": true,
+      "parseRequestId": "f0ca5c506d5d400895a417ecd7613636",
+      "parseMs": 15877,
+      "confirmationQuestions": [],
+      "requiresConfirmation": false,
+      "sourceReview": "explicit_clauses",
+      "tokenUsage": {
+        "prompt_tokens": 921,
+        "completion_tokens": 635,
+        "total_tokens": 1556
+      },
+      "drawRequestId": "966e3db1b33f4b5ca81bb6e502c7b707",
+      "toolCalls": [
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "open_drawio_xml",
+          "operation": "elk",
+          "result": "ok",
+          "durationMs": 3,
+          "inputSha256": "934b921ff6608b34503a6a66d76595aada1dc8dc66ab51e3756f661688ff01b5",
+          "outputSha256": "294a29779f110b8abc6167737ba7d14f415e2363d0862535eb8b3dc0a2e28372",
+          "outputBytes": 1664
+        }
+      ],
+      "status": "DELIVERED_WITH_WARNINGS",
+      "artifactHash": "2a92855fffc9273eed482cd0581e490516fc90695c3b931d2327fa9be8ea178a",
+      "matchedShapes": 1,
+      "renderedNodes": 3,
+      "qualityWarnings": 2,
+      "nodes": [
+        3,
+        0,
+        0
+      ],
+      "edges": [
+        2,
+        0,
+        0
+      ],
+      "unrequestedPhysicalEdges": 0,
+      "stage": "DELIVERED",
+      "durationMs": 15889
+    },
+    {
+      "id": "L12",
+      "schemaValid": true,
+      "semanticValid": true,
+      "rendered": true,
+      "parseRequestId": "9efdf66b74e04521b9c8fc3b1e673eaf",
+      "parseMs": 14461,
+      "confirmationQuestions": [],
+      "requiresConfirmation": false,
+      "sourceReview": "explicit_clauses",
+      "tokenUsage": {
+        "prompt_tokens": 916,
+        "completion_tokens": 576,
+        "total_tokens": 1492
+      },
+      "drawRequestId": "87f896ed7917416e8c52e44e50eea68c",
+      "toolCalls": [
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "open_drawio_xml",
+          "operation": "elk",
+          "result": "ok",
+          "durationMs": 4,
+          "inputSha256": "ee97e37a6882a10b5d55e979e16bb6324ccb02a3cd56f043dcf67064775f070e",
+          "outputSha256": "727f0b60dbe07a4fc6b00ff5e1b8ea3c261b10df26acdac1396f4535233b86b0",
+          "outputBytes": 1738
+        }
+      ],
+      "status": "DELIVERED",
+      "artifactHash": "0395a44cb1a89aa862f84c23c25e1aceca08a2cd9fcfa8e2104735598fcf9413",
+      "matchedShapes": 3,
+      "renderedNodes": 3,
+      "qualityWarnings": 0,
+      "nodes": [
+        3,
+        0,
+        0
+      ],
+      "edges": [
+        2,
+        0,
+        0
+      ],
+      "unrequestedPhysicalEdges": 0,
+      "stage": "DELIVERED",
+      "durationMs": 14474
+    },
+    {
+      "id": "L13",
+      "schemaValid": true,
+      "semanticValid": true,
+      "rendered": true,
+      "parseRequestId": "1928797be1474f1eb4221c46fc6fd8db",
+      "parseMs": 15093,
+      "confirmationQuestions": [],
+      "requiresConfirmation": false,
+      "sourceReview": "explicit_clauses",
+      "tokenUsage": {
+        "prompt_tokens": 923,
+        "completion_tokens": 614,
+        "total_tokens": 1537
+      },
+      "drawRequestId": "37b3881056d44887af601c7dcef929dd",
+      "toolCalls": [
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "open_drawio_xml",
+          "operation": "elk",
+          "result": "ok",
+          "durationMs": 4,
+          "inputSha256": "56afb23e584df154fc33540f46a736c10f95c347630c83090028065ef2e64c89",
+          "outputSha256": "a0f0e3f63654bf929c9ad1e37fd52a12a8f2e40bf5eb31a89ddbd68017da42a9",
+          "outputBytes": 1772
+        }
+      ],
+      "status": "DELIVERED",
+      "artifactHash": "af45eb83173e91ebf8b936f33f1787928f8d8c81a300e1e848dfbae3bf7a7e09",
+      "matchedShapes": 3,
+      "renderedNodes": 3,
+      "qualityWarnings": 0,
+      "nodes": [
+        3,
+        0,
+        0
+      ],
+      "edges": [
+        2,
+        0,
+        0
+      ],
+      "unrequestedPhysicalEdges": 0,
+      "stage": "DELIVERED",
+      "durationMs": 15107
+    },
+    {
+      "id": "L14",
+      "schemaValid": true,
+      "semanticValid": true,
+      "rendered": true,
+      "parseRequestId": "efb8393009784acfa3da8a59194873b9",
+      "parseMs": 15938,
+      "confirmationQuestions": [],
+      "requiresConfirmation": false,
+      "sourceReview": "explicit_clauses",
+      "tokenUsage": {
+        "prompt_tokens": 914,
+        "completion_tokens": 637,
+        "total_tokens": 1551
+      },
+      "drawRequestId": "7d332fdb2f1145989ec5662baab35eb5",
+      "toolCalls": [
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "open_drawio_xml",
+          "operation": "elk",
+          "result": "ok",
+          "durationMs": 3,
+          "inputSha256": "479b10dd0eaf4f4133b24e07c9cb7c8c391330ab285924eb455694941e46b819",
+          "outputSha256": "00c61deec4ce2163cab561a0abd93abba7010c93c200144934a4fbdfee910e86",
+          "outputBytes": 1396
+        }
+      ],
+      "status": "DELIVERED",
+      "artifactHash": "fd2d467b77bca85a14765de80452e28f86d1d5c673f4d06b73d6616295df786d",
+      "matchedShapes": 3,
+      "renderedNodes": 3,
+      "qualityWarnings": 0,
+      "nodes": [
+        3,
+        0,
+        0
+      ],
+      "edges": [
+        0,
+        0,
+        0
+      ],
+      "unrequestedPhysicalEdges": 0,
+      "stage": "DELIVERED",
+      "durationMs": 15948
+    },
+    {
+      "id": "L15",
+      "schemaValid": true,
+      "semanticValid": true,
+      "rendered": true,
+      "parseRequestId": "05d79b268c4543dd854e69117ebaea4e",
+      "parseMs": 14169,
+      "confirmationQuestions": [],
+      "requiresConfirmation": false,
+      "sourceReview": "explicit_clauses",
+      "tokenUsage": {
+        "prompt_tokens": 916,
+        "completion_tokens": 564,
+        "total_tokens": 1480
+      },
+      "drawRequestId": "46e16616e8cd4f019c1e1ab0c72bee16",
+      "toolCalls": [
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "open_drawio_xml",
+          "operation": "elk",
+          "result": "ok",
+          "durationMs": 5,
+          "inputSha256": "daada5201beee0076036f7d12c9a7b9952075455170606d73fc1dc0beb774af1",
+          "outputSha256": "fa547f85c62bb9b1bc644fca78fb9e50548d25a17bbb6239ba57e496478f89bd",
+          "outputBytes": 1760
+        }
+      ],
+      "status": "DELIVERED",
+      "artifactHash": "cc4a832d91b503e4e342277d9266d8c0536658265cc85a46de9c688c8db6eae3",
+      "matchedShapes": 2,
+      "renderedNodes": 2,
+      "qualityWarnings": 0,
+      "nodes": [
+        2,
+        0,
+        0
+      ],
+      "edges": [
+        1,
+        0,
+        0
+      ],
+      "unrequestedPhysicalEdges": 0,
+      "stage": "DELIVERED",
+      "durationMs": 14182
+    },
+    {
+      "id": "L16",
+      "schemaValid": true,
+      "semanticValid": true,
+      "rendered": true,
+      "parseRequestId": "4e7b5cffcff842bba52e8505a1acc85b",
+      "parseMs": 16605,
+      "confirmationQuestions": [],
+      "requiresConfirmation": false,
+      "sourceReview": "explicit_clauses",
+      "tokenUsage": {
+        "prompt_tokens": 921,
+        "completion_tokens": 686,
+        "total_tokens": 1607
+      },
+      "drawRequestId": "279d7eb8ba6f48d881bc567251321c63",
+      "toolCalls": [
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "open_drawio_xml",
+          "operation": "default",
+          "result": "ok",
+          "durationMs": 1,
+          "inputSha256": "bbe7e8cee5237835e58aea3eb6ee1dde044a73031445a91cc07163f8d84c2612",
+          "outputSha256": "3360b36676af5fdf26398f88ef5cbd53629940fedd2a1c17e2a05e6be61f658b",
+          "outputBytes": 1628
+        }
+      ],
+      "status": "DELIVERED",
+      "artifactHash": "2a6a43a8c3bb37a3f811a0ad9a1cb78c16f48cb208399fe46e409c6d3810a3c0",
+      "matchedShapes": 3,
+      "renderedNodes": 3,
+      "qualityWarnings": 0,
+      "nodes": [
+        3,
+        0,
+        0
+      ],
+      "edges": [
+        2,
+        0,
+        0
+      ],
+      "unrequestedPhysicalEdges": 0,
+      "stage": "DELIVERED",
+      "durationMs": 16615
+    },
+    {
+      "id": "L17",
+      "schemaValid": true,
+      "semanticValid": true,
+      "rendered": true,
+      "parseRequestId": "9a7fbbad400140018b52ebae2a553806",
+      "parseMs": 13995,
+      "confirmationQuestions": [],
+      "requiresConfirmation": false,
+      "sourceReview": "explicit_clauses",
+      "tokenUsage": {
+        "prompt_tokens": 916,
+        "completion_tokens": 555,
+        "total_tokens": 1471
+      },
+      "drawRequestId": "58921905c12242c1a6ee93835cc016e8",
+      "toolCalls": [
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "open_drawio_xml",
+          "operation": "default",
+          "result": "ok",
+          "durationMs": 1,
+          "inputSha256": "31b3797bef59f6894f22ea920e604f147ecf0cbdc54d0eb138300f91f77a7019",
+          "outputSha256": "8fad239c53ad88dab2179ba82eb39dd26e34deb0329cda6c283185ac3217c23a",
+          "outputBytes": 1684
+        }
+      ],
+      "status": "DELIVERED",
+      "artifactHash": "26b1171a50b3b925d4669b1edca3c87899a0a1f16baf74edbd10f1f0a1162993",
+      "matchedShapes": 3,
+      "renderedNodes": 3,
+      "qualityWarnings": 0,
+      "nodes": [
+        3,
+        0,
+        0
+      ],
+      "edges": [
+        1,
+        0,
+        0
+      ],
+      "unrequestedPhysicalEdges": 0,
+      "stage": "DELIVERED",
+      "durationMs": 14006
+    },
+    {
+      "id": "L18",
+      "schemaValid": true,
+      "semanticValid": true,
+      "rendered": true,
+      "parseRequestId": "d6ff298d803048fb9015fb5d41a40302",
+      "parseMs": 10949,
+      "confirmationQuestions": [],
+      "requiresConfirmation": false,
+      "sourceReview": "explicit_clauses",
+      "tokenUsage": {
+        "prompt_tokens": 916,
+        "completion_tokens": 427,
+        "total_tokens": 1343
+      },
+      "drawRequestId": "0d1a7bce493348ee801b8f2a1d63a07e",
+      "toolCalls": [
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "open_drawio_xml",
+          "operation": "elk",
+          "result": "ok",
+          "durationMs": 6,
+          "inputSha256": "475630947aba4fa5041c95569d03b526ac6e27f1612fb6003f6912f4c8dce886",
+          "outputSha256": "35b89238f60459039d297c291c7f8d7d0c806997d488e883bea83d3d78740259",
+          "outputBytes": 1668
+        }
+      ],
+      "status": "DELIVERED",
+      "artifactHash": "8429fe318147c561210329450bbeafe21be40e2560377bd127ce931b368807a9",
+      "matchedShapes": 2,
+      "renderedNodes": 2,
+      "qualityWarnings": 0,
+      "nodes": [
+        2,
+        0,
+        0
+      ],
+      "edges": [
+        1,
+        0,
+        0
+      ],
+      "unrequestedPhysicalEdges": 0,
+      "stage": "DELIVERED",
+      "durationMs": 10965
+    },
+    {
+      "id": "L19",
+      "schemaValid": true,
+      "semanticValid": true,
+      "rendered": true,
+      "parseRequestId": "ebd935966c4847258b6da749e83c3c7f",
+      "parseMs": 21121,
+      "confirmationQuestions": [],
+      "requiresConfirmation": false,
+      "sourceReview": "explicit_clauses",
+      "tokenUsage": {
+        "prompt_tokens": 915,
+        "completion_tokens": 857,
+        "total_tokens": 1772
+      },
+      "drawRequestId": "d07b431255d24c46805b764fce0f82f4",
+      "toolCalls": [
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "open_drawio_xml",
+          "operation": "elk",
+          "result": "ok",
+          "durationMs": 4,
+          "inputSha256": "1ed6565ae2780bc43c63c3ae8bdbd1e4fcaa351d8dd8a40ba185597f5bc71796",
+          "outputSha256": "dbceaf6ecef111b5c70cf09ccb66e3921600dc3212383d7b743d9c69184875eb",
+          "outputBytes": 1698
+        }
+      ],
+      "status": "DELIVERED",
+      "artifactHash": "e8f71c1496d1eb2fc22d0106dc518de546c0d50735f74c8b251fb56a2253cec2",
+      "matchedShapes": 3,
+      "renderedNodes": 3,
+      "qualityWarnings": 0,
+      "nodes": [
+        3,
+        0,
+        0
+      ],
+      "edges": [
+        2,
+        0,
+        0
+      ],
+      "unrequestedPhysicalEdges": 0,
+      "stage": "DELIVERED",
+      "durationMs": 21134
+    },
+    {
+      "id": "L20",
+      "schemaValid": true,
+      "semanticValid": true,
+      "rendered": true,
+      "parseRequestId": "e0b0829904dc4533a2374c6ab4ebeed9",
+      "parseMs": 15102,
+      "confirmationQuestions": [],
+      "requiresConfirmation": false,
+      "sourceReview": "explicit_clauses",
+      "tokenUsage": {
+        "prompt_tokens": 921,
+        "completion_tokens": 606,
+        "total_tokens": 1527
+      },
+      "drawRequestId": "e7f3282aa6144a28b6d5059ad1f612de",
+      "toolCalls": [
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "open_drawio_xml",
+          "operation": "elk",
+          "result": "ok",
+          "durationMs": 3,
+          "inputSha256": "2c1e64469301cb16abc503c9de674acc62813d7f3a9c63b41db3faa54eb95264",
+          "outputSha256": "616785ac64109f29d9c497481beadee2dbc65dd9c3489b4ffcff7f83cc7e25cf",
+          "outputBytes": 1706
+        }
+      ],
+      "status": "DELIVERED",
+      "artifactHash": "3549d4e0cd4f359367e5fba52941acd9b7a03aeedd1690695ed0b93493b9955f",
+      "matchedShapes": 3,
+      "renderedNodes": 3,
+      "qualityWarnings": 0,
+      "nodes": [
+        3,
+        0,
+        0
+      ],
+      "edges": [
+        2,
+        0,
+        0
+      ],
+      "unrequestedPhysicalEdges": 0,
+      "stage": "DELIVERED",
+      "durationMs": 15114
+    },
+    {
+      "id": "L21",
+      "schemaValid": true,
+      "semanticValid": true,
+      "rendered": true,
+      "parseRequestId": "96460bf6a4cd4483bff065672463217e",
+      "parseMs": 10201,
+      "confirmationQuestions": [],
+      "requiresConfirmation": false,
+      "sourceReview": "explicit_clauses",
+      "tokenUsage": {
+        "prompt_tokens": 912,
+        "completion_tokens": 398,
+        "total_tokens": 1310
+      },
+      "drawRequestId": "c593746d9bbc4ab6a84586a38255579b",
+      "toolCalls": [
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "open_drawio_xml",
+          "operation": "elk",
+          "result": "ok",
+          "durationMs": 3,
+          "inputSha256": "f872c21a74891d9c2cf65c4b89d915c3a937afaab749c4b4276d70c0a63c874e",
+          "outputSha256": "f7d8cc630e395ae48fa6ea35236129747ada3bc3ae56c4609ab5111c0d27ea05",
+          "outputBytes": 1578
+        }
+      ],
+      "status": "DELIVERED",
+      "artifactHash": "0e8da33a19d5839d854c51a3cd1554a43991635ae1397c7cc0b7f62357f54a9e",
+      "matchedShapes": 2,
+      "renderedNodes": 2,
+      "qualityWarnings": 0,
+      "nodes": [
+        2,
+        0,
+        0
+      ],
+      "edges": [
+        1,
+        0,
+        0
+      ],
+      "unrequestedPhysicalEdges": 0,
+      "stage": "DELIVERED",
+      "durationMs": 10212
+    },
+    {
+      "id": "L22",
+      "schemaValid": true,
+      "semanticValid": true,
+      "rendered": true,
+      "parseRequestId": "4a045b8beb624bb39023a38e933e516c",
+      "parseMs": 10670,
+      "confirmationQuestions": [],
+      "requiresConfirmation": false,
+      "sourceReview": "explicit_clauses",
+      "tokenUsage": {
+        "prompt_tokens": 917,
+        "completion_tokens": 422,
+        "total_tokens": 1339
+      },
+      "drawRequestId": "89c7542e5ab941bbb72e04d16171506c",
+      "toolCalls": [
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "open_drawio_xml",
+          "operation": "elk",
+          "result": "ok",
+          "durationMs": 3,
+          "inputSha256": "a4c2f681907aab1e6d4aaeb053da7e904707e74fbf940ecdd725eec5bfd2fd64",
+          "outputSha256": "4143830c55c1f458fcc58871b544e19b627db8aa5273a6b6fec16f7cae860f2b",
+          "outputBytes": 1506
+        }
+      ],
+      "status": "DELIVERED",
+      "artifactHash": "e85b7fe5722289f6248d53a979c9d4027e823e3861cfe039a82fa4715cb5a762",
+      "matchedShapes": 3,
+      "renderedNodes": 3,
+      "qualityWarnings": 0,
+      "nodes": [
+        3,
+        0,
+        0
+      ],
+      "edges": [
+        2,
+        0,
+        0
+      ],
+      "unrequestedPhysicalEdges": 0,
+      "stage": "DELIVERED",
+      "durationMs": 10682
+    },
+    {
+      "id": "L23",
+      "schemaValid": true,
+      "semanticValid": true,
+      "rendered": true,
+      "parseRequestId": "2be29dce865d4a6d889d34a49e1cdce1",
+      "parseMs": 10485,
+      "confirmationQuestions": [],
+      "requiresConfirmation": false,
+      "sourceReview": "explicit_clauses",
+      "tokenUsage": {
+        "prompt_tokens": 911,
+        "completion_tokens": 416,
+        "total_tokens": 1327
+      },
+      "drawRequestId": "28359f7e9fc4479b941759895d39d868",
+      "toolCalls": [
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "open_drawio_xml",
+          "operation": "elk",
+          "result": "ok",
+          "durationMs": 3,
+          "inputSha256": "aec54de007a07691f7721f41b4d1caeca0f974ebf8c1d0bd7bfe0888f0409eb6",
+          "outputSha256": "d781f9ade7d9e32c81d819c591e9c508b72e98cf46ccfc77b9f0f417c03fa630",
+          "outputBytes": 1554
+        }
+      ],
+      "status": "DELIVERED",
+      "artifactHash": "163cbf2bd1d483cba6a826fe4a8f7e290aa3af0cc90f3c39238dd3515f747cb9",
+      "matchedShapes": 3,
+      "renderedNodes": 3,
+      "qualityWarnings": 0,
+      "nodes": [
+        3,
+        0,
+        0
+      ],
+      "edges": [
+        2,
+        0,
+        0
+      ],
+      "unrequestedPhysicalEdges": 0,
+      "stage": "DELIVERED",
+      "durationMs": 10496
+    },
+    {
+      "id": "L24",
+      "schemaValid": true,
+      "semanticValid": true,
+      "rendered": true,
+      "parseRequestId": "6d6fe05b66db44198df80a923b6c4c29",
+      "parseMs": 17967,
+      "confirmationQuestions": [],
+      "requiresConfirmation": false,
+      "sourceReview": "explicit_clauses",
+      "tokenUsage": {
+        "prompt_tokens": 913,
+        "completion_tokens": 725,
+        "total_tokens": 1638
+      },
+      "drawRequestId": "0b473a8b72f64e6c907330228605e10a",
+      "toolCalls": [
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "open_drawio_xml",
+          "operation": "default",
+          "result": "ok",
+          "durationMs": 1,
+          "inputSha256": "01bec84fd355cc2567c7579a0debe72b3a66c1f9254b48e23ad2f5dad737430c",
+          "outputSha256": "293e0212356bd890b726995fe3c89c7ea6123e8bc94ac79b99828d9b3ef45d9e",
+          "outputBytes": 1408
+        }
+      ],
+      "status": "DELIVERED",
+      "artifactHash": "6bbffc0d5a7cc9164544daf23acbc9dcc046f5a7d478ad5f84b469f3f53c1d71",
+      "matchedShapes": 3,
+      "renderedNodes": 3,
+      "qualityWarnings": 0,
+      "nodes": [
+        3,
+        0,
+        0
+      ],
+      "edges": [
+        2,
+        0,
+        0
+      ],
+      "unrequestedPhysicalEdges": 0,
+      "stage": "DELIVERED",
+      "durationMs": 17976
+    },
+    {
+      "id": "L25",
+      "schemaValid": true,
+      "semanticValid": true,
+      "rendered": true,
+      "parseRequestId": "8cbcb39340614456976017406665181f",
+      "parseMs": 13911,
+      "confirmationQuestions": [],
+      "requiresConfirmation": false,
+      "sourceReview": "explicit_clauses",
+      "tokenUsage": {
+        "prompt_tokens": 916,
+        "completion_tokens": 576,
+        "total_tokens": 1492
+      },
+      "drawRequestId": "98bcf4096f7c4b2aa0bf715d5e7aaca1",
+      "toolCalls": [
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "open_drawio_xml",
+          "operation": "elk",
+          "result": "ok",
+          "durationMs": 3,
+          "inputSha256": "2fb24806adec02672fc4ce0c2548dc5b6360a8c9fb7671e0f091c7ae75193e0a",
+          "outputSha256": "10e6f335d0289db81d51bf86d2a441fa085ce735c2995778cbbeb86e130ed6ad",
+          "outputBytes": 1628
+        }
+      ],
+      "status": "DELIVERED",
+      "artifactHash": "638edfe13588fc3c540c74746f36029765e08f621dbee77ac6fa303b73e4066b",
+      "matchedShapes": 3,
+      "renderedNodes": 3,
+      "qualityWarnings": 0,
+      "nodes": [
+        3,
+        0,
+        0
+      ],
+      "edges": [
+        2,
+        0,
+        0
+      ],
+      "unrequestedPhysicalEdges": 0,
+      "stage": "DELIVERED",
+      "durationMs": 13923
+    },
+    {
+      "id": "L26",
+      "schemaValid": true,
+      "semanticValid": true,
+      "rendered": true,
+      "parseRequestId": "9b9eba0db03740558eed9ad25ea7ab08",
+      "parseMs": 7261,
+      "confirmationQuestions": [],
+      "requiresConfirmation": false,
+      "sourceReview": "explicit_clauses",
+      "tokenUsage": {
+        "prompt_tokens": 909,
+        "completion_tokens": 280,
+        "total_tokens": 1189
+      },
+      "drawRequestId": "40b651b966e54506a0d2a68a82195905",
+      "toolCalls": [
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "open_drawio_xml",
+          "operation": "elk",
+          "result": "ok",
+          "durationMs": 4,
+          "inputSha256": "8c7572f259fed10332693dfc05eb01de004bdf4e9c73d5eeb7af41a64c1568e5",
+          "outputSha256": "8655e07c270a9c8b58a357a4e553e5a23978ef3788eaae886988d003a82794d3",
+          "outputBytes": 1524
+        }
+      ],
+      "status": "DELIVERED",
+      "artifactHash": "025510bfd7af43e7fe0d6a68e61d6da506c1c1389b240ee469d516b3162aa236",
+      "matchedShapes": 2,
+      "renderedNodes": 2,
+      "qualityWarnings": 0,
+      "nodes": [
+        2,
+        0,
+        0
+      ],
+      "edges": [
+        1,
+        0,
+        0
+      ],
+      "unrequestedPhysicalEdges": 0,
+      "stage": "DELIVERED",
+      "durationMs": 7273
+    },
+    {
+      "id": "L27",
+      "schemaValid": true,
+      "semanticValid": true,
+      "rendered": true,
+      "parseRequestId": "aff20182b18e4555847ae3faad3623cc",
+      "parseMs": 10157,
+      "confirmationQuestions": [],
+      "requiresConfirmation": false,
+      "sourceReview": "explicit_clauses",
+      "tokenUsage": {
+        "prompt_tokens": 910,
+        "completion_tokens": 398,
+        "total_tokens": 1308
+      },
+      "drawRequestId": "fd7ba83dd1e54fa0840cb44863336a26",
+      "toolCalls": [
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "open_drawio_xml",
+          "operation": "elk",
+          "result": "ok",
+          "durationMs": 3,
+          "inputSha256": "fe7894e2ea0306f81d0ce8fff5c74362fa885e661c55a82933b5ff6c64b21fba",
+          "outputSha256": "f217b8234bb2ca560ee1deab090fd4a7e2e86589d6b043fa447950c61810eb1f",
+          "outputBytes": 1398
+        }
+      ],
+      "status": "DELIVERED",
+      "artifactHash": "3b1289966b4f5a5f6b6b3bf1442ee473a8a4332b79da6a1a62a078e2c722fbac",
+      "matchedShapes": 2,
+      "renderedNodes": 2,
+      "qualityWarnings": 0,
+      "nodes": [
+        2,
+        0,
+        0
+      ],
+      "edges": [
+        1,
+        0,
+        0
+      ],
+      "unrequestedPhysicalEdges": 0,
+      "stage": "DELIVERED",
+      "durationMs": 10168
+    },
+    {
+      "id": "L28",
+      "schemaValid": true,
+      "semanticValid": true,
+      "rendered": true,
+      "parseRequestId": "750937dd06d248d89a43d3d292466aa2",
+      "parseMs": 11673,
+      "confirmationQuestions": [],
+      "requiresConfirmation": false,
+      "sourceReview": "explicit_clauses",
+      "tokenUsage": {
+        "prompt_tokens": 911,
+        "completion_tokens": 461,
+        "total_tokens": 1372
+      },
+      "drawRequestId": "6dd940e0ac3946a18c7a2014003f9479",
+      "toolCalls": [
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "open_drawio_xml",
+          "operation": "elk",
+          "result": "ok",
+          "durationMs": 2,
+          "inputSha256": "8e4f5cdd390033e1cc8a977d0684d6fbbb4d6cc7342b4fb090a81b953de78764",
+          "outputSha256": "098302e74ebe98acecb904aa7ed448e60e2f06ee52649930fc49e3fd6d871190",
+          "outputBytes": 1050
+        }
+      ],
+      "status": "DELIVERED",
+      "artifactHash": "f7d5625606e82271373db0ea40bd2d709cfe4c3e464628b59ea37dc37e74a130",
+      "matchedShapes": 2,
+      "renderedNodes": 2,
+      "qualityWarnings": 0,
+      "nodes": [
+        2,
+        0,
+        0
+      ],
+      "edges": [
+        0,
+        0,
+        0
+      ],
+      "unrequestedPhysicalEdges": 0,
+      "stage": "DELIVERED",
+      "durationMs": 11682
+    },
+    {
+      "id": "L29",
+      "schemaValid": true,
+      "semanticValid": true,
+      "rendered": true,
+      "parseRequestId": "0643ff02ac144c41959363aabd4077e7",
+      "parseMs": 14223,
+      "confirmationQuestions": [],
+      "requiresConfirmation": false,
+      "sourceReview": "explicit_clauses",
+      "tokenUsage": {
+        "prompt_tokens": 915,
+        "completion_tokens": 568,
+        "total_tokens": 1483
+      },
+      "drawRequestId": "5f359b854c244234b68251c9d62f4ec0",
+      "toolCalls": [
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "open_drawio_xml",
+          "operation": "elk",
+          "result": "ok",
+          "durationMs": 3,
+          "inputSha256": "d1e3a05050ecd4adec0f1b929380351df5f3e23d202c2577ac0996fdea5d6d61",
+          "outputSha256": "25d7b02bc609099e8c4fdb1ca03f332314de10270fb232e730896221f28ae0fb",
+          "outputBytes": 1630
+        }
+      ],
+      "status": "DELIVERED",
+      "artifactHash": "a3daa773843237f98fe5b0d793e7bb8ad9456854bdf27468dad04aa171612506",
+      "matchedShapes": 4,
+      "renderedNodes": 4,
+      "qualityWarnings": 0,
+      "nodes": [
+        4,
+        0,
+        0
+      ],
+      "edges": [
+        3,
+        0,
+        0
+      ],
+      "unrequestedPhysicalEdges": 0,
+      "stage": "DELIVERED",
+      "durationMs": 14235
+    },
+    {
+      "id": "L30",
+      "schemaValid": true,
+      "semanticValid": true,
+      "rendered": true,
+      "parseRequestId": "b7d6f123a41543f89cce06aa500234ec",
+      "parseMs": 13592,
+      "confirmationQuestions": [],
+      "requiresConfirmation": false,
+      "sourceReview": "explicit_clauses",
+      "tokenUsage": {
+        "prompt_tokens": 922,
+        "completion_tokens": 544,
+        "total_tokens": 1466
+      },
+      "drawRequestId": "190366abd2dc43a6ac73f3886ca9c6e3",
+      "toolCalls": [
+        {
+          "server": "tool",
+          "version": "1.13.1",
+          "tool": "open_drawio_xml",
+          "operation": "elk",
+          "result": "ok",
+          "durationMs": 3,
+          "inputSha256": "2f7db465ba8affc28769224bd284754e5f3bed57fbb467af9a93fd1947209f8b",
+          "outputSha256": "a16c63e592a6ea0245bb923d166e9dd78efbb99101d43c6632602ce29fd7c058",
+          "outputBytes": 1552
+        }
+      ],
+      "status": "DELIVERED",
+      "artifactHash": "0bdc03879db2348b03ed6e6c7109aba2222280dd9ffc956464a7471e72aeccc2",
+      "matchedShapes": 3,
+      "renderedNodes": 3,
+      "qualityWarnings": 0,
+      "nodes": [
+        3,
+        0,
+        0
+      ],
+      "edges": [
+        2,
+        0,
+        0
+      ],
+      "unrequestedPhysicalEdges": 0,
+      "stage": "DELIVERED",
+      "durationMs": 13603
+    }
+  ],
+  "total": 30,
+  "schemaValid": 30,
+  "semanticValid": 30,
+  "rendered": 30,
+  "nodes": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "correct": 88,
+    "extra": 0,
+    "missing": 0
+  },
+  "edges": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "correct": 53,
+    "extra": 0,
+    "missing": 0
+  },
+  "unrequestedPhysicalEdges": 0,
+  "matchedShapes": 81,
+  "renderedNodes": 88,
+  "patches": [
+    {
+      "id": "M01",
+      "pass": true,
+      "patchRequestId": "8dd4eb46d7c64ff09a00cfa7b4ec019c",
+      "saved": true,
+      "durationMs": 2501
+    },
+    {
+      "id": "M02",
+      "pass": true,
+      "patchRequestId": "41636aec929b48e383e42b4b9dceb00d",
+      "saved": true,
+      "durationMs": 5670
+    },
+    {
+      "id": "M03",
+      "pass": true,
+      "patchRequestId": "f818423fb8d142b88e6bffd962619277",
+      "saved": true,
+      "durationMs": 2983
+    }
+  ]
+}

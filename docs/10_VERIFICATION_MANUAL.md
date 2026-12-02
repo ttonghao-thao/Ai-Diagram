@@ -1,42 +1,48 @@
 # 验证手册
 
-本文件维护执行方法。各次实际运行和当前未通过项见 [当前状态](../CURRENT_STATUS.md)。原始场景和编号在 [Phase 0–2 用例清单](archive/06_TEST_ACCEPTANCE.md)、[V1.2 用例](archive/12_V1_2_IMPLEMENTATION.md) 和 [V1.3 建议门槛](archive/13_V1_3_OPTIMIZATION_PLAN.md#91-建议质量门槛非实测)。
+以下步骤从仓库根目录执行。实际环境、路径证据和未决项见 [状态](../CURRENT_STATUS.md) 和 [实施记录](../IMPLEMENTATION_REPORT.md)。
 
-## 自动化与路由
+## 自动化
 
-先按 [本地启动](../README.md#本地启动) 安装依赖。从仓库根目录执行。
+按 [裸机开发](../README.md#裸机开发) 安装依赖和固定的官方服务。
 
 ```bash
-.venv/bin/python scripts/validate_fixtures.py
-npm --prefix renderer test
 .venv/bin/python -m pytest backend/tests -o addopts='' -q
+.venv/bin/python scripts/validate_fixtures.py
 npm --prefix frontend run build
-.venv/bin/python scripts/benchmark_v1_3_routing.py --xsd --output /tmp/v1_3_routing.json
-(cd renderer/vendor/drawio-mcp && shasum -a 256 -c SHA256SUMS)
 ```
 
-`--xsd` 依赖 `xmllint`。断网验证需隔离进程或容器网络。路由对照用同一 Graph，分别检查三种引擎的节点几何、cell ID、分组、端点、受保护路径与质量指标。
+MCP 测试使用实际官方 stdio 进程，覆盖工具发现、工具调用、源格式、路由、暂停进程后的超时和重连、上传和编辑。模型协议的单元测试和版式验收各有独立证据。
 
-## 真实模型
+## 工作台与真实模型
 
-通过 [部署配置](09_DEPLOYMENT.md#3-环境变量) 将 `LLM_ENABLED=true`、`LLM_PROVIDER=openai` 和真实服务信息注入环境。基础集含 30 条生成、3 条 Patch，复杂集单独计 2 条生成。基础集和复杂集均需保留失败样本。使用下面命令跑带原文复核的路径。
+启动配置真实 OpenAI-compatible 模型的隔离 Studio。以下探针会创建合成图纸和测试版本。工作台验证需要 Playwright 和可执行的 Chromium 或 Chrome。
 
 ```bash
-.venv/bin/python scripts/verify_v1_2_model.py --review-draft --output /tmp/model-base.json
-.venv/bin/python scripts/verify_v1_2_model.py --review-draft --cases fixtures/acceptance/v1_3_natural_language_complex.json --output /tmp/model-complex.json
+.venv/bin/python -m pip install playwright
+.venv/bin/python -m playwright install chromium
+.venv/bin/python scripts/verify_mcp_workbench.py --base-url http://127.0.0.1:8000
+.venv/bin/python scripts/verify_model_corpus.py --base-url http://127.0.0.1:8000 --model "$LLM_MODEL" --output /tmp/model-base.json --artifacts /tmp/model-evidence
+.venv/bin/python scripts/verify_model_corpus.py --base-url http://127.0.0.1:8000 --model "$LLM_MODEL" --cases fixtures/acceptance/v1_3_natural_language_complex.json --output /tmp/model-complex.json --artifacts /tmp/model-evidence
+.venv/bin/python scripts/verify_professional_drawings.py --base-url http://127.0.0.1:8000 --output /tmp/graph-evidence
+curl -fsSL https://viewer.diagrams.net/js/viewer-static.min.js -o /tmp/viewer-static.min.js
+PYTHONPATH=backend .venv/bin/python scripts/render_drawing_evidence.py --viewer /tmp/viewer-static.min.js --output /tmp/graph-rendering /tmp/graph-evidence/{enterprise,three-sites,iptv,parallel}.drawio
 ```
 
-评估节点名称和类型、边端点和类型、未请求的物理边、确认状态和渲染。素材非兜底覆盖率需补人工标注才能用于明确图标准确率。Patch 基础集只验证标准操作和 Graph 预览，另用实际 REST 预览、应用、导出并核对历史哈希。原生 `json_schema` 和兼容模式分别记录供应商 HTTP 结果。
+用 `X-Request-Id` 与图纸质量记录核对 `studio.log`。模型基础集保留 30 条生成和 3 条 Patch，复杂集保留 2 条。确认用例保持分母。已确认 Graph 测试绕过模型，并单独验证首次和修正后的原生图纸。Viewer 对合成样例截图，直接读设备、标签和线路的渲染状态，再为文件与图片计算摘要。
+
+## Compose 验证
+
+1. 按 [部署](09_DEPLOYMENT.md) 构建启动，检查 `/health` 中两个官方会话都就绪。
+2. 工作台生成网络及业务样例并下载。核对宿主的 SQLite、版本文件、工具日志和访问日志。创建三机房精确布局，核对 28 个节点、5 个分组、48 条连接及原始层级与次序约束。
+3. 重建容器并复核原图纸 SHA-256、个人素材与收藏。存量环境先备份，再检查首版下载和续编。
+4. 用同一镜像启动一个 `--network none` 的验证容器，在容器内检查 `/health`、生成并下载网络图纸，再转换 Mermaid 时序图。
 
 ## Windows Desktop 验收
 
-在真实 Windows 和用户实际 draw.io Desktop 版本执行。归档的浏览器、程序模拟回存和容器结果可供对照。
+在实际 Windows 系统及目标 draw.io Desktop 版本执行。记录系统版本、Desktop 版本、文件 SHA-256、分步结果和实屏证据。
 
-1. 从网络与业务 Graph 生成两张图并记录 SHA-256。使用 Desktop 确认节点、分组、文字和连线可以独立编辑，原生图标、标签和线策略正常。增加 [多组多主题样例](../out/v1_2_network.drawio)及一份多页文件。
-2. 改节点名、位置、缩放、线端点与手工折点，保存、重新打开。分别覆盖压缩和普通文件。上传后检查回导差异、警告和明确的目标页，再提交为 `desktop_import`。
-3. 从工作台预览并确认局部 Patch，下载并用 Desktop 再打开。核对旧对象位置、未知 cell、非目标页、手工折点和源文件。通过版本页回滚，校验新版内容和被引用历史版本的哈希相同。
-4. 记录日期、Windows / Desktop 版本、输入输出哈希、分步 PASS / FAIL / BLOCKED、截图和缺陷。任一人工场景缺证据时保持对应验收项未通过。
-
-## 部署验证
-
-按 [部署手册](09_DEPLOYMENT.md)执行。区分本机进程、隔离 Docker 和目标服务。实际生成下载一份样例，在宿主核对版本、SQLite 与日志，重启后验证历史文件摘要。迁移验收需使用保留的源卷验证复制和回退。
+1. 从工作台生成网络、业务和多机房图纸，核对原生图标、分组、标签和连线可分别选中。增加源格式转换中需要交付的一类样本。
+2. 改名、移动节点、拖动线端点和折点，加入未知原生形状并保存，关闭后再打开。覆盖压缩和未压缩，以及带其他页面的文件。
+3. 回导后核对位置、样式、端点、折点和未知对象差异。确认新版本，生成 Patch，再在 Desktop 打开新版本核对效果。
+4. 回滚后对比历史 SHA-256，验证原版本及未编辑页仍可取得。记录遇到的字体、第三方 stencil 和样式差异。

@@ -1,27 +1,17 @@
-# 已确认技术决策
+# 现行技术决策
 
-本表维护仍有效的约束和设计方向。已实现程度以及暂时的兼容默认值见 [当前状态](CURRENT_STATUS.md)。纠偏经过见 [历史纠偏](LESSONS_LEARNED.md)。
-
-## 产品与绘图
-
-| 编号 | 当前要求 | 依据 |
+| 编号 | 决策 | 依据 |
 |---|---|---|
-| D-01 | 原生 `.drawio` 为交付，节点、组、文字和连线独立可编辑。独立的 Windows draw.io Desktop 负责打开、编辑和保存 | [原始范围 D-01、D-06](docs/archive/00_SCOPE_AND_DECISIONS.md#3-已确定的设计决策不得擅自改变) |
-| D-02 | 服务端负责文件生成、下载、上传与版本。服务端操控 Windows GUI、服务器部署 draw.io、全功能 Web 画布、PPTX、VSDX 和 EDDX 产品输出在当前范围外 | [原始范围](docs/archive/00_SCOPE_AND_DECISIONS.md) · [V1.3 §1](docs/archive/13_V1_3_OPTIMIZATION_PLAN.md#1-执行摘要) |
-| D-03 | LLM 只产出 GraphDocument 或 GraphPatch 的语义内容。由程序决定 XML、几何、布局、样式校验及版本写入 | [图契约](docs/02_GRAPH_AND_PATCH.md) |
-| D-04 | ELK.js 承担首次自动层级布局。点位、组与边的局部调整优先保留手工布局和锁定约束 | [原始范围 D-04](docs/archive/00_SCOPE_AND_DECISIONS.md#3-已确定的设计决策不得擅自改变) |
-| D-05 | GraphDocument 为语义主模型。Desktop 回存后，原始 XML 连同 ID 映射和视觉状态是图形事实。继续编辑定向更新受影响 cell | [原始范围 D-05、D-10](docs/archive/00_SCOPE_AND_DECISIONS.md#3-已确定的设计决策不得擅自改变) |
-| D-07 | Graph 确定性链路支持关掉模型运行，保留 Mock 与 OpenAI-compatible 适配，绘图与 GPU 解耦 | [原始范围 D-07](docs/archive/00_SCOPE_AND_DECISIONS.md#3-已确定的设计决策不得擅自改变) |
-| D-08 | 修改使用基线版本检查和预览、确认机制。历史快照不覆盖。未知 cell 保留或明确拒绝会破坏它的操作 | [原始范围](docs/archive/00_SCOPE_AND_DECISIONS.md) |
-| D-09 | 物理连接、IP、接口和端口以明确来源为准。明确数量逐台表达。类型不明用通用设备，未经确认的多对多配对需提示 | [原始范围](docs/archive/00_SCOPE_AND_DECISIONS.md) · [数量纠偏证据](docs/archive/IMPLEMENTATION_REPORT_2026-12-01.md#18-自然语言拓扑中的设备数量) |
-| D-11 | V1.3 在 React、FastAPI、Node Renderer 与 SQLite/文件边界内复用固定上游组件。MCP 协议和对外服务端属于独立课题。高级图纸类型先经过专属语义及回读验证 | [V1.3 §3、§6](docs/archive/13_V1_3_OPTIMIZATION_PLAN.md) |
+| D-01 | 官方 drawio-mcp 是唯一绘图引擎。Studio 启动时必须建立 Tool Server 和 App Server 的 stdio 会话。绘图在官方服务故障时返回明确错误 | 2026-12-02 引擎替换实施任务 · [集成源码](backend/app/services/mcp.py) |
+| D-02 | Tool Server 承担形状搜索、XML 布局、正交路由与分页。App Server 承担 Semantic 及有服务端 XML 的格式转换 | [上游契约与验证](IMPLEMENTATION_REPORT.md#官方工具及实际出口) |
+| D-03 | GraphDocument 和 GraphPatch 保留业务语义、校验及版本事务。模型提供意图，几何和线路由官方工具计算。独立格式保留原生文件交付 | [契约](docs/02_GRAPH_AND_PATCH.md) |
+| D-04 | 原生 `.drawio` 可下载并用 Windows Desktop 编辑。Desktop XML 提供图形事实，续编只改授权范围并保留非目标页和保护对象 | [架构](ARCHITECTURE.md) |
+| D-05 | 版本写入通过 `baseVersion`、预览和确认。回滚创建新版本。现有 SQLite、图纸文件和素材继续使用既有存储契约 | [API 和存储](docs/04_API_AND_STORAGE.md) |
+| D-06 | 明确设备数量逐台表达。物理关系、IP、接口和端口以已确认输入为准。未知类型和不明确配对供用户复核 | [语义检查](backend/app/graph/validate.py) · [原文复核](backend/app/llm/draft_review.py) |
+| D-07 | 上游安装固定 Git 提交及官方资源摘要。Compose 构建阶段取得依赖，运行中使用镜像内产物。密钥从部署环境注入，文件工具只访问暂存目录 | [部署](docs/09_DEPLOYMENT.md) |
+| D-08 | 公开模型端点接收必要的抽象语义，显式地址按现有逻辑脱敏。包含真实业务内容的部署使用受信任端点 | [模型适配](backend/app/llm/adapter.py) |
+| D-09 | DrawingPlan 引用 Graph 摘要。AUTO 调用官方 ELK，PRECISE 使用显式坐标或有限模板槽位，再经官方 XML 工具处理。模板容量或硬约束冲突需返回具体对象 | [计划](backend/app/services/drawing_plan.py) |
+| D-10 | 官方结果须通过语义和硬约束关口。视觉修正限定授权边，最多两轮。创建候选的严重视觉提示经用户确认后保存同一份原生文件 | [质量](backend/app/services/drawing_checks.py) · [API](docs/04_API_AND_STORAGE.md) |
+| D-11 | 固定语料分别统计模型草稿、确认、正式交付及绕过 LLM 的 Graph。图标真值、官方 Viewer 渲染、容器与 Windows 实机分别留证 | [验收手册](docs/10_VERIFICATION_MANUAL.md) |
 
-## 数据与部署
-
-- 宿主机持久化图纸库和日志，具体绑定与配置集中维护在 [部署手册](docs/09_DEPLOYMENT.md)。模型端点、模型名和凭据通过服务端环境配置。
-- 禁止记录密钥、账号凭据和完整内部拓扑。含真实内部拓扑的部署使用可信服务与最少必要输入。XML 禁用 DTD 和外部实体，控制上传和解压资源。
-- 正式验收分开记录自动化、浏览器、隔离容器、目标部署与真实 Windows Desktop。手工编辑、保存和回导必须实际验证。[验证手册](docs/10_VERIFICATION_MANUAL.md)
-
-## 文档变更
-
-新决策附来源和兼容性影响。被替代的决策转入归档或标注替代条目。核查结果进入对应权威文档，暂未决定的事项留在状态台账。
+业务约束不满足时由 Studio 返回冲突。专项能力范围、离线容器和实机证据见 [当前状态](CURRENT_STATUS.md)。

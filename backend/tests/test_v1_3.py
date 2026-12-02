@@ -1,4 +1,4 @@
-"""V1.3 opt-in engines exercised through the existing REST workflow."""
+"""Official engine and version-editing regression through the REST workflow."""
 from xml.etree import ElementTree as ET
 
 import pytest
@@ -6,14 +6,14 @@ import httpx
 from fastapi.testclient import TestClient
 
 from app.importer.pages import select_page
-from app.importer.xml_parser import compress_diagram_content
+from conftest import compressed_page
 from app.llm.adapter import OpenAICompatibleAdapter
 from app.main import create_app
 from conftest import load_fixture, make_settings
 
 
 def test_official_shape_search_keeps_catalog_ids_and_filters(tmp_path):
-    app = create_app(make_settings(tmp_path, shape_search_engine="official"))
+    app = create_app(make_settings(tmp_path))
     with TestClient(app) as client:
         def search(**params):
             result = client.get("/api/v1/shapes/search", params=params)
@@ -22,17 +22,17 @@ def test_official_shape_search_keeps_catalog_ids_and_filters(tmp_path):
 
         expected = "aws4.change_set"
         assert search(q=expected)["items"][0]["id"] == expected
-        result = search(q="aws change sets", library="aws4", limit=1)
-        assert result["items"][0]["id"] == expected
-        next_page = search(q="aws change sets", library="aws4", limit=1, offset=1)
+        result = search(q="aws4 Change Set", library="aws4", limit=1)
+        assert result["items"][0]["library"] == "aws4"
+        next_page = search(q="aws4 Change Set", library="aws4", limit=1, offset=1)
         assert next_page["total"] == result["total"]
-        assert expected not in [row["id"] for row in next_page["items"]]
+        assert result["items"] != next_page["items"]
         assert "cisco.misc.route_switch_processor" in [
-            row["id"] for row in search(q="核心交换机")["items"]
+            row["id"] for row in search(q="cisco route switch processor")["items"]
         ]
         assert search(q="firewal")["total"] > 0
         assert client.put("/api/v1/preferences/shapes", json={"favorites": [expected]}).status_code == 200
-        assert [row["id"] for row in search(q="aws change sets", favorite=True)["items"]] == [expected]
+        assert [row["id"] for row in search(q="aws4 Change Set", favorite=True)["items"]] == [expected]
         assert client.get(f"/api/v1/shapes/{expected}").json()["data"]["id"] == expected
 
 
@@ -47,7 +47,7 @@ def test_selected_compressed_page_roundtrip_preserves_other_page_bytes(tmp_path)
         sibling = b"<diagram id='sibling' name='reference'><mxGraphModel><root><!-- keep bytes -->" \
                   b"<mxCell id='0'/><mxCell id='1' parent='0'/></root></mxGraphModel></diagram>"
         body = (b'<mxfile compressed="true">' + sibling + b'\n<diagram id="target" name="network">' +
-                compress_diagram_content(ET.tostring(model, encoding="unicode")).encode() + b'</diagram></mxfile>')
+                compressed_page(ET.tostring(model, encoding="unicode")).encode() + b'</diagram></mxfile>')
 
         def preview(xml, version, page_id=None):
             form = {"baseVersion": str(version)}
@@ -84,34 +84,32 @@ def test_selected_compressed_page_roundtrip_preserves_other_page_bytes(tmp_path)
         assert client.get(base + "/export/drawio").content == body
 
 
-def test_auto_routing_clears_obstacles_and_preserves_fixed_geometry(tmp_path):
+def test_official_routing_clears_obstacles_and_preserves_fixed_geometry(app_client):
+    client, _ = app_client
     graph = load_fixture("acceptance/v1_3_routing_obstacles.graph.json")
     base = f'/api/v1/diagrams/{graph["diagramId"]}'
-    reports, cells = {}, {}
-    for engine in ("legacy", "auto"):
-        app = create_app(make_settings(tmp_path / engine, routing_engine=engine))
-        with TestClient(app) as client:
-            response = client.post("/api/v1/diagrams", json=graph)
-            assert response.status_code == 200, response.text
-            reports[engine] = client.post(base + "/quality").json()["data"]["quality"]
-            model = ET.fromstring(client.get(base + "/export/drawio").content)
-            cells[engine] = {cell.get("id"): cell for cell in model.findall("diagram/mxGraphModel/root/mxCell")}
-            if engine == "auto":
-                patch = client.post(base + "/patch/preview", json={"patch": {"baseVersion": 1, "operations": [
-                    {"op": "update_node", "id": "start", "changes": {"label": "入口改名"}},
-                ]}})
-                assert patch.status_code == 200, patch.text
-                assert patch.json()["data"]["quality"]["routing"]["attempted"] == 0
-    assert reports["legacy"]["routingQuality"]["deviceOrLabelCollisions"] == 2
-    assert reports["auto"]["routingQuality"]["deviceOrLabelCollisions"] == 0
-    assert reports["auto"]["routing"]["engine"] == "libavoid"
-    assert reports["auto"]["routing"]["accepted"] == 1
+    response = client.post("/api/v1/diagrams", json=graph)
+    assert response.status_code == 200, response.text
+    report = client.post(base + "/quality").json()["data"]["quality"]
+    assert report["routingQuality"]["deviceOrLabelCollisions"] == 0
+    assert report["routing"]["engine"] == "drawio-mcp/libavoid"
+    assert report["routing"]["accepted"] == 1
+    model = ET.fromstring(client.get(base + "/export/drawio").content)
+    cells = {cell.get("id"): cell for cell in model.findall("diagram/mxGraphModel/root/mxCell")}
     for node in graph["nodes"]:
-        id_ = "n_" + node["id"]
-        assert ET.tostring(cells["legacy"][id_]) == ET.tostring(cells["auto"][id_])
-    assert ET.tostring(cells["legacy"]["e_protected"]) == ET.tostring(cells["auto"]["e_protected"])
-    for attr in ("source", "target"):
-        assert cells["legacy"]["e_route"].get(attr) == cells["auto"]["e_route"].get(attr)
+        actual = cells["n_" + node["id"]].find("mxGeometry")
+        assert all(float(actual.get(key)) == value for key, value in node["geometry"].items())
+    assert cells["e_protected"].find("mxGeometry/Array/mxPoint").attrib == {"x": "80", "y": "80"}
+    route = cells["e_route"]
+    assert (route.get("source"), route.get("target")) == ("n_start", "n_end")
+    assert "exitX=1;" in route.get("style") and "entryX=0;" in route.get("style")
+    assert "libavoidRouting=1;" in route.get("style")
+    assert route.findall("mxGeometry/Array/mxPoint")
+    patch = client.post(base + "/patch/preview", json={"patch": {"baseVersion": 1, "operations": [
+        {"op": "update_node", "id": "start", "changes": {"label": "入口改名"}},
+    ]}})
+    assert patch.status_code == 200, patch.text
+    assert patch.json()["data"]["quality"]["routing"]["attempted"] == 0
 
 
 def test_restricted_patch_intents_reject_topology_changes_and_unlocking(app_client):

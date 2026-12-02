@@ -3,14 +3,12 @@ version rollback, manualLocked preservation across import, and TS<->Python
 style-template consistency (behavioral sync check)."""
 from __future__ import annotations
 
-import json
-import subprocess
 from pathlib import Path
 
 from app.importer.model_map import graph_from_cells
 from app.importer.xml_parser import parse_drawio_bytes
-from app.schemas.api import ApiException, ErrorCode
-from tests.conftest import REPO_ROOT, load_fixture, make_settings
+from app.schemas.api import ErrorCode
+from tests.conftest import load_fixture, make_settings
 
 
 # ---------------------------------------------------------------------------
@@ -128,13 +126,13 @@ def test_import_preserves_manual_lock_flag(app_client) -> None:
 
 
 # ---------------------------------------------------------------------------
-# TS <-> Python template sync (behavioral + static)
+# Graph to official drawing and back
 # ---------------------------------------------------------------------------
 
-def _render_single_kind(kind: str) -> bytes:
+def _render_single_kind(client, kind: str) -> bytes:
     graph = {
         "schemaVersion": "1.0",
-        "diagramId": "sync_check",
+        "diagramId": "sync_" + kind,
         "name": "同步检查",
         "diagramType": "network_topology",
         "nodes": [{"id": "n1", "label": "节点", "kind": kind}],
@@ -142,32 +140,27 @@ def _render_single_kind(kind: str) -> bytes:
         "edges": [],
         "layout": {"algorithm": "layered", "direction": "DOWN", "preserveManualPositions": True},
     }
-    out = Path("/tmp") / f"sync_{kind}.drawio"
-    subprocess.run(
-        ["node", str(REPO_ROOT / "renderer/dist/src/cli.js"),
-         "generate", "--input", "/dev/stdin", "--output", str(out)],
-        input=json.dumps(graph).encode(), check=True, capture_output=True,
-    )
-    return out.read_bytes()
+    created = client.post("/api/v1/diagrams", json=graph)
+    assert created.status_code == 200, created.text
+    return client.get(f'/api/v1/diagrams/sync_{kind}/export/drawio').content
 
 
-def test_every_node_kind_roundtrips_through_importer(tmp_path) -> None:
-    """Behavioral sync check: what the TypeScript renderer stamps (aiKind)
-    must be restored by the Python importer for all ten kinds."""
+def test_every_node_kind_roundtrips_through_importer(app_client) -> None:
+    client, _ = app_client
     kinds = ["switch", "router", "firewall", "server", "vm", "cloud",
              "service", "database", "client", "generic"]
     for kind in kinds:
-        xml = _render_single_kind(kind)
+        xml = _render_single_kind(client, kind)
         parsed = parse_drawio_bytes(xml)
         result = graph_from_cells(parsed, "sync_check", "同步检查", "network_topology")
         assert result.graph.nodes[0].kind == kind, kind
         assert result.unknown_cells == []
 
 
-def test_catalog_mappings_reference_real_stencils() -> None:
-    from app.services.materials import bundled_shapes, theme_catalog
+def test_catalog_mappings_reference_real_stencils(app_client) -> None:
+    from app.services.materials import official_materials, theme_catalog
 
-    catalog = bundled_shapes()
+    catalog = official_materials(app_client[1].state.mcp.root)
     assert len(catalog) >= 1000
     for theme in theme_catalog().values():
         assert set(theme["devices"].values()) <= catalog.keys()

@@ -1,5 +1,5 @@
 """Map parsed draw.io cells back to the semantic GraphDocument and compute
-the diff against the currently stored graph (docs/03 section 5, docs/02 section 8).
+the diff against the currently stored graph.
 
 The uploaded XML is the source of truth for shapes; the derived graph is the
 semantic view used for validation, patching and diffing. Unknown cells are
@@ -9,6 +9,8 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass, field
+from html import unescape
+from urllib.parse import unquote
 from typing import Any, Dict, List, Optional, Tuple
 
 from pydantic import ValidationError
@@ -19,7 +21,7 @@ from app.schemas.graph import GraphDocument
 
 STYLE_KEY_PATTERN = re.compile(r"([A-Za-z0-9_-]+)=([^;]*)")
 
-# Reverse of the Phase 0.5 icon registry (aiKind is authoritative when present).
+# Recognize built-in styles in older Desktop files that lack aiKind.
 STENCIL_KIND_MAP = {
     "mxgraph.networks.switch": "switch",
     "mxgraph.networks.router": "router",
@@ -58,6 +60,13 @@ def parse_style(style: Optional[str]) -> Dict[str, str]:
             # bare flag like swimlane/ellipse — record under its own name
             result[part] = ""
     return result
+
+
+def cell_label(cell: ParsedCell) -> str:
+    value = cell.value or ""
+    if parse_style(cell.style).get("aiPlainLabel") == "1":
+        return unescape(re.sub(r"<br\s*/?>", "\n", value, flags=re.I))
+    return value
 
 
 def _kind_from_style(style: Optional[str]) -> Tuple[str, Optional[str]]:
@@ -162,7 +171,7 @@ def graph_from_cells(parsed: ParsedDrawio, diagram_id: str, diagram_name: str,
         abs_geo = parsed.absolute_geometry(cell)
         groups.append({
             "id": gid,
-            "label": cell.value or gid,
+            "label": cell_label(cell) or gid,
             "geometry": {
                 "x": abs_geo["x"] if abs_geo["x"] is not None else 0, "y": abs_geo["y"] if abs_geo["y"] is not None else 0,
                 "width": cell.geometry.width if cell.geometry and cell.geometry.width else 100,
@@ -197,7 +206,7 @@ def graph_from_cells(parsed: ParsedDrawio, diagram_id: str, diagram_name: str,
         abs_geo = parsed.absolute_geometry(cell)
         node: Dict[str, Any] = {
             "id": gid,
-            "label": cell.value or gid,
+            "label": cell_label(cell) or gid,
             "kind": kind,
             "properties": {},
             "geometry": {
@@ -227,7 +236,7 @@ def graph_from_cells(parsed: ParsedDrawio, diagram_id: str, diagram_name: str,
             continue
         eid = graph_id_for(cell, "edge")
         style_keys = parse_style(cell.style)
-        # Semantic markers stamped by the renderer are authoritative and make
+        # Studio semantic markers are authoritative and make
         # edge-type round-trips lossless; arrows remain only as a fallback
         # heuristic for edges drawn directly in Desktop (no aiKind), which
         # cannot distinguish logical/control/dependency — documented limit.
@@ -250,7 +259,16 @@ def graph_from_cells(parsed: ParsedDrawio, diagram_id: str, diagram_name: str,
             "kind": kind,
             "direction": direction,
         }
-        label = (cell.value or "").strip()
+        label = cell_label(cell).strip()
+        for name, key in (("sourcePort", "aiSourcePort"), ("targetPort", "aiTargetPort"), ("bandwidth", "aiBandwidth")):
+            if value := style_keys.get(key):
+                decoded = unquote(value)
+                if len(decoded) <= 100:
+                    edge[name] = decoded
+        if bandwidth := edge.get("bandwidth"):
+            label = "" if label == bandwidth else label.removesuffix("\n" + bandwidth)
+        if not label and style_keys.get("aiHiddenLabel"):
+            label = unquote(style_keys["aiHiddenLabel"])[:500]
         if label:
             edge["label"] = label
         if cell.geometry and cell.geometry.points:
@@ -315,6 +333,7 @@ class GraphDiff:
     edgeLabelChanged: List[Dict[str, Any]] = field(default_factory=list)
     edgeKindChanged: List[Dict[str, Any]] = field(default_factory=list)
     edgeDirectionChanged: List[Dict[str, Any]] = field(default_factory=list)
+    edgeAttributesChanged: List[Dict[str, Any]] = field(default_factory=list)
     groupAdded: List[str] = field(default_factory=list)
     groupRemoved: List[str] = field(default_factory=list)
     groupRenamed: List[Dict[str, Any]] = field(default_factory=list)
@@ -381,6 +400,10 @@ def diff_graphs(old: GraphDocument, new: GraphDocument, position_tolerance: floa
             diff.edgeKindChanged.append({"id": eid, "from": o.kind, "to": n.kind})
         if o.direction != n.direction:
             diff.edgeDirectionChanged.append({"id": eid, "from": o.direction, "to": n.direction})
+        attrs = {key: {"from": getattr(o, key), "to": getattr(n, key)}
+                 for key in ("sourcePort", "targetPort", "bandwidth") if getattr(o, key) != getattr(n, key)}
+        if attrs:
+            diff.edgeAttributesChanged.append({"id": eid, "changes": attrs})
     for eid in old_edges:
         if eid not in new_edges:
             diff.edgeRemoved.append(eid)

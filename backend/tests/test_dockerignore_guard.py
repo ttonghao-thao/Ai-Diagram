@@ -43,15 +43,15 @@ def test_dockerignore_keeps_all_runtime_files() -> None:
         "backend/app/llm/adapter.py",
         "backend/requirements.txt",
         "deploy/logging.json",
-        # renderer + frontend build inputs and lockfiles
-        "renderer/package.json",
-        "renderer/package-lock.json",
-        "renderer/src/cli.ts",
+        "backend/app/services/mcp.py",
+        "deploy/drawio-offline.mjs",
+        "deploy/install-drawio-mcp.sh",
         "frontend/package.json",
         "frontend/package-lock.json",
         "frontend/src/App.tsx",
         # runtime assets and contracts (prompts read schemas at runtime)
-        "renderer/assets/icons/README.md",
+        "assets/device-aliases.json",
+        "assets/previews/catalog.zip",
         "contracts/graph.schema.json",
         "contracts/patch.schema.json",
     ]
@@ -82,7 +82,7 @@ def test_dockerignore_never_excludes_directories_by_name() -> None:
 
 def test_dockerignore_keeps_every_runtime_tracked_file() -> None:
     """Strongest outcome check: sweep every git-tracked file under the
-    runtime-critical prefixes (backend/renderer/frontend/contracts) through
+    runtime-critical prefixes (backend, frontend, contracts and assets) through
     the matcher. Excluding non-runtime files (.gitignore, docs, ...) is fine."""
     import subprocess
 
@@ -90,7 +90,7 @@ def test_dockerignore_keeps_every_runtime_tracked_file() -> None:
         ["git", "ls-files"], cwd=REPO, capture_output=True, text=True, check=True,
     ).stdout.splitlines()
     assert len(tracked) > 80, "git ls-files returned an implausible list"
-    prefixes = ("backend/", "renderer/", "frontend/", "contracts/")
+    prefixes = ("backend/", "frontend/", "contracts/", "assets/")
     runtime = [f for f in tracked if f.startswith(prefixes)]
     assert len(runtime) > 60, f"implausible runtime file list: {len(runtime)}"
     patterns = (REPO / ".dockerignore").read_text(encoding="utf-8").splitlines()

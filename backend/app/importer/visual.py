@@ -16,6 +16,8 @@ def cell_mapping(graph: GraphDocument, mapping: Optional[dict] = None) -> dict:
 
 
 def shape_ref(style: dict) -> Optional[str]:
+    if style.get("aiShapeId"):
+        return style["aiShapeId"]
     native = style.get("shape", "")
     if not native.startswith("mxgraph."):
         return style.get("aiShapeId") if native == "image" else None
@@ -37,7 +39,6 @@ def visual_state(
     visual = {
         "themeId": (graph.appearance.themeId if graph.appearance else None) or graph.metadata.get("iconTheme")
         or ("cisco" if graph.diagramType == "network_topology" else "business"),
-        "catalogVersion": "2026-11.2",
         "nodes": {}, "groups": {}, "edges": {},
     }
     for name in ("nodes", "groups", "edges"):

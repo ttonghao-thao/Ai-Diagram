@@ -10,6 +10,7 @@ from app.llm.topology_text import (
     ALL_MEMBERS, ALTERNATIVE, MAX_EDGES, MAX_LABEL_LENGTH, MAX_NODES, NEGATIVE, QUALIFIED_SWITCH,
     counted_device_type, device_quantity, name_key, safe_id,
 )
+from app.llm.source_review import reconcile_explicit_source
 from app.schemas.graph import GraphDocument, GraphEdge, GraphNode, GraphWarning
 
 CLAUSES = re.compile(r"[。！？；，;!?,\n\r]|\.(?:\s|$)")
@@ -220,10 +221,11 @@ def _adjacent_mentions(clause: str, mentions: list[tuple[int, int, str]]) -> lis
     return connected
 
 
-def review_draft(text: str, doc: GraphDocument) -> None:
+def review_draft(text: str, doc: GraphDocument) -> str:
     """Confirm source-backed links and preserve unresolved topology for review."""
     source = _normal(text)
-    confirmed = _complete_quantities(text, doc)
+    explicit = reconcile_explicit_source(text, doc)
+    confirmed = _complete_quantities(text, doc) if not explicit else set()
     names = _names(doc, text)
     for clause in CLAUSES.split(source):
         if NEGATIVE.search(clause) or ALTERNATIVE.search(clause):
@@ -250,7 +252,7 @@ def review_draft(text: str, doc: GraphDocument) -> None:
                 confirmed.add(frozenset(left or right))
     warned = {tuple(warning.relatedIds or ()) for warning in doc.warnings if warning.code == "AMBIGUOUS_RELATION"}
     for edge in doc.edges:
-        if edge.kind != "physical" or frozenset((edge.source, edge.target)) in confirmed:
+        if explicit or edge.kind != "physical" or frozenset((edge.source, edge.target)) in confirmed:
             continue
         if (edge.id,) not in warned:
             doc.warnings.append(GraphWarning(
@@ -266,7 +268,8 @@ def review_draft(text: str, doc: GraphDocument) -> None:
                     relatedIds=[node.id], requiresConfirmation=False,
                 ))
     for edge in doc.edges:
-        for name in ("sourcePort", "targetPort"):
+        for name in ("sourcePort", "targetPort", "bandwidth", "label"):
             value = getattr(edge, name)
             if value and _normal(value) not in source:
                 setattr(edge, name, None)
+    return "explicit_clauses" if explicit else "partial"

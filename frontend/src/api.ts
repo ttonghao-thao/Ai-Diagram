@@ -42,11 +42,15 @@ export interface Quality {
   counts: { nodes: number; edges: number; matchedShapes: number; warnings: number; errors: number };
   issues: { code: string; message: string; relatedIds: string[]; severity: string }[];
   truncated: boolean;
-  routingQuality?: { deviceOrLabelCollisions: number; edgeLabelCollisions: number; crossings: number | null;
-    bends: number; length: number };
-  routing?: { requested: string; engine: string; attempted: number; accepted: number; fallback: number; ms: number;
-    repairAttempts?: number; collisionsBefore?: number; collisionsAfter?: number };
+  routingQuality?: { deviceOrLabelCollisions: number | null; edgeLabelCollisions: number | null; crossings: number | null };
+  routing?: { engine: string; attempted: number; accepted: number };
+  status?: string;
+  plan?: { layoutMode: string; templateId?: string | null; appearance: string };
+  visualMetrics?: Record<string, number | null>;
+  repairHistory?: { accepted: boolean }[];
 }
+export type NativeFormat = 'xml' | 'mermaid' | 'csv' | 'plantuml' | 'semantic';
+export type Health = { rendererAvailable: boolean; llm: { enabled: boolean; provider: string | null } };
 export type PatchIntent = 'patch' | 'restyle' | 'relayout';
 export interface Theme {
   id: string;
@@ -72,16 +76,40 @@ function jsonRequest<T = any>(path: string, method: string, payload: unknown) {
 }
 
 export const api = {
-  health: () => request('/api/v1/health'),
+  async health() {
+    const response = await fetch('/api/v1/health');
+    if (!response.ok && response.status !== 503) throw new ApiError('HEALTH', '无法读取服务状态');
+    return (await response.json()) as { data: Health };
+  },
+  reference: (format: 'xml' | 'mermaid') =>
+    request<{ reference: string }>(`/api/v1/drawio/reference/${format}`),
+  async convertDrawio(format: NativeFormat, source: string | object, layout: boolean) {
+    const response = await fetch('/api/v1/drawio/convert', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ format, source, layout }),
+    });
+    if (!response.ok) {
+      const { error } = await response.json();
+      throw new ApiError(error.code, error.message, error.details, response.status);
+    }
+    return { file: await response.blob(), warnings: response.headers.get('X-Drawio-Warnings') === 'true' };
+  },
   listDiagrams: () => request('/api/v1/diagrams'),
   getDiagram: (id: string) => request(`/api/v1/diagrams/${encodeURIComponent(id)}`),
   listVersions: (id: string) => request(`/api/v1/diagrams/${encodeURIComponent(id)}/versions`),
-  createDiagram: (graph: unknown) =>
-    request('/api/v1/diagrams', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(graph),
-    }),
+  createDiagram: (graph: unknown, confirmDraft = false) =>
+    jsonRequest('/api/v1/diagrams' + (confirmDraft ? '?confirmDraft=true' : ''), 'POST', graph),
+  confirmDrawing: (diagramId: string, confirmationToken: string) =>
+    jsonRequest('/api/v1/diagrams/create/confirm', 'POST', { diagramId, confirmationToken }),
+  async previewDrawing(diagramId: string, confirmationToken: string) {
+    const response = await fetch('/api/v1/diagrams/create/preview', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ diagramId, confirmationToken }),
+    });
+    if (!response.ok) {
+      const { error } = await response.json();
+      throw new ApiError(error.code, error.message, error.details, response.status);
+    }
+    return response.blob();
+  },
   parseText: (text: string, diagramType: string, options: Record<string, unknown> = {}) =>
     request('/api/v1/diagrams/parse', {
       method: 'POST',

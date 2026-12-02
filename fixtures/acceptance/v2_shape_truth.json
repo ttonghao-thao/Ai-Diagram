@@ -1,0 +1,62 @@
+{
+  "cisco": [
+    ["核心交换机", "switch", "cisco.switches.layer_3_switch"],
+    ["三层交换机", "switch", "cisco.switches.layer_3_switch"],
+    ["接入交换机", "switch", "cisco.switches.workgroup_switch"],
+    ["交换机", "switch", "cisco.misc.route_switch_processor"],
+    ["出口路由器", "router", "cisco.routers.router"],
+    ["防火墙", "firewall", "cisco.security.ios_firewall"],
+    ["公网", "cloud", "cisco.storage.cloud"],
+    ["服务器", "server", "cisco.servers.fileserver"],
+    ["虚拟机", "vm", "cisco.servers.software_based_server"],
+    ["数据库", "database", "cisco.storage.relational_database"],
+    ["无线接入点", "generic", "cisco.misc.access_point"],
+    ["VPN 网关", "generic", "cisco.hubs_and_gateways.vpn_gateway"],
+    ["无线控制器", "generic", "cisco.wireless.wlan_controller"],
+    ["摄像头", "client", "cisco.computers_and_peripherals.video_camera"],
+    ["负载均衡器", "generic", "cisco.directors.localdirector"],
+    ["路由设备", "router", "cisco.routers.router", "Router"]
+  ],
+  "networks": [
+    ["交换机", "switch", "networks.switch"],
+    ["路由器", "router", "networks.router"],
+    ["防火墙", "firewall", "networks.firewall"],
+    ["公网", "cloud", "networks.cloud"],
+    ["服务器", "server", "networks.server"],
+    ["存储", "database", "networks.storage"],
+    ["虚拟机", "vm", "networks.virtual_server"],
+    ["客户端", "client", "networks.pc"],
+    ["电脑", "client", "networks.desktop_pc"],
+    ["调制解调器", "generic", "networks.modem"],
+    ["无线路由器", "router", "networks.wireless_modem"],
+    ["摄像头", "client", "networks.security_camera"],
+    ["配线架", "generic", "networks.patch_panel"],
+    ["负载均衡", "generic", "networks.load_balancer"]
+  ],
+  "modern": [
+    ["交换机", "switch", "cisco19.rect--l3_switch"],
+    ["接入交换机", "switch", "cisco19.rect--l2_switch"],
+    ["路由器", "router", "cisco19.rect--router"],
+    ["防火墙", "firewall", "cisco19.rect--firewall"],
+    ["服务器", "server", "cisco19.server2"],
+    ["互联网", "cloud", "cisco19.cloud2"],
+    ["客户端", "client", "cisco19.workstation2"],
+    ["无线AP", "generic", "cisco19.wireless_access_point2"],
+    ["摄像机", "client", "cisco19.camera2"],
+    ["手机", "client", "cisco19.cell_phone2"],
+    ["数据库", "database", "cisco19.rect--database_relational"],
+    ["存储", "database", "cisco19.rect--storage"],
+    ["无线控制器", "generic", "cisco19.rect--wireless_lan_controller"],
+    ["负载均衡", "generic", "cisco19.rect--load_balancer"],
+    ["云变更集", "generic", "aws4.change_set", "aws4.change_set"]
+  ],
+  "telecom": [
+    ["光猫", "generic", "networks.modem"],
+    ["光网络单元", "generic", "networks.modem"],
+    ["FTTR 主网关", "generic", "networks.wireless_modem"],
+    ["FTTR 从网关", "generic", "networks.wireless_hub"],
+    ["配线架", "generic", "networks.patch_panel"],
+    ["智能配线架", "generic", "networks.patch_panel"],
+    ["防火墙", "firewall", "networks.firewall"]
+  ]
+}

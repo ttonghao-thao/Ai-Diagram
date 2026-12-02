@@ -44,6 +44,14 @@
     "handlers": ["stderr", "service_file"]
   },
   "loggers": {
+    "app.services.mcp": {
+      "level": "INFO"
+    },
+    "mcp": {
+      "level": "CRITICAL",
+      "propagate": false,
+      "handlers": ["stderr"]
+    },
     "uvicorn": {
       "level": "INFO"
     },

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile compressed="false"><diagram id="page-1" name="flowchart"><mxGraphModel adaptiveColors="auto">
+<root>
+<mxCell id="0" />
+<mxCell id="1" parent="0" />
+<mxCell id="open" value="Start review" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#E7F6EC;strokeColor=#8BCB9F;fontColor=#1B1F24;fontSize=14;" vertex="1" parent="1"><mxGeometry x="10" y="0" width="140" height="60" as="geometry" /></mxCell>
+<mxCell id="review" value="Approved?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF6E0;strokeColor=#E8C36A;fontColor=#1B1F24;fontSize=14;" vertex="1" parent="1"><mxGeometry x="0" y="110" width="160" height="90" as="geometry" /></mxCell>
+<mxCell id="close" value="Finish review" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#E7F6EC;strokeColor=#8BCB9F;fontColor=#1B1F24;fontSize=14;" vertex="1" parent="1"><mxGeometry x="10" y="260" width="140" height="60" as="geometry" /></mxCell>
+<mxCell id="open-review" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#8A94A6;fontColor=#5A626E;fontSize=12;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" edge="1" parent="1" source="open" target="review"><mxGeometry relative="1" as="geometry" /></mxCell>
+<mxCell id="review-close" value="Yes" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#8A94A6;fontColor=#1E7F3E;fontSize=12;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;labelBackgroundColor=default;defaultLabelBackgroundColor=page;labelPlacement=auto;" edge="1" parent="1" source="review" target="close"><mxGeometry relative="1" as="geometry" /></mxCell>
+</root>
+</mxGraphModel></diagram></mxfile>

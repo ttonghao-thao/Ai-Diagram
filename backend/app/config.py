@@ -53,13 +53,10 @@ class Settings:
     llm_max_retries: int = field(default_factory=lambda: _env_int("LLM_MAX_RETRIES", 2))
     llm_response_format: str = field(default_factory=lambda: _env_choice("LLM_RESPONSE_FORMAT", "json_object", "json_schema"))
 
-    renderer_cli: Path = field(
-        default_factory=lambda: Path(_env_str("RENDERER_CLI", str(REPO_ROOT / "renderer/dist/src/cli.js")))
+    drawio_mcp_root: Path = field(
+        default_factory=lambda: Path(_env_str("DRAWIO_MCP_ROOT", str(REPO_ROOT / ".drawio-mcp")))
     )
-    renderer_timeout_seconds: int = field(default_factory=lambda: _env_int("RENDERER_TIMEOUT_SECONDS", 60))
-    renderer_output_limit_bytes: int = field(default_factory=lambda: _env_int("RENDERER_OUTPUT_LIMIT_BYTES", 8 * 1024 * 1024))
-    shape_search_engine: str = field(default_factory=lambda: _env_choice("SHAPE_SEARCH_ENGINE", "legacy", "official"))
-    routing_engine: str = field(default_factory=lambda: _env_choice("ROUTING_ENGINE", "legacy", "libavoid", "auto"))
+    mcp_timeout_seconds: int = field(default_factory=lambda: _env_int("DRAWIO_MCP_TIMEOUT_SECONDS", 30))
 
     storage_root: Path = field(
         default_factory=lambda: Path(_env_str("STORAGE_ROOT", str(REPO_ROOT / "storage")))
@@ -67,10 +64,6 @@ class Settings:
     database_path: Path = field(
         default_factory=lambda: Path(_env_str("DATABASE_PATH", str(REPO_ROOT / "storage/studio.db")))
     )
-    icons_dir: Path = field(
-        default_factory=lambda: Path(_env_str("ICONS_DIR", str(REPO_ROOT / "renderer/assets/icons")))
-    )
-
     max_drawio_upload_bytes: int = field(default_factory=lambda: _env_int("MAX_DRAWIO_UPLOAD_BYTES", 10 * 1024 * 1024))
     max_xml_cells: int = field(default_factory=lambda: _env_int("MAX_XML_CELLS", 5000))
 

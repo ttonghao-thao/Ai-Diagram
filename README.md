@@ -1,25 +1,30 @@
 # Ai-Diagram Studio
 
-从文字或 Graph JSON 生成可编辑的 `.drawio` 图纸。在 Windows draw.io Desktop 精修后可回导，保留历史版本，并预览、确认 AI 增量修改。当前正式图类为网络拓扑和业务架构。工作台提供图纸管理、素材、主题和质量检查。
+从自然语言或已确认的 Graph JSON 生成可编辑的 `.drawio` 图纸。工作台支持拓扑复核、素材替换、质量检查、版本管理和 Desktop 回导。官方 drawio-mcp Tool Server 和 App Server 负责绘图。
 
-## 本地启动
-
-在仓库根目录执行。使用 Node.js 20+ 和 Python 3.11 或 3.12（已验证版本）。默认关闭 LLM，Graph JSON 生成可直接使用。
+## Docker Compose
 
 ```bash
+git clone https://github.com/ttonghao-thao/Ai-Diagram.git
+cd Ai-Diagram
+cp deploy/env.example deploy/.env
+docker compose --env-file deploy/.env -f deploy/compose.yaml up -d --build --wait
+curl -fsS http://127.0.0.1:8000/health
+```
+
+打开工作台，从“生成图纸”加载网络、业务或三机房精确布局样例。自然语言输入先配置 OpenAI-compatible 模型。出现关系确认或视觉提示时，可以核对草稿或下载候选图，再确认保存。“源格式转换”提供流程图、泳道图、ER、时序图和 CSV 文件。[工作台](http://127.0.0.1:8000/) · [模型与部署](docs/09_DEPLOYMENT.md)
+
+## 裸机开发
+
+在仓库根目录执行。使用 Node.js 22、Python 3.11 或 3.12、Git、curl 和 OpenSSL。
+
+```bash
+sh deploy/install-drawio-mcp.sh "$PWD/.drawio-mcp"
 python3.12 -m venv .venv
 .venv/bin/python -m pip install -r backend/requirements.txt
-npm --prefix renderer ci
-npm --prefix renderer run build
 npm --prefix frontend ci
 npm --prefix frontend run build
 .venv/bin/python -m uvicorn app.main:app --app-dir backend
 ```
 
-打开 [工作台](http://127.0.0.1:8000/)。可以加载网络、业务和三机房组网模板，生成独立图纸。在草稿中可为单台或同类型设备选图标。[三机房 Graph](fixtures/templates/multi_site_network.graph.json) · [三机房图纸](out/multi_site_network.drawio)
-
-## 文档入口
-
-- 开发前按任务查对应章节。[AGENTS](AGENTS.md) · [项目上下文](PROJECT_CONTEXT.md)
-- 查看当前能力、验收状态和已知差距。[当前状态](CURRENT_STATUS.md) · [本次实施与治理报告](IMPLEMENTATION_REPORT.md)
-- 查看容器、模型配置、备份、命名卷迁移和实机步骤。[部署](docs/09_DEPLOYMENT.md) · [验证手册](docs/10_VERIFICATION_MANUAL.md)
+FastAPI 自动启动并管理两个官方服务。两个服务通过真实工具探测后，`/health` 返回 HTTP 200。[架构](ARCHITECTURE.md) · [当前状态](CURRENT_STATUS.md) · [验证手册](docs/10_VERIFICATION_MANUAL.md) · [实施与证据](IMPLEMENTATION_REPORT.md)

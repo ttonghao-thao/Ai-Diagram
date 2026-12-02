@@ -1,0 +1,186 @@
+{
+  "ok": true,
+  "counts": {
+    "nodes": 4,
+    "groups": 0,
+    "edges": 4,
+    "matchedShapes": 4,
+    "warnings": 0,
+    "errors": 0
+  },
+  "issues": [],
+  "truncated": false,
+  "routing": {
+    "engine": "drawio-mcp/libavoid",
+    "attempted": 4,
+    "accepted": 4,
+    "fallback": 0
+  },
+  "routingQuality": {
+    "deviceOrLabelCollisions": 0,
+    "edgeLabelCollisions": null,
+    "crossings": 1
+  },
+  "visualMetrics": {
+    "nodeOverlaps": 0,
+    "nodeLabelOverlaps": 0,
+    "lineLabelOverlaps": 0,
+    "deviceCrossings": 0,
+    "edgeCrossings": 1,
+    "sharedSegments": 2,
+    "bendCount": 4,
+    "estimatedPathLength": 1004.0,
+    "implicitPaths": 0,
+    "groupOverflow": 0,
+    "renderedLabelCollisions": null
+  },
+  "jobId": "1ba1bc1954ab4f51967d9586bd1729b3",
+  "upstreamCommit": "b7941af5541ba45edb72d6db164302294bf6cb40",
+  "plan": {
+    "operation": "CREATE",
+    "layoutMode": "PRECISE",
+    "direction": "DOWN",
+    "templateId": "dual-core",
+    "semanticRevision": "0f174db818871a6d19ae2f7eec593d91808ee52c26cc3f12283ebf35fc8f2a1a",
+    "scope": "new_diagram",
+    "appearance": "cisco",
+    "constraints": []
+  },
+  "topologyDiff": [],
+  "hardConstraintViolations": [],
+  "shapeBindings": {
+    "core_a": {
+      "status": "matched",
+      "query": "cisco Route Switch Processor",
+      "cached": true,
+      "candidates": [
+        "cisco.misc.route_switch_processor"
+      ],
+      "id": "cisco.misc.route_switch_processor",
+      "title": "Route Switch Processor",
+      "family": "cisco",
+      "style": "sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.cisco.misc.route_switch_processor;",
+      "w": 64,
+      "h": 86
+    },
+    "core_b": {
+      "status": "matched",
+      "query": "cisco Route Switch Processor",
+      "cached": true,
+      "candidates": [
+        "cisco.misc.route_switch_processor"
+      ],
+      "id": "cisco.misc.route_switch_processor",
+      "title": "Route Switch Processor",
+      "family": "cisco",
+      "style": "sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.cisco.misc.route_switch_processor;",
+      "w": 64,
+      "h": 86
+    },
+    "access_a": {
+      "status": "matched",
+      "query": "cisco Route Switch Processor",
+      "cached": true,
+      "candidates": [
+        "cisco.misc.route_switch_processor"
+      ],
+      "id": "cisco.misc.route_switch_processor",
+      "title": "Route Switch Processor",
+      "family": "cisco",
+      "style": "sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.cisco.misc.route_switch_processor;",
+      "w": 64,
+      "h": 86
+    },
+    "access_b": {
+      "status": "matched",
+      "query": "cisco Route Switch Processor",
+      "cached": true,
+      "candidates": [
+        "cisco.misc.route_switch_processor"
+      ],
+      "id": "cisco.misc.route_switch_processor",
+      "title": "Route Switch Processor",
+      "family": "cisco",
+      "style": "sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.cisco.misc.route_switch_processor;",
+      "w": 64,
+      "h": 86
+    }
+  },
+  "shapeSummary": {
+    "matched": 4
+  },
+  "firstVisualMetrics": {
+    "nodeOverlaps": 0,
+    "nodeLabelOverlaps": 0,
+    "lineLabelOverlaps": 0,
+    "deviceCrossings": 0,
+    "edgeCrossings": 1,
+    "sharedSegments": 0,
+    "bendCount": 0,
+    "estimatedPathLength": 806.2,
+    "implicitPaths": 4,
+    "groupOverflow": 0,
+    "renderedLabelCollisions": null
+  },
+  "repairHistory": [
+    {
+      "tool": "open_drawio_xml",
+      "mode": "libavoid",
+      "edgeIds": [
+        "link_1",
+        "link_2",
+        "link_3",
+        "link_4"
+      ],
+      "accepted": true,
+      "visualMetrics": {
+        "nodeOverlaps": 0,
+        "nodeLabelOverlaps": 0,
+        "lineLabelOverlaps": 0,
+        "deviceCrossings": 0,
+        "edgeCrossings": 1,
+        "sharedSegments": 2,
+        "bendCount": 4,
+        "estimatedPathLength": 1004.0,
+        "implicitPaths": 0,
+        "groupOverflow": 0,
+        "renderedLabelCollisions": null
+      }
+    }
+  ],
+  "decorations": [],
+  "status": "DELIVERED",
+  "stages": [
+    "PLAN_READY",
+    "MCP_RUNNING",
+    "VALIDATING",
+    "REPAIRING",
+    "DELIVERED"
+  ],
+  "durationMs": 5,
+  "artifactHash": "638b8fb3357bde7b74a52ad25356def39ba0fe5432133efd48c5cf8e006ef02c",
+  "toolCalls": [
+    {
+      "server": "tool",
+      "version": "1.13.1",
+      "tool": "open_drawio_xml",
+      "operation": "default",
+      "result": "ok",
+      "durationMs": 1,
+      "inputSha256": "65ba6a83f3ceffd93b8b27e919526eca72f8d7fd81d1ac3545deb148b9dc4b5f",
+      "outputSha256": "2ff14e4cad6b4f6874a3f0eb399c7c485d75972a6e9fe304c0a74edc64f82849",
+      "outputBytes": 1636
+    },
+    {
+      "server": "tool",
+      "version": "1.13.1",
+      "tool": "open_drawio_xml",
+      "operation": "libavoid",
+      "result": "ok",
+      "durationMs": 1,
+      "inputSha256": "314825b51082c46ea89351a3055614d9ac9159027c30e3937cdad4a2cf7b0de5",
+      "outputSha256": "ed90fd78ff8e52935bbf68bbf158a988085ccb3669731633d5d062031c901055",
+      "outputBytes": 1792
+    }
+  ]
+}

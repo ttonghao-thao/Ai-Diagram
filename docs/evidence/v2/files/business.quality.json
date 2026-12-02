@@ -1,0 +1,191 @@
+{
+  "ok": true,
+  "counts": {
+    "nodes": 5,
+    "groups": 3,
+    "edges": 4,
+    "matchedShapes": 5,
+    "warnings": 0,
+    "errors": 0
+  },
+  "issues": [],
+  "truncated": false,
+  "routing": {
+    "engine": "drawio-mcp/libavoid",
+    "attempted": 0,
+    "accepted": 0,
+    "fallback": 0
+  },
+  "routingQuality": {
+    "deviceOrLabelCollisions": 0,
+    "edgeLabelCollisions": null,
+    "crossings": 0
+  },
+  "visualMetrics": {
+    "nodeOverlaps": 0,
+    "nodeLabelOverlaps": 0,
+    "lineLabelOverlaps": 0,
+    "deviceCrossings": 0,
+    "edgeCrossings": 0,
+    "sharedSegments": 0,
+    "bendCount": 8,
+    "estimatedPathLength": 844.2,
+    "implicitPaths": 0,
+    "groupOverflow": 0,
+    "renderedLabelCollisions": null
+  },
+  "jobId": "bf4e361e58a94bd88b68b5e7acedea0a",
+  "upstreamCommit": "b7941af5541ba45edb72d6db164302294bf6cb40",
+  "plan": {
+    "operation": "CREATE",
+    "layoutMode": "AUTO",
+    "direction": "DOWN",
+    "templateId": null,
+    "semanticRevision": "5294d3cb1d1182fcbaa320f624d915bbfed65a16d64562f5e2c56e9916f8db7c",
+    "scope": "new_diagram",
+    "appearance": "business",
+    "constraints": []
+  },
+  "topologyDiff": [],
+  "hardConstraintViolations": [],
+  "shapeBindings": {
+    "partner": {
+      "status": "standard",
+      "query": "Rounded Rectangle",
+      "cached": true,
+      "candidates": [
+        "basic.corner_round_rect",
+        "basic.diag_round_rect",
+        "drawio.c947c201075a2f84b48e",
+        "drawio.3b042b9bf6180b02c886",
+        "basic.three_corner_round_rect",
+        "basic.roundRectCallout"
+      ],
+      "id": "drawio.3b042b9bf6180b02c886",
+      "title": "Rounded Rectangle",
+      "family": "drawio",
+      "style": "rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;",
+      "w": 120,
+      "h": 60
+    },
+    "gateway": {
+      "status": "standard",
+      "query": "Rounded Rectangle",
+      "cached": true,
+      "candidates": [
+        "basic.corner_round_rect",
+        "basic.diag_round_rect",
+        "drawio.c947c201075a2f84b48e",
+        "drawio.3b042b9bf6180b02c886",
+        "basic.three_corner_round_rect",
+        "basic.roundRectCallout"
+      ],
+      "id": "drawio.3b042b9bf6180b02c886",
+      "title": "Rounded Rectangle",
+      "family": "drawio",
+      "style": "rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;",
+      "w": 120,
+      "h": 60
+    },
+    "content": {
+      "status": "standard",
+      "query": "Rounded Rectangle",
+      "cached": true,
+      "candidates": [
+        "basic.corner_round_rect",
+        "basic.diag_round_rect",
+        "drawio.c947c201075a2f84b48e",
+        "drawio.3b042b9bf6180b02c886",
+        "basic.three_corner_round_rect",
+        "basic.roundRectCallout"
+      ],
+      "id": "drawio.3b042b9bf6180b02c886",
+      "title": "Rounded Rectangle",
+      "family": "drawio",
+      "style": "rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;",
+      "w": 120,
+      "h": 60
+    },
+    "database": {
+      "status": "standard",
+      "query": "Cylinder",
+      "cached": true,
+      "candidates": [
+        "drawio.d36b7f713395941b1ffc",
+        "infographic.cylinder",
+        "drawio.5ef5ff80957b52be1edf",
+        "drawio.e2d3441cb20aeb0553fc",
+        "pid2valves.valve",
+        "fluid_power.x10810",
+        "fluid_power.x11440"
+      ],
+      "id": "drawio.d36b7f713395941b1ffc",
+      "title": "Cylinder",
+      "family": "drawio",
+      "style": "shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;",
+      "w": 60,
+      "h": 80
+    },
+    "client": {
+      "status": "standard",
+      "query": "Rectangle",
+      "cached": true,
+      "candidates": [
+        "basic.cloud_rect",
+        "basic.corner_round_rect",
+        "basic.diag_round_rect",
+        "basic.diag_snip_rect",
+        "drawio.445d82fc4d826d50c734",
+        "drawio.c947c201075a2f84b48e",
+        "drawio.e088b9a37ce497827683",
+        "basic.layered_rect"
+      ],
+      "id": null,
+      "title": null,
+      "family": null,
+      "style": null,
+      "w": null,
+      "h": null
+    }
+  },
+  "shapeSummary": {
+    "standard": 5
+  },
+  "firstVisualMetrics": {
+    "nodeOverlaps": 0,
+    "nodeLabelOverlaps": 0,
+    "lineLabelOverlaps": 0,
+    "deviceCrossings": 0,
+    "edgeCrossings": 0,
+    "sharedSegments": 0,
+    "bendCount": 8,
+    "estimatedPathLength": 844.2,
+    "implicitPaths": 0,
+    "groupOverflow": 0,
+    "renderedLabelCollisions": null
+  },
+  "repairHistory": [],
+  "decorations": [],
+  "status": "DELIVERED",
+  "stages": [
+    "PLAN_READY",
+    "MCP_RUNNING",
+    "VALIDATING",
+    "DELIVERED"
+  ],
+  "durationMs": 11,
+  "artifactHash": "acc75ee903dced6e67a5e1dea316110b4a9d5c0c4a7dca7ce14b9f469f1aa08f",
+  "toolCalls": [
+    {
+      "server": "tool",
+      "version": "1.13.1",
+      "tool": "open_drawio_xml",
+      "operation": "elk",
+      "result": "ok",
+      "durationMs": 8,
+      "inputSha256": "99f09c0bcde1c92ccd23505aab10ac6fcfdccb52fae2cdf6bbb714806598905d",
+      "outputSha256": "565c3ac716f1a4703e277b42fac297e3064127a33c11c24593960357b8c15d30",
+      "outputBytes": 2342
+    }
+  ]
+}

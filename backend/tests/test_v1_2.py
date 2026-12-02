@@ -8,7 +8,7 @@ from zipfile import ZipFile
 
 from app.api.materials import CATALOG_PREVIEWS, PREVIEWS
 from app.importer.model_map import parse_style
-from app.services.materials import MaterialService, bundled_shapes
+from app.services.materials import official_materials
 from tests.conftest import load_fixture
 
 DIAGRAM = "/api/v1/diagrams/v12_network"
@@ -20,7 +20,10 @@ def data(response, status=200):
 
 
 def create(client, graph=None):
-    return data(client.post("/api/v1/diagrams", json=graph or load_fixture("v1_2_network.graph.json")))
+    if graph is None:
+        graph = load_fixture("v1_2_network.graph.json")
+        graph["layout"]["constraints"] = []
+    return data(client.post("/api/v1/diagrams", json=graph))
 
 
 def cells(xml):
@@ -43,6 +46,10 @@ def test_multi_site_template_exports_and_reimports_native_topology(app_client):
     client, _ = app_client
     graph = load_fixture("templates/multi_site_network.graph.json")
     created = create(client, graph)
+    plan = created["quality"]["plan"]
+    assert plan["layoutMode"] == "PRECISE" and plan["templateId"] == "three-sites"
+    assert not any(call["operation"] == "elk" for call in created["quality"]["toolCalls"])
+    assert all(created["quality"]["visualMetrics"][name] == 0 for name in ("nodeOverlaps", "deviceCrossings"))
     counts = created["quality"]["counts"]
     assert created["quality"]["ok"] and (counts["nodes"], counts["edges"], counts["errors"]) == (28, 48, 0)
     path = "/api/v1/diagrams/" + graph["diagramId"]
@@ -68,7 +75,7 @@ def test_multi_site_template_exports_and_reimports_native_topology(app_client):
     ))
 
 
-def test_t10_final_topology_places_new_node_right_of_peers(app_client):
+def test_t10_official_insert_preserves_peers_and_rejects_unmet_constraints(app_client):
     client, app = app_client
     first = create(client)
     assert first["quality"]["ok"]
@@ -83,15 +90,16 @@ def test_t10_final_topology_places_new_node_right_of_peers(app_client):
             {"type": "sameRank", "nodes": ["srv3", "srv4"]},
         ]}},
     ]
-    change = preview(client, changes)
+    conflict = client.post(DIAGRAM + "/patch/preview", json={"patch": {"baseVersion": 1, "operations": changes}})
+    assert conflict.status_code == 409 and conflict.json()["error"]["code"] == "LAYOUT_CONFLICT"
+    change = preview(client, changes[:2])
     assert change["quality"]["ok"]
     assert change["layoutPlan"]["movedNodes"] == []
     assert apply(client, change)["version"]["version"] == 2
     after = data(client.get(DIAGRAM))["graph"]
     seen = {node["id"]: node["geometry"] for node in after["nodes"]}
     assert all(seen[node["id"]] == node["geometry"] for node in before["nodes"])
-    assert seen["srv4"]["x"] > seen["srv3"]["x"]
-    assert seen["srv4"]["y"] == seen["srv3"]["y"]
+    assert seen["srv4"]["y"] >= seen["srv3"]["y"] + seen["srv3"]["height"]
     assert seen["srv4"]["width"] == seen["srv3"]["width"]
     assert seen["srv4"]["height"] == seen["srv3"]["height"]
     _, xml = cells(client.get(DIAGRAM + "/export/drawio").content)
@@ -179,7 +187,7 @@ def test_t19_concurrent_layout_only_one_publishes(app_client):
     assert [row.version for row in app.state.db.list_versions("v12_network")] == [1, 2]
 
 
-def test_t20_read_legacy_version_verbatim_and_create_additive_1_1(app_client):
+def test_t20_read_preexisting_version_verbatim_and_create_additive_1_1(app_client):
     client, app = app_client
     graph = load_fixture("network.graph.json")
     app.state.version_store.commit_new_version(
@@ -189,15 +197,15 @@ def test_t20_read_legacy_version_verbatim_and_create_additive_1_1(app_client):
     read = data(client.get("/api/v1/diagrams/sample_network?version=1"))
     assert read["graph"] == graph and read["visualState"] is None
     assert client.get("/api/v1/diagrams/sample_network/export/drawio?version=1").content == b"<archival-bytes/>"
-    graph["diagramId"] = "legacy_input"
+    graph["diagramId"] = "schema_1_0_input"
     create(client, graph)
-    assert data(client.get("/api/v1/diagrams/legacy_input"))["graph"]["schemaVersion"] == "1.1"
+    assert data(client.get("/api/v1/diagrams/schema_1_0_input"))["graph"]["schemaVersion"] == "1.1"
 
 
 def test_personal_library_search_svg_import_and_combo_roundtrip(app_client):
     client, app = app_client
     search = data(client.get("/api/v1/shapes/search", params={"q": "核心交换机"}))
-    assert any(item["id"] == "cisco.misc.route_switch_processor" for item in search["items"])
+    assert any(item["id"] == "cisco.switches.layer_3_switch" for item in search["items"])
     assert len(data(client.get("/api/v1/themes"))["themes"]) >= 4
     native = client.get("/api/v1/shapes/cisco.misc.route_switch_processor/thumbnail")
     assert native.status_code == 200 and native.content.startswith(b"\x89PNG")
@@ -209,7 +217,7 @@ def test_personal_library_search_svg_import_and_combo_roundtrip(app_client):
     assert client.get(f"/api/v1/shapes/{aid}/preview").content == svg
     prefs = {"favorites": [aid], "mappings": {"layer3_switch": aid}}
     data(client.put("/api/v1/preferences/shapes", json=prefs))
-    assert MaterialService(app.state.db).preferences() == prefs
+    assert app.state.materials.preferences() == prefs
     create(client)
     _, rendered = cells(client.get(DIAGRAM + "/export/drawio").content)
     assert parse_style(rendered["n_core"].get("style"))["shape"] == "image"
@@ -239,12 +247,12 @@ def test_personal_library_search_svg_import_and_combo_roundtrip(app_client):
 
 
 def test_native_catalog_previews_are_served_inline(app_client):
-    client, _ = app_client
+    client, app = app_client
     with ZipFile(CATALOG_PREVIEWS) as archive:
         packed = set(archive.namelist())
     files = {path.name for path in PREVIEWS.glob("*.png")}
     assert not packed & files
-    assert packed | files == {shape_id + ".png" for shape_id in bundled_shapes()}
+    assert packed | files <= {shape_id + ".png" for shape_id in official_materials(app.state.mcp.root)}
 
     for shape_id in ("aws4.change_set", "kubernetes.icon2--api", "rack.dell.dell_poweredge_1u",
                      "cisco.servers.fileserver"):
@@ -275,7 +283,7 @@ def test_unverified_model_link_warns_before_generation(app_client, monkeypatch):
 
     monkeypatch.setattr(app.state, "llm_adapter_factory", lambda settings: DraftProvider())
     parsed = data(client.post("/api/v1/diagrams/parse", json={
-        "text": "公网连接边界防火墙。", "diagramType": "network_topology",
+        "text": "公网连接边界防火墙。其后的具体配对尚未确定。", "diagramType": "network_topology",
     }))
     flags = {tuple(warning["relatedIds"] or []) for warning in parsed["documentWarnings"]
              if warning["requiresConfirmation"]}

@@ -15,7 +15,6 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from app.api.envelope import ok
 from app.api.imports import _read_upload_limited
-from app.importer.pages import diagram_page_xml
 from app.schemas.api import ApiException, ErrorCode
 from app.services.materials import ASSETS, LIBRARY_MAX_BYTES, SVG_MAX_BYTES, device_aliases, theme_catalog
 
@@ -42,11 +41,11 @@ class ExtractRequest(BaseModel):
 
 
 @router.get("/shapes/search")
-def search(
+async def search(
     request: Request, q: str = Query(default="", max_length=160), library: str = Query(default="", max_length=32),
     favorite: bool = False, offset: int = Query(default=0, ge=0), limit: int = Query(default=40, ge=1, le=100),
 ):
-    return ok(request, request.app.state.materials.search(q, library, favorite, offset, limit))
+    return ok(request, await request.app.state.materials.search(q, library, favorite, offset, limit))
 
 
 @router.post("/shapes/import")
@@ -61,12 +60,12 @@ async def import_material(
 
 
 @router.post("/shapes/extract")
-def extract(request: Request, body: ExtractRequest):
+async def extract(request: Request, body: ExtractRequest):
     state = request.app.state
     xml, _ = state.version_store.read_drawio(body.diagramId, body.version)
     manifest = state.version_store.read_manifest(body.diagramId, body.version)
-    xml = diagram_page_xml(xml, manifest.get("pageId"))
-    items = state.materials.import_file(xml, body.name, "drawio", body.cellId)
+    page = await state.drawing.read_page(xml, manifest.get("pageId"))
+    items = state.materials.import_file(page.model, body.name, "drawio", body.cellId)
     return ok(request, {"items": items})
 
 
@@ -108,7 +107,7 @@ def export_materials(request: Request, body: ExportRequest):
 
 
 @router.get("/shapes/{shape_id}/preview")
-def preview_material(request: Request, shape_id: str):
+async def preview_material(request: Request, shape_id: str):
     item = request.app.state.materials.get(shape_id)
     if item.get("svg"):
         return Response(item["svg"], media_type="image/svg+xml", headers={
@@ -117,7 +116,8 @@ def preview_material(request: Request, shape_id: str):
     mxfile = ET.Element("mxfile", {"compressed": "false"})
     page = ET.SubElement(mxfile, "diagram", {"id": "preview", "name": "Preview"})
     page.append(ET.fromstring(_shape_xml(item)))
-    return Response(ET.tostring(mxfile, encoding="utf-8"), media_type="application/xml", headers={
+    data = await request.app.state.drawing.xml(ET.tostring(mxfile, encoding="utf-8"))
+    return Response(data, media_type="application/xml", headers={
         "Content-Disposition": 'attachment; filename="preview.drawio"', "X-Content-Type-Options": "nosniff",
     })
 

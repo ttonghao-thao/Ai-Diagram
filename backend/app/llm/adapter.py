@@ -23,6 +23,7 @@ from pydantic import ValidationError
 
 from app.schemas.api import ApiException, ErrorCode
 from app.schemas.graph import GraphDocument, GraphWarning
+from app.llm.source_review import reconcile_explicit_source
 from app.llm.prompts import (
     graph_schema_text,
     include_json_schema,
@@ -148,6 +149,8 @@ class MockLlmAdapter:
     name = "mock"
 
     async def parse_graph(self, text: str, diagram_type: str) -> GraphDocument:
+        if diagram_type == "auto":
+            diagram_type = "business_architecture" if re.search(r"业务架构|微服务|API 网关|调用", text, re.I) else "network_topology"
         warnings: List[GraphWarning] = []
         nodes: List[dict] = []
         edges: List[dict] = []
@@ -439,7 +442,7 @@ _GRAPH_SECTION_FIELDS = {
     "nodes": {"id", "label", "kind", "groupId", "properties", "geometry",
               "manualLocked", "style", "origin"},
     "edges": {"id", "source", "target", "kind", "direction", "label",
-              "sourcePort", "targetPort", "waypoints", "style"},
+              "sourcePort", "targetPort", "bandwidth", "waypoints", "style"},
     "groups": {"id", "label", "parentId", "geometry", "manualLocked", "style"},
 }
 
@@ -650,7 +653,7 @@ class OpenAICompatibleAdapter:
             raise
 
     async def parse_graph(self, text: str, diagram_type: str) -> GraphDocument:
-        system_prompt = parse_graph_system_prompt()
+        system_prompt = parse_graph_system_prompt(text)
         use_native_schema = self.response_format == "json_schema"
         if not use_native_schema:
             system_prompt = include_json_schema(system_prompt, graph_schema_text())
@@ -659,6 +662,7 @@ class OpenAICompatibleAdapter:
         user_prompt = parse_graph_user_prompt(sanitized, diagram_type)
         feedback = ""
         last_errors: List[str] = []
+        transport_error = None
         for attempt in range(self.max_retries + 1):
             prompt = user_prompt + ("\n\n" + feedback if feedback else "")
             kwargs = {"schema_name": "graph_document"} if use_native_schema else {}
@@ -680,21 +684,36 @@ class OpenAICompatibleAdapter:
                 return doc
             except (ValueError, ValidationError, ApiException) as exc:
                 if isinstance(exc, ApiException) and exc.code != ErrorCode.LLM_INVALID_OUTPUT:
-                    raise
+                    transport_error = exc
+                    break
                 last_errors = [exc.message] if isinstance(exc, ApiException) else self._format_errors(exc)
                 # Metadata only in logs (no raw text/topology, docs/04 section 6).
                 logger.warning("parse_graph attempt %d/%d failed: %s",
                                attempt + 1, self.max_retries + 1,
                                "; ".join(last_errors[:5]))
                 feedback = repair_feedback_prompt(last_errors)
-        if diagram_type == "network_topology" and _explicit_counted_network(text):
-            doc = await MockLlmAdapter().parse_graph(text, diagram_type)
+        if transport_error is None and diagram_type in {"auto", "network_topology"} and _explicit_counted_network(text):
+            doc = await MockLlmAdapter().parse_graph(text, "network_topology")
             if not any(warning.requiresConfirmation for warning in doc.warnings):
                 doc.warnings.append(GraphWarning(
                     code="LLM_DRAFT_RECOVERED", message="模型未返回可用草稿，已按原文明确的设备数量和连接生成。",
                     requiresConfirmation=False,
                 ))
                 return doc
+        kind = diagram_type if diagram_type != "auto" else (
+            "business_architecture" if re.search(r"调用|写入|\bcalls?\b", text, re.I) else "network_topology")
+        recovered = GraphDocument.model_validate({
+            "schemaVersion": "1.1", "diagramId": "source_draft", "name": text.strip()[:60] or "绘图草稿",
+            "diagramType": kind, "layout": {"algorithm": "layered", "direction": "DOWN", "preserveManualPositions": True},
+        })
+        if reconcile_explicit_source(text, recovered):
+            recovered.warnings.append(GraphWarning(
+                code="LLM_DRAFT_RECOVERED", message="模型请求未完成，草稿依据可核对的明确语句生成。",
+                requiresConfirmation=False,
+            ))
+            return recovered
+        if transport_error is not None:
+            raise transport_error
         raise ApiException(
             ErrorCode.LLM_INVALID_OUTPUT,
             f"LLM output failed schema validation after {self.max_retries + 1} attempts",
@@ -763,8 +782,10 @@ class OpenAICompatibleAdapter:
                             obj["style"] = {"shapeId": shape}
                         for key in ("geometry", "waypoints"):
                             obj.pop(key, None)
-                from app.graph.patch import validate_patch_payload
-                return validate_patch_payload(raw)
+                from app.graph.patch import preview_patch, validate_patch_payload
+                patch = validate_patch_payload(raw)
+                preview_patch(graph, patch)
+                return patch
             except (json.JSONDecodeError, ValueError, ApiException) as exc:
                 last_errors = [str(exc)]
                 feedback = repair_feedback_prompt(last_errors)

@@ -1,0 +1,566 @@
+{
+  "ok": true,
+  "counts": {
+    "nodes": 15,
+    "groups": 0,
+    "edges": 0,
+    "matchedShapes": 15,
+    "warnings": 0,
+    "errors": 0
+  },
+  "issues": [],
+  "truncated": false,
+  "routing": {
+    "engine": "drawio-mcp/libavoid",
+    "attempted": 0,
+    "accepted": 0,
+    "fallback": 0
+  },
+  "routingQuality": {
+    "deviceOrLabelCollisions": 0,
+    "edgeLabelCollisions": null,
+    "crossings": 0
+  },
+  "visualMetrics": {
+    "nodeOverlaps": 0,
+    "nodeLabelOverlaps": 0,
+    "lineLabelOverlaps": 0,
+    "deviceCrossings": 0,
+    "edgeCrossings": 0,
+    "sharedSegments": 0,
+    "bendCount": 0,
+    "estimatedPathLength": 0.0,
+    "implicitPaths": 0,
+    "groupOverflow": 0,
+    "renderedLabelCollisions": null
+  },
+  "jobId": "c1eb955b174b4f63be29e322d541b7b1",
+  "upstreamCommit": "b7941af5541ba45edb72d6db164302294bf6cb40",
+  "plan": {
+    "operation": "CREATE",
+    "layoutMode": "PRECISE",
+    "direction": "DOWN",
+    "templateId": null,
+    "semanticRevision": "5825d99ffde00307e4597cb4e9d00b56b34a97aac49ffa1c5f75ee6d7b70ba7b",
+    "scope": "new_diagram",
+    "appearance": "modern",
+    "constraints": []
+  },
+  "topologyDiff": [],
+  "hardConstraintViolations": [],
+  "shapeBindings": {
+    "shape_0": {
+      "status": "matched",
+      "query": "cisco19 L3 Switch",
+      "cached": false,
+      "candidates": [
+        "cisco19.rect--l3_switch",
+        "cisco19.rect--l3_switch_with_dual_supervisor",
+        "cisco19.rect--l2_switch",
+        "cisco_safe.compositeIcon--cisco_safe.design.l2_switch",
+        "cisco19.rect--l2_switch_with_dual_supervisor",
+        "cisco_safe.compositeIcon--cisco_safe.architecture.switch",
+        "cisco_safe.compositeIcon--cisco_safe.design.access_switch_2",
+        "cisco_safe.compositeIcon--cisco_safe.architecture.aci_leaf_switch"
+      ],
+      "id": "cisco19.rect--l3_switch",
+      "title": "L3 Switch",
+      "family": "cisco19",
+      "style": "sketch=0;points=[[0.015,0.015,0],[0.985,0.015,0],[0.985,0.985,0],[0.015,0.985,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];verticalLabelPosition=bottom;html=1;verticalAlign=top;aspect=fixed;align=center;pointerEvents=1;shape=mxgraph.cisco19.rect;prIcon=l3_switch;fillColor=#FAFAFA;strokeColor=#005073;",
+      "w": 50,
+      "h": 50
+    },
+    "shape_1": {
+      "status": "matched",
+      "query": "cisco19 L2 Switch",
+      "cached": false,
+      "candidates": [
+        "cisco19.rect--l2_switch",
+        "cisco_safe.compositeIcon--cisco_safe.design.l2_switch",
+        "cisco19.rect--l2_switch_with_dual_supervisor",
+        "cisco19.rect--l3_switch",
+        "cisco19.rect--l3_switch_with_dual_supervisor",
+        "cisco_safe.compositeIcon--cisco_safe.architecture.switch",
+        "cisco_safe.compositeIcon--cisco_safe.design.access_switch_2",
+        "cisco_safe.compositeIcon--cisco_safe.architecture.aci_leaf_switch"
+      ],
+      "id": "cisco19.rect--l2_switch",
+      "title": "L2 Switch",
+      "family": "cisco19",
+      "style": "sketch=0;points=[[0.015,0.015,0],[0.985,0.015,0],[0.985,0.985,0],[0.015,0.985,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];verticalLabelPosition=bottom;html=1;verticalAlign=top;aspect=fixed;align=center;pointerEvents=1;shape=mxgraph.cisco19.rect;prIcon=l2_switch;fillColor=#FAFAFA;strokeColor=#005073;",
+      "w": 50,
+      "h": 50
+    },
+    "shape_2": {
+      "status": "matched",
+      "query": "cisco19 Router",
+      "cached": false,
+      "candidates": [
+        "cisco.routers.10700",
+        "cisco.routers.atm_router",
+        "cisco.routers.atm_tag_switch_router",
+        "cisco.routers.broadcast_router",
+        "cisco19.rect--content_router",
+        "cisco.routers.content_service_router",
+        "cisco.routers.gigabit_switch_atm_tag_router",
+        "cisco.routers.iad_router",
+        "cisco19.rect--router"
+      ],
+      "id": "cisco19.rect--router",
+      "title": "Router",
+      "family": "cisco19",
+      "style": "sketch=0;points=[[0.5,0,0],[1,0.5,0],[0.5,1,0],[0,0.5,0],[0.145,0.145,0],[0.8555,0.145,0],[0.855,0.8555,0],[0.145,0.855,0]];verticalLabelPosition=bottom;html=1;verticalAlign=top;aspect=fixed;align=center;pointerEvents=1;shape=mxgraph.cisco19.rect;prIcon=router;fillColor=#FAFAFA;strokeColor=#005073;perimeter=ellipsePerimeter;",
+      "w": 50,
+      "h": 50
+    },
+    "shape_3": {
+      "status": "matched",
+      "query": "cisco19 Firewall",
+      "cached": false,
+      "candidates": [
+        "cisco.security.centri_firewall",
+        "cisco_safe.compositeIcon--cisco_safe.design.client_firewall",
+        "cisco.security.firewall",
+        "cisco19.rect--firewall",
+        "cisco_safe.compositeIcon--cisco_safe.architecture.firewall",
+        "cisco_safe.compositeIcon--cisco_safe.capability.firewall",
+        "cisco_safe.compositeIcon--cisco_safe.design.firewall",
+        "cisco_safe.compositeIcon--cisco_safe.design.firewall_2"
+      ],
+      "id": "cisco19.rect--firewall",
+      "title": "Firewall",
+      "family": "cisco19",
+      "style": "sketch=0;points=[[0.015,0.015,0],[0.985,0.015,0],[0.985,0.985,0],[0.015,0.985,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];verticalLabelPosition=bottom;html=1;verticalAlign=top;aspect=fixed;align=center;pointerEvents=1;shape=mxgraph.cisco19.rect;prIcon=firewall;fillColor=#FAFAFA;strokeColor=#005073;",
+      "w": 64,
+      "h": 50
+    },
+    "shape_4": {
+      "status": "matched",
+      "query": "cisco19 Server",
+      "cached": false,
+      "candidates": [
+        "cisco_safe.compositeIcon--cisco_safe.architecture.blade_server",
+        "cisco_safe.compositeIcon--cisco_safe.design.blade_server",
+        "cisco_safe.compositeIcon--cisco_safe.design.blade_server_2",
+        "cisco19.rect--blade_server",
+        "cisco.servers.cisco_unified_presence_server",
+        "cisco.servers.communications_server",
+        "cisco19.rect--content_recording_streaming_server",
+        "cisco19.server2"
+      ],
+      "id": "cisco19.server2",
+      "title": "Server",
+      "family": "cisco19",
+      "style": "sketch=0;points=[[0.015,0.015,0],[0.985,0.015,0],[0.985,0.985,0],[0.015,0.985,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];verticalLabelPosition=bottom;html=1;verticalAlign=top;aspect=fixed;align=center;pointerEvents=1;shape=mxgraph.cisco19.server2;fillColor=#fafafa;strokeColor=#005073;",
+      "w": 28,
+      "h": 50
+    },
+    "shape_5": {
+      "status": "matched",
+      "query": "cisco19 Cloud",
+      "cached": false,
+      "candidates": [
+        "cisco_safe.compositeIcon--cisco_safe.design.cisco_cloud_web_security",
+        "cisco.storage.cloud",
+        "cisco19.cloud",
+        "cisco19.cloud2",
+        "cisco_safe.security_icons.cloud_based"
+      ],
+      "id": "cisco19.cloud2",
+      "title": "Cloud",
+      "family": "cisco19",
+      "style": "points=[[0,0.64,0],[0.2,0.15,0],[0.4,0.01,0],[0.79,0.25,0],[1,0.65,0],[0.8,0.86,0],[0.41,1,0],[0.16,0.86,0]];verticalLabelPosition=bottom;sketch=0;html=1;verticalAlign=top;aspect=fixed;align=center;pointerEvents=1;shape=mxgraph.cisco19.cloud2;fillColor=#FFE9AA;strokeColor=none;",
+      "w": 50,
+      "h": 30
+    },
+    "shape_6": {
+      "status": "matched",
+      "query": "cisco19 Workstation",
+      "cached": false,
+      "candidates": [
+        "cisco.computers_and_peripherals.sun_workstation",
+        "cisco.computers_and_peripherals.workstation",
+        "cisco19.workstation2",
+        "cisco.hubs_and_gateways.100baset_hub",
+        "cisco.routers.10700",
+        "cisco.controllers_and_modules.10ge_fcoe",
+        "cisco.misc.15200",
+        "cisco.controllers_and_modules.3174_(desktop)_cluster_controller"
+      ],
+      "id": "cisco19.workstation2",
+      "title": "Workstation",
+      "family": "cisco19",
+      "style": "points=[[0.03,0.03,0],[0.5,0,0],[0.97,0.03,0],[1,0.4,0],[0.97,0.745,0],[0.5,1,0],[0.03,0.745,0],[0,0.4,0]];verticalLabelPosition=bottom;sketch=0;html=1;verticalAlign=top;aspect=fixed;align=center;pointerEvents=1;shape=mxgraph.cisco19.workstation2;fillColor=#fafafa;strokeColor=#005073;",
+      "w": 50,
+      "h": 40
+    },
+    "shape_7": {
+      "status": "matched",
+      "query": "cisco19 Wireless Acess Point",
+      "cached": false,
+      "candidates": [
+        "cisco19.wireless_access_point2",
+        "cisco19.rect--dual_mode_access_point",
+        "cisco19.rect--mesh_access_point",
+        "cisco_safe.compositeIcon--cisco_safe.architecture.wireless_access_point",
+        "cisco.misc.access_point",
+        "cisco_safe.compositeIcon--cisco_safe.design.access_point"
+      ],
+      "id": "cisco19.wireless_access_point2",
+      "title": "Wireless Acess Point",
+      "family": "cisco19",
+      "style": "points=[[0.03,0.36,0],[0.18,0,0],[0.5,0.34,0],[0.82,0,0],[0.97,0.36,0],[1,0.67,0],[0.975,0.975,0],[0.5,1,0],[0.025,0.975,0],[0,0.67,0]];verticalLabelPosition=bottom;sketch=0;html=1;verticalAlign=top;aspect=fixed;align=center;pointerEvents=1;shape=mxgraph.cisco19.wireless_access_point2;fillColor=#fafafa;strokeColor=#005073;",
+      "w": 50,
+      "h": 50
+    },
+    "shape_8": {
+      "status": "matched",
+      "query": "cisco19 Camera",
+      "cached": false,
+      "candidates": [
+        "cisco19.camera2",
+        "cisco19.surveillance_camera2",
+        "cisco.computers_and_peripherals.video_camera",
+        "cisco.misc.cs-mars",
+        "cisco.hubs_and_gateways.100baset_hub",
+        "cisco.routers.10700",
+        "cisco.controllers_and_modules.10ge_fcoe",
+        "cisco.misc.15200"
+      ],
+      "id": "cisco19.camera2",
+      "title": "Camera",
+      "family": "cisco19",
+      "style": "points=[[0,0.5,0],[0.19,0.02,0],[0.59,0,0],[0.985,0.02,0],[1,0.5,0],[0.985,0.98,0],[0.59,1,0],[0.19,0.98,0]];verticalLabelPosition=bottom;sketch=0;html=1;verticalAlign=top;aspect=fixed;align=center;pointerEvents=1;shape=mxgraph.cisco19.camera2;fillColor=#fafafa;strokeColor=#005073;",
+      "w": 90,
+      "h": 50
+    },
+    "shape_9": {
+      "status": "matched",
+      "query": "cisco19 Cell Phone",
+      "cached": false,
+      "candidates": [
+        "cisco.modems_and_phones.cell_phone",
+        "cisco19.cell_phone2",
+        "citrix.cell_phone",
+        "office.devices.cell_phone_android_proportional",
+        "office.devices.cell_phone_android_standalone",
+        "office.devices.cell_phone_generic",
+        "office.devices.cell_phone_iphone_proportional"
+      ],
+      "id": "cisco19.cell_phone2",
+      "title": "Cell Phone",
+      "family": "cisco19",
+      "style": "sketch=0;points=[[0.015,0.015,0],[0.985,0.015,0],[0.985,0.985,0],[0.015,0.985,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];verticalLabelPosition=bottom;html=1;verticalAlign=top;aspect=fixed;align=center;pointerEvents=1;shape=mxgraph.cisco19.cell_phone2;fillColor=#fafafa;strokeColor=#005073;",
+      "w": 25,
+      "h": 50
+    },
+    "shape_10": {
+      "status": "matched",
+      "query": "cisco19 Database Relational",
+      "cached": false,
+      "candidates": [
+        "cisco19.rect--database_relational",
+        "cisco.storage.relational_database",
+        "cisco_safe.compositeIcon--cisco_safe.capability.database",
+        "alibaba_cloud.drds_distribute_relational_database_service"
+      ],
+      "id": "cisco19.rect--database_relational",
+      "title": "Database Relational",
+      "family": "cisco19",
+      "style": "sketch=0;points=[[0.015,0.015,0],[0.985,0.015,0],[0.985,0.985,0],[0.015,0.985,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];verticalLabelPosition=bottom;html=1;verticalAlign=top;aspect=fixed;align=center;pointerEvents=1;shape=mxgraph.cisco19.rect;prIcon=database_relational;fillColor=#FAFAFA;strokeColor=#005073;",
+      "w": 50,
+      "h": 50
+    },
+    "shape_11": {
+      "status": "matched",
+      "query": "cisco19 Storage",
+      "cached": false,
+      "candidates": [
+        "cisco.storage.cisco_file_engine",
+        "cisco.storage.cloud",
+        "cisco.storage.diskette",
+        "cisco.storage.fc_storage",
+        "cisco.storage.fibre_channel_disk_subsystem",
+        "cisco.storage.file_cabinet",
+        "cisco.storage.relational_database",
+        "cisco19.rect--storage"
+      ],
+      "id": "cisco19.rect--storage",
+      "title": "Storage",
+      "family": "cisco19",
+      "style": "sketch=0;points=[[0.015,0.015,0],[0.985,0.015,0],[0.985,0.985,0],[0.015,0.985,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];verticalLabelPosition=bottom;html=1;verticalAlign=top;aspect=fixed;align=center;pointerEvents=1;shape=mxgraph.cisco19.rect;prIcon=storage;fillColor=#FAFAFA;strokeColor=#005073;",
+      "w": 64,
+      "h": 50
+    },
+    "shape_12": {
+      "status": "matched",
+      "query": "cisco19 Wireless LAN Controller",
+      "cached": false,
+      "candidates": [
+        "cisco19.rect--wireless_lan_controller",
+        "cisco_safe.compositeIcon--cisco_safe.architecture.wireless_lan_controller",
+        "cisco_safe.compositeIcon--cisco_safe.design.wlan_controller",
+        "cisco19.3g_4g_indicator",
+        "cisco19.rect--dual_mode_access_point",
+        "cisco19.rect--mesh_access_point",
+        "cisco19.wifi_indicator",
+        "cisco19.wireless_access_point2"
+      ],
+      "id": "cisco19.rect--wireless_lan_controller",
+      "title": "Wireless LAN Controller",
+      "family": "cisco19",
+      "style": "sketch=0;points=[[0.015,0.015,0],[0.985,0.015,0],[0.985,0.985,0],[0.015,0.985,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];verticalLabelPosition=bottom;html=1;verticalAlign=top;aspect=fixed;align=center;pointerEvents=1;shape=mxgraph.cisco19.rect;prIcon=wireless_lan_controller;fillColor=#FAFAFA;strokeColor=#005073;",
+      "w": 64,
+      "h": 50
+    },
+    "shape_13": {
+      "status": "matched",
+      "query": "cisco19 Load Balancer",
+      "cached": false,
+      "candidates": [
+        "cisco19.rect--load_balancer",
+        "cisco_safe.compositeIcon--cisco_safe.architecture.load_balancer",
+        "cisco_safe.compositeIcon--cisco_safe.capability.load_balancer",
+        "cisco_safe.compositeIcon--cisco_safe.design.load_balancer",
+        "cisco_safe.compositeIcon--cisco_safe.design.load_balancer_2",
+        "alibaba_cloud.alb_application_load_balancer_01",
+        "alibaba_cloud.alb_application_load_balancer_02"
+      ],
+      "id": "cisco19.rect--load_balancer",
+      "title": "Load Balancer",
+      "family": "cisco19",
+      "style": "sketch=0;points=[[0.015,0.015,0],[0.985,0.015,0],[0.985,0.985,0],[0.015,0.985,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];verticalLabelPosition=bottom;html=1;verticalAlign=top;aspect=fixed;align=center;pointerEvents=1;shape=mxgraph.cisco19.rect;prIcon=load_balancer;fillColor=#FAFAFA;strokeColor=#005073;",
+      "w": 64,
+      "h": 50
+    },
+    "shape_14": {
+      "status": "selected",
+      "query": null,
+      "cached": false,
+      "candidates": [],
+      "id": "aws4.change_set",
+      "title": "Change Set",
+      "family": "aws4",
+      "style": "sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#E7157B;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.change_set;",
+      "w": 65,
+      "h": 78
+    }
+  },
+  "shapeSummary": {
+    "matched": 14,
+    "selected": 1
+  },
+  "firstVisualMetrics": {
+    "nodeOverlaps": 0,
+    "nodeLabelOverlaps": 0,
+    "lineLabelOverlaps": 0,
+    "deviceCrossings": 0,
+    "edgeCrossings": 0,
+    "sharedSegments": 0,
+    "bendCount": 0,
+    "estimatedPathLength": 0.0,
+    "implicitPaths": 0,
+    "groupOverflow": 0,
+    "renderedLabelCollisions": null
+  },
+  "repairHistory": [],
+  "decorations": [],
+  "status": "DELIVERED",
+  "stages": [
+    "PLAN_READY",
+    "MCP_RUNNING",
+    "VALIDATING",
+    "DELIVERED"
+  ],
+  "durationMs": 22,
+  "artifactHash": "f84f28025966be9406caec96253e97af39062632608d0c2fd77583535204c8ef",
+  "toolCalls": [
+    {
+      "server": "tool",
+      "version": "1.13.1",
+      "tool": "search_shapes",
+      "operation": "default",
+      "result": "ok",
+      "durationMs": 1,
+      "inputSha256": "27019706b92550e393d1b1251816bd6aa730277df963ceabb691d6f3f96b90ca",
+      "outputSha256": "b0ca203c762a1fd3ab8230244da9da2d2cabd80f22b53db18e984d0ee2312c2a",
+      "outputBytes": 4309
+    },
+    {
+      "server": "tool",
+      "version": "1.13.1",
+      "tool": "search_shapes",
+      "operation": "default",
+      "result": "ok",
+      "durationMs": 1,
+      "inputSha256": "3bc91c93382013321952cdc410cfd6edb3e2bb71438fadff40ccfacfa4d750e1",
+      "outputSha256": "b82791a301cb8fdd1c72c16911340f7f3fc6444d1d2844a2b2cf62ab556a02ed",
+      "outputBytes": 4309
+    },
+    {
+      "server": "tool",
+      "version": "1.13.1",
+      "tool": "search_shapes",
+      "operation": "default",
+      "result": "ok",
+      "durationMs": 1,
+      "inputSha256": "18142554705d989452201607c413dc4288df13840a13973e5f7d81f1f6ffa352",
+      "outputSha256": "dc6adec374331f9d5dfa443e213037a8a4964e59603a918813f1ff25c163fdb8",
+      "outputBytes": 2778
+    },
+    {
+      "server": "tool",
+      "version": "1.13.1",
+      "tool": "search_shapes",
+      "operation": "default",
+      "result": "ok",
+      "durationMs": 1,
+      "inputSha256": "0825f664f9f409adacb926567c9958f5d27d7d2c39e430a58c3a882f7418c02f",
+      "outputSha256": "10f767bd6ec23d03abad92e801e1de94cd7bcf760a1fff0616be782ba793e70f",
+      "outputBytes": 19211
+    },
+    {
+      "server": "tool",
+      "version": "1.13.1",
+      "tool": "search_shapes",
+      "operation": "default",
+      "result": "ok",
+      "durationMs": 1,
+      "inputSha256": "f14b494eabec6db5741cc5b11a68fc6485b615cf72ba0f53001aef7c9b500b5b",
+      "outputSha256": "ab0340ad08cc096e0100b03eed1994c1e2e63e9b4554facd97b7d47fb354e8c7",
+      "outputBytes": 3731
+    },
+    {
+      "server": "tool",
+      "version": "1.13.1",
+      "tool": "search_shapes",
+      "operation": "default",
+      "result": "ok",
+      "durationMs": 1,
+      "inputSha256": "5eb0cd9d72f2d1b099d263e888812dbb8fe592f15ad435ade299bfea046fc174",
+      "outputSha256": "1e99c46e80e08b77dd329720edcd9395f39285de6449bda925f423d0e30759c8",
+      "outputBytes": 3884
+    },
+    {
+      "server": "tool",
+      "version": "1.13.1",
+      "tool": "search_shapes",
+      "operation": "default",
+      "result": "ok",
+      "durationMs": 1,
+      "inputSha256": "b1e47e92052d8766d7edca6768c19a92cf65aad2e6b7bb410b420dc1b8716f08",
+      "outputSha256": "283a4e6fd4d729e47a0a32b2259327f5566684c42dd241901eca4f7c86002bf3",
+      "outputBytes": 20497
+    },
+    {
+      "server": "tool",
+      "version": "1.13.1",
+      "tool": "search_shapes",
+      "operation": "default",
+      "result": "ok",
+      "durationMs": 1,
+      "inputSha256": "3dae2e5ad3f5126b6175389bf9bd753359282922f2b672f48fa5d6b914e5a1f6",
+      "outputSha256": "25aa9082da2da3fadb67b6c03ba3ee682f931a264ba0cba353d6a83502d6f280",
+      "outputBytes": 3004
+    },
+    {
+      "server": "tool",
+      "version": "1.13.1",
+      "tool": "search_shapes",
+      "operation": "default",
+      "result": "ok",
+      "durationMs": 1,
+      "inputSha256": "d3424cd183ed77cc14068ffa974d61b9e853e1c1353fbab28afa7bb7635170f4",
+      "outputSha256": "7e82ca5060dc122bbca34f8e48ce723e62ce3a7073703b622efcbc82b9367cda",
+      "outputBytes": 2696
+    },
+    {
+      "server": "tool",
+      "version": "1.13.1",
+      "tool": "search_shapes",
+      "operation": "default",
+      "result": "ok",
+      "durationMs": 1,
+      "inputSha256": "73c7bc9bf439f6520c14a4eda05caf74ad083a039357560c6406d1ea2c32b05a",
+      "outputSha256": "7b0f7f9b9717a20564c1ba433244a8d183445a952609a8e684bab1fcb8e3a2e8",
+      "outputBytes": 3345
+    },
+    {
+      "server": "tool",
+      "version": "1.13.1",
+      "tool": "search_shapes",
+      "operation": "default",
+      "result": "ok",
+      "durationMs": 1,
+      "inputSha256": "3febc11fc683dcaefe72495ba34419c982b17fb0270cd9f5c1ab4f2f5bcfbf2d",
+      "outputSha256": "3cf180df88af9f92e888f3b54047a749edfa082e2ddddca538ae86b5ec39fc32",
+      "outputBytes": 2764
+    },
+    {
+      "server": "tool",
+      "version": "1.13.1",
+      "tool": "search_shapes",
+      "operation": "default",
+      "result": "ok",
+      "durationMs": 1,
+      "inputSha256": "d5dbb168e746ea3f0872a5d90805ef88303222fab6da9b1768217b748139206b",
+      "outputSha256": "c7f724442a207a8a13e5fc7f924072af7604300b801f315c44ffde99c7aa0546",
+      "outputBytes": 2911
+    },
+    {
+      "server": "tool",
+      "version": "1.13.1",
+      "tool": "search_shapes",
+      "operation": "default",
+      "result": "ok",
+      "durationMs": 1,
+      "inputSha256": "dc499b44ec368129138b1133f0cc8aebd0da83ff263911d53d0829712facfa76",
+      "outputSha256": "96f3e05beee9e556642ef9931940f466fb31ed1ee340562271557b877110e38e",
+      "outputBytes": 2643
+    },
+    {
+      "server": "tool",
+      "version": "1.13.1",
+      "tool": "search_shapes",
+      "operation": "default",
+      "result": "ok",
+      "durationMs": 1,
+      "inputSha256": "93acf137ef0fe733fa3fec161bfdef58e766f27e142402a27499b28af50a7b5e",
+      "outputSha256": "5beefb7b10fdaab0a05ebe02bc176061d502c68b11a46b2e99f00c074ae38958",
+      "outputBytes": 2738
+    },
+    {
+      "server": "tool",
+      "version": "1.13.1",
+      "tool": "search_shapes",
+      "operation": "default",
+      "result": "ok",
+      "durationMs": 1,
+      "inputSha256": "b66a72d6a16dce020950e3c0bcc04819ced9cc513c780d332e4836a3def00397",
+      "outputSha256": "9b7acb6d0d351bd804af096362528e3ad93b16449852c92cb73a6e94e0b150d1",
+      "outputBytes": 4026
+    },
+    {
+      "server": "tool",
+      "version": "1.13.1",
+      "tool": "search_shapes",
+      "operation": "default",
+      "result": "ok",
+      "durationMs": 1,
+      "inputSha256": "a3cc02209770ba15317ab4dc1437229c1dfb33b0cb4c67a6dd54ba313214d425",
+      "outputSha256": "e2778c0adf83f0d1336c8dfcf40d7e4a3464249c2334382cec9b45f9081329f0",
+      "outputBytes": 3681
+    },
+    {
+      "server": "tool",
+      "version": "1.13.1",
+      "tool": "open_drawio_xml",
+      "operation": "default",
+      "result": "ok",
+      "durationMs": 1,
+      "inputSha256": "9df5b7428503a86693639490f8e7418ee6ce13e417b57db31d290a1a32f57845",
+      "outputSha256": "e932dba61e6441e4e576e80b63b39fc6a28bf7a2a880868ad0e23c43dc9a873c",
+      "outputBytes": 2818
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-"""Phase 1 API: diagrams, versions, validation, layout, export, parse (docs/04 section 1)."""
+"""Graph creation, versions, validation, layout, export and text parsing."""
 from __future__ import annotations
 
 import json
@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Literal, Optional
 
 from fastapi import APIRouter, Request, Response
-from fastapi.responses import StreamingResponse
+from fastapi.responses import JSONResponse, StreamingResponse
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from app.api.envelope import ok
@@ -16,13 +16,12 @@ from app.graph.validate import collect_graph_issues, validate_graph
 from app.schemas.api import ApiException, ErrorCode
 from app.schemas.graph import Appearance, GraphDocument, GraphId, LayoutAlgorithm, LayoutDirection
 from app.storage.versions import utc_now
-from app.importer.xml_parser import parse_drawio_bytes
-from app.importer.model_map import graph_from_cells
-from app.importer.pages import diagram_page_xml
-from app.importer.visual import cell_mapping, visual_state
 from app.llm.draft_review import review_draft
-from app.services.diagram_changes import prepare_change
-from app.services.materials import catalog_version, normalize_devices
+from app.importer.visual import cell_mapping
+from app.services.diagram_changes import create_drawing, prepare_change
+from app.services.drawing_checks import quality
+from app.services.drawing_plan import DrawingPlan
+from app.services.materials import normalize_devices
 
 router = APIRouter(prefix="/api/v1")
 
@@ -30,7 +29,7 @@ router = APIRouter(prefix="/api/v1")
 def parse_and_validate(raw: Dict[str, Any]) -> tuple[GraphDocument, list]:
     """Schema validation (Pydantic) + semantic validation, with API error codes.
 
-    A structurally invalid graph never reaches storage or the renderer.
+    A structurally invalid graph reaches neither storage nor the official drawing tools.
     """
     try:
         doc = GraphDocument.model_validate(raw)
@@ -56,7 +55,7 @@ def parse_and_validate(raw: Dict[str, Any]) -> tuple[GraphDocument, list]:
 
 class ParseRequest(BaseModel):
     text: str = Field(min_length=1, max_length=10000)
-    diagramType: str = Field(pattern="^(network_topology|business_architecture)$")
+    diagramType: Literal["auto", "network_topology", "business_architecture"] = "auto"
     appearance: Optional[Appearance] = None
     algorithm: Optional[LayoutAlgorithm] = None
     direction: Optional[LayoutDirection] = None
@@ -76,29 +75,6 @@ class LayoutRequest(BaseModel):
     preserveStyles: bool = True
     preserveLockedPositions: bool = True
     nodeIds: List[GraphId] = Field(default_factory=list, max_length=1000)
-
-
-
-def reconcile_geometry(graph_dict: Dict[str, Any], rendered_xml: bytes) -> Dict[str, Any]:
-    """Sync the stored graph's geometry with the actual rendered positions.
-
-    The renderer (ELK) decides final coordinates; without this step the stored
-    graph would keep user-supplied placeholders and every re-import would look
-    like a full move. Cell mapping is the stable n_/g_ prefix scheme.
-    """
-    parsed = parse_drawio_bytes(rendered_xml)
-    result = graph_from_cells(parsed, graph_dict["diagramId"], graph_dict["name"], graph_dict["diagramType"])
-    node_geo = {n.id: n.geometry for n in result.graph.nodes}
-    group_geo = {g.id: g.geometry for g in result.graph.groups}
-    for node in graph_dict["nodes"]:
-        geo = node_geo.get(node["id"])
-        if geo is not None:
-            node["geometry"] = geo.model_dump()
-    for group in graph_dict["groups"]:
-        geo = group_geo.get(group["id"])
-        if geo is not None:
-            group["geometry"] = geo.model_dump()
-    return graph_dict
 
 
 
@@ -128,17 +104,19 @@ def _graph_issues_payload(doc: GraphDocument) -> Dict[str, Any]:
 
 
 @router.get("/health")
-async def health(request: Request) -> Dict[str, Any]:
+async def health(request: Request) -> JSONResponse:
     state = _get_state(request)
-    return ok(request, {
-        "status": "ok",
-        "rendererAvailable": state.renderer.available(),
+    ready = state.mcp.ready
+    return JSONResponse(ok(request, {
+        "status": "ok" if ready else "unavailable",
+        "rendererAvailable": ready,
+        "drawioMcp": state.mcp.health(),
         "llm": {
             "enabled": state.settings.llm_enabled,
             "provider": state.settings.llm_provider if state.settings.llm_enabled else None,
         },
         "time": utc_now(),
-    })
+    }), status_code=200 if ready else 503)
 
 
 @router.get("/diagrams")
@@ -155,35 +133,79 @@ async def list_diagrams(request: Request) -> Dict[str, Any]:
 
 
 @router.post("/diagrams")
-def create_diagram(request: Request, graph: Dict[str, Any]) -> Dict[str, Any]:
+async def create_diagram(request: Request, graph: Dict[str, Any], confirmDraft: bool = False) -> Dict[str, Any]:
     """Create a diagram + initial version from a GraphDocument JSON body."""
     state = _get_state(request)
     started = time.time()
     doc, warnings = parse_and_validate(graph)
+    if not confirmDraft and (pending := [w.model_dump() for w in doc.warnings if w.requiresConfirmation]):
+        raise ApiException(ErrorCode.AMBIGUOUS_RELATION, "请先确认草稿中的设备、连接与约束", {"warnings": pending})
     if state.db.get_diagram(doc.diagramId) is not None:
         raise ApiException(
             ErrorCode.DIAGRAM_ALREADY_EXISTS,
             f"diagram '{doc.diagramId}' already exists; use a new diagramId or call /layout for a new version",
         )
     doc.schemaVersion = "1.1"
-    normalize_devices(doc)
-    render = state.renderer.render(doc.model_dump(exclude_none=True), state.materials.renderer_context(doc))
-    visual = visual_state(doc, parse_drawio_bytes(render.drawio_bytes), cell_mapping(doc))
-    visual["catalogVersion"] = catalog_version()
-    graph_stored = reconcile_geometry(doc.model_dump(exclude_none=True), render.drawio_bytes)
+    try:
+        prepared = await create_drawing(state, doc)
+    except ApiException as exc:
+        state.db.record_ai_job(
+            request_type="create_diagram", provider="drawio-mcp", model=None, status="error",
+            error_code=exc.code, duration_ms=int((time.time() - started) * 1000),
+        )
+        raise
+    metrics = prepared.quality["visualMetrics"]
+    if any(metrics[key] for key in ("nodeOverlaps", "nodeLabelOverlaps", "deviceCrossings", "groupOverflow")):
+        token = state.drawing_tokens.put({"diagramId": doc.diagramId, "_ts": time.time(),
+                                          "prepared": prepared, "warnings": warnings, "started": started})
+        pending = prepared.quality | {"status": "NEEDS_CONFIRMATION"}
+        raise ApiException(ErrorCode.VISUAL_CONFIRMATION_REQUIRED, "候选图存在视觉问题，请核对后确认保存",
+                           {"diagramId": doc.diagramId, "confirmationToken": token, "quality": pending})
+    return _publish_initial(request, prepared, warnings, started)
+
+
+class CreateConfirmation(BaseModel):
+    diagramId: GraphId
+    confirmationToken: str = Field(min_length=32, max_length=32)
+
+
+@router.post("/diagrams/create/preview")
+async def download_create_preview(request: Request, body: CreateConfirmation) -> Response:
+    candidate = _get_state(request).drawing_tokens.peek(body.confirmationToken)
+    if not candidate or candidate["diagramId"] != body.diagramId:
+        raise ApiException(ErrorCode.VISUAL_CONFIRMATION_REQUIRED, "候选已失效，请重新生成")
+    prepared = candidate["prepared"]
+    return Response(prepared.xml, media_type="application/vnd.jgraph.mxfile", headers={
+        "Content-Disposition": 'attachment; filename="drawing-preview.drawio"',
+        "X-Content-SHA256": prepared.quality["artifactHash"],
+    })
+
+@router.post("/diagrams/create/confirm")
+async def confirm_create(request: Request, body: CreateConfirmation) -> Dict[str, Any]:
+    saved = _get_state(request).drawing_tokens.take(body.confirmationToken, body.diagramId)
+    if not saved:
+        raise ApiException(ErrorCode.VISUAL_CONFIRMATION_REQUIRED, "确认已失效，请重新生成候选图")
+    saved["prepared"].quality["visualWarningsAccepted"] = True
+    return _publish_initial(request, saved["prepared"], saved["warnings"], saved["started"])
+
+
+def _publish_initial(request, prepared, warnings, started):
+    state = _get_state(request)
+    doc = prepared.graph
+    prepared.quality["stages"].append(prepared.quality["status"])
     row = state.version_store.commit_new_version(
         diagram_id=doc.diagramId,
         diagram_name=doc.name,
         diagram_type=doc.diagramType,
-        graph=graph_stored,
-        drawio_bytes=render.drawio_bytes,
+        graph=prepared.graph.model_dump(exclude_none=True),
+        drawio_bytes=prepared.xml,
         origin="initial",
         expected_base_version=0,
-        visual_state=visual,
-        quality=render.quality,
+        visual_state=prepared.visual,
+        quality=prepared.quality,
     )
     state.db.record_ai_job(
-        request_type="create_diagram", provider="renderer", model=None, status="ok",
+        request_type="create_diagram", provider="drawio-mcp", model=None, status="ok",
         error_code=None, duration_ms=int((time.time() - started) * 1000),
         diagram_id=doc.diagramId, version=row.version, created_at=row.created_at,
     )
@@ -195,14 +217,14 @@ def create_diagram(request: Request, graph: Dict[str, Any]) -> Dict[str, Any]:
         "version": {
             "version": row.version, "origin": row.origin, "sha256": row.sha256, "createdAt": row.created_at,
         },
-        "quality": render.quality,
+        "quality": prepared.quality,
         "warnings": [
             {"code": w.code, "message": w.message, "relatedIds": w.relatedIds, "severity": w.severity}
             for w in warnings
         ] + [
             {"code": w.code, "message": w.message, "relatedIds": w.relatedIds or [], "severity": "warning"}
             for w in doc.warnings
-        ] + [{"severity": "warning", "code": i["code"], "message": i["message"], "relatedIds": []} for i in render.warnings],
+        ] + [{"severity": "warning", **issue} for issue in prepared.warnings],
     })
 
 
@@ -246,7 +268,7 @@ async def validate_diagram(request: Request, diagram_id: str, body: ValidateRequ
 
 
 @router.post("/diagrams/{diagram_id}/layout")
-def layout_diagram(request: Request, diagram_id: str, body: LayoutRequest) -> Dict[str, Any]:
+async def layout_diagram(request: Request, diagram_id: str, body: LayoutRequest) -> Dict[str, Any]:
     """Lay out known objects and preserve the original XML and version chain."""
     state = _get_state(request)
     diagram = state.db.get_diagram(diagram_id)
@@ -263,7 +285,7 @@ def layout_diagram(request: Request, diagram_id: str, body: LayoutRequest) -> Di
         candidate.layout.direction = body.direction
     if missing := set(body.nodeIds) - {node.id for node in doc.nodes}:
         raise ApiException(ErrorCode.GRAPH_INVALID_REFERENCE, "局部范围包含未知设备", sorted(missing))
-    prepared = prepare_change(
+    prepared = await prepare_change(
         state, diagram_id, diagram.current_version, doc, candidate, [], scope=body.scope,
         movable=body.nodeIds, preserve_styles=body.preserveStyles, preserve_positions=body.preserveLockedPositions,
         explicit_layout=True,
@@ -295,7 +317,7 @@ class QualityRequest(BaseModel):
 
 
 @router.post("/diagrams/{diagram_id}/quality")
-def diagram_quality(request: Request, diagram_id: str, body: Optional[QualityRequest] = None) -> Dict[str, Any]:
+async def diagram_quality(request: Request, diagram_id: str, body: Optional[QualityRequest] = None) -> Dict[str, Any]:
     state = _get_state(request)
     diagram = state.db.get_diagram(diagram_id)
     if diagram is None:
@@ -309,8 +331,8 @@ def diagram_quality(request: Request, diagram_id: str, body: Optional[QualityReq
         xml, _ = store.read_drawio(diagram_id, version)
         manifest = store.read_manifest(diagram_id, version)
         mapping = cell_mapping(doc, manifest.get("cellMapping"))
-        report = state.renderer.quality(graph, diagram_page_xml(xml, manifest.get("pageId")),
-                                        state.materials.renderer_context(doc) | {"cellMapping": mapping})
+        page = await state.drawing.read_page(xml, manifest.get("pageId"))
+        report = quality(doc, state.drawing.parse(page.model), mapping)
     return ok(request, {"version": version, "quality": report})
 
 
@@ -440,8 +462,9 @@ async def parse_text(request: Request, body: ParseRequest) -> Dict[str, Any]:
         duration_ms=int((time.time() - started) * 1000),
     )
     doc.schemaVersion = "1.1"
-    if provider != "mock":
-        review_draft(body.text, doc)
+    source_review = None
+    if provider != "mock" and not collect_graph_issues(doc)[0]:
+        source_review = review_draft(body.text, doc)
     normalize_devices(doc)
     if body.appearance:
         prior = doc.appearance.model_dump(exclude_none=True) if doc.appearance else {}
@@ -453,6 +476,13 @@ async def parse_text(request: Request, body: ParseRequest) -> Dict[str, Any]:
     issues = _graph_issues_payload(doc)
     return ok(request, {
         "graph": doc.model_dump(exclude_none=True),
+        "status": ("NEEDS_CONFIRMATION" if any(w.requiresConfirmation for w in doc.warnings)
+                   else "FAILED" if not issues["ok"] else "PARSED"),
+        "sourceReview": source_review,
+        "tokenUsage": getattr(adapter, "tokens", None) or None,
+        "layoutPlan": DrawingPlan.build(doc, initial=True, scope="new_diagram").report(
+            (doc.appearance.themeId if doc.appearance else None)
+            or ("cisco" if doc.diagramType == "network_topology" else "business")),
         "schemaValid": issues["ok"],
         "semanticErrors": issues["errors"],
         "semanticWarnings": issues["warnings"],
