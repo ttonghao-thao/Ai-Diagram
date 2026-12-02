@@ -1,5 +1,13 @@
 # V2.0 专业图纸生成实施与验收
 
+## Compose 构建修复
+
+目标构建在抓取官方 drawio-mcp 时收到 `GnuTLS recv error (-110)`，并行的 pip 步骤随镜像构建终止而取消。修复顺序为核对固定上游内容、让 Docker 与裸机安装共用仓库内的锁定资源、验证完整 Compose 构建和两项官方服务。部署命令与存储挂载沿用当前约定。[部署手册](docs/09_DEPLOYMENT.md)
+
+- 源码归档内的 146 个文件逐一与固定 Git 树核对，ELK 解压后沿用原 SHA-256。损坏的源码归档或 ELK 均在解包源码前被拒绝。用新安装的官方服务运行后端回归，结果为 146 项通过。
+- 隔离 Linux arm64、Docker Compose v5.8.1 实际运行 `docker compose --env-file deploy/.env -f deploy/compose.yaml up -d --build --wait`。新安装层执行完成，镜像 `sha256:c8efb6b379c36ddddb1ee3dc3dc262ae73ed680100586c7424eec6c6f78d8b6c` 达到 healthy。网络图导出请求为 `1945be335c5448c38cd31dfcd51b8552`，时序转换请求为 `065e1f05952a48bc8ad71abfddda7e64`。
+- 使用已预热的 npm 缓存，在 `--network none` 下重新运行安装脚本。最终镜像同样在断网下启动，两个 MCP 会话均 ready，网络图导出 SHA-256 仍为 `dcb4f365c85f2dbd143b568c83cc67fd587b08a795e77d2547f4d402dbaf8394`，时序转换通过。生产首次构建仍需访问依赖源，目标服务器构建待复验。
+
 ## 基线与实施顺序
 
 2026-12-02 开工时，本地、tracking 和实际远端 `main` 均指向 `7446f5c3b12f9d1d7ac74ef54c0a4d9939302774`。工作树已有未提交的官方引擎替换。本轮从该工作树建立隔离基线并复跑，最终提交一并包含引擎替换和 V2.0 优化。

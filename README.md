@@ -12,11 +12,11 @@ docker compose --env-file deploy/.env -f deploy/compose.yaml up -d --build --wai
 curl -fsS http://127.0.0.1:8000/health
 ```
 
-打开工作台，从“生成图纸”加载网络、业务或三机房精确布局样例。自然语言输入先配置 OpenAI-compatible 模型。出现关系确认或视觉提示时，可以核对草稿或下载候选图，再确认保存。“源格式转换”提供流程图、泳道图、ER、时序图和 CSV 文件。[工作台](http://127.0.0.1:8000/) · [模型与部署](docs/09_DEPLOYMENT.md)
+打开工作台，从“生成图纸”加载网络、业务或三机房精确布局样例。自然语言输入先配置 OpenAI-compatible 模型。出现关系确认或视觉提示时，可以核对草稿或下载候选图，再确认保存。“源格式转换”提供流程图、泳道图、ER、时序图和 CSV 文件。已有部署保留 `deploy/.env` 并按部署手册升级。[工作台](http://127.0.0.1:8000/) · [模型与部署](docs/09_DEPLOYMENT.md)
 
 ## 裸机开发
 
-在仓库根目录执行。使用 Node.js 22、Python 3.11 或 3.12、Git、curl 和 OpenSSL。
+在仓库根目录执行。使用 Node.js 22、Python 3.11 或 3.12、tar、gzip 和 OpenSSL。
 
 ```bash
 sh deploy/install-drawio-mcp.sh "$PWD/.drawio-mcp"

@@ -1,7 +1,8 @@
 FROM node:22-bookworm-slim AS build
-RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl git openssl \
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates openssl \
     && rm -rf /var/lib/apt/lists/*
 COPY deploy/install-drawio-mcp.sh /tmp/install-drawio-mcp.sh
+COPY deploy/vendor/ /tmp/vendor/
 RUN sh /tmp/install-drawio-mcp.sh /opt/drawio-mcp
 WORKDIR /studio/frontend
 COPY frontend/package.json frontend/package-lock.json ./

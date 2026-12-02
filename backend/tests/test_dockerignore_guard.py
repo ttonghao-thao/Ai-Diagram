@@ -11,6 +11,8 @@ name exclusions at all. This test enforces both the outcome and the rule.
 from __future__ import annotations
 
 import fnmatch
+import shutil
+import subprocess
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
@@ -46,6 +48,9 @@ def test_dockerignore_keeps_all_runtime_files() -> None:
         "backend/app/services/mcp.py",
         "deploy/drawio-offline.mjs",
         "deploy/install-drawio-mcp.sh",
+        "deploy/vendor/drawio-mcp.tar.gz",
+        "deploy/vendor/drawio-elk.min.js.gz",
+        "deploy/vendor/drawio-elk.LICENSE",
         "frontend/package.json",
         "frontend/package-lock.json",
         "frontend/src/App.tsx",
@@ -60,6 +65,22 @@ def test_dockerignore_keeps_all_runtime_files() -> None:
         assert not _docker_ignored(rel, patterns), \
             f".dockerignore would exclude runtime file '{rel}' — the container " \
             "would fail at startup or during a request"
+
+
+def test_installer_rejects_a_corrupt_mcp_archive_before_installing(tmp_path: Path) -> None:
+    installer = tmp_path / "install-drawio-mcp.sh"
+    shutil.copyfile(REPO / "deploy/install-drawio-mcp.sh", installer)
+    vendor = tmp_path / "vendor"
+    vendor.mkdir()
+    (vendor / "drawio-mcp.tar.gz").write_bytes(b"damaged download")
+
+    destination = tmp_path / "drawio-mcp"
+    result = subprocess.run(
+        ["sh", str(installer), str(destination)], capture_output=True, text=True, check=False,
+    )
+    assert result.returncode == 1
+    assert "SHA-256 mismatch for drawio-mcp.tar.gz" in result.stderr
+    assert not destination.exists()
 
 
 def test_dockerignore_never_excludes_directories_by_name() -> None:
@@ -84,8 +105,6 @@ def test_dockerignore_keeps_every_runtime_tracked_file() -> None:
     """Strongest outcome check: sweep every git-tracked file under the
     runtime-critical prefixes (backend, frontend, contracts and assets) through
     the matcher. Excluding non-runtime files (.gitignore, docs, ...) is fine."""
-    import subprocess
-
     tracked = subprocess.run(
         ["git", "ls-files"], cwd=REPO, capture_output=True, text=True, check=True,
     ).stdout.splitlines()
@@ -115,8 +134,6 @@ def test_git_tracks_all_runtime_packages() -> None:
     silently excluded the backend/app/storage Python package from git, so
     servers cloned from GitHub never received it. Guard: every runtime
     package file must be git-tracked."""
-    import subprocess
-
     must_be_tracked = [
         "backend/app/__init__.py",
         "backend/app/api/__init__.py",
